@@ -2,7 +2,7 @@
 Run from the repo root:  FD_TAG=0930 python scripts/final_dashboard/classical_penalty.py [--classical]
 Same construction as classical_portfolio.py (copied: align_intersection, ac_series, build) on the penalised product sleeves. Book weights: each of the 14 products carries
 1 / (7 buckets x 2 products) of the capital (10 products: 1 / (5 x 2) with --classical), split over five sleeves by liquidity_penalty.per_unit_participation.
-Check: with no penalty and per-sleeve flat cost (the committed sleeves) the four books reproduce Analysis/_classical_build/classical_ng_0930.json (or classical_0930.json)."""
+Check (since 2026-11-29): with no penalty and the flat 5 bps netted at product level, the books reproduce Analysis/_classical_build/classical_ng_0930.json (or classical_0930.json)."""
 import json
 import pickle
 import sys
@@ -75,14 +75,18 @@ def build(nt):
 
 sub = {m: nets[m] for m in members}
 base = build(sub)
-for r in REF["windows"]["full"]:                       # check: unpenalised sleeves reproduce the published tab
-    if r["name"] in base:
-        assert abs(_metrics(base[r["name"]].loc["2012-01-01":])["ir"] - r["ir"]) < 6e-4, r["name"]
-print("check PASS: unpenalised books reproduce", "classical" if CLASSICAL_ONLY else "classical_ng", "tab")
 
 pk = lambda d: {m: d[m] for m in members}
 scen = {"No penalty (committed, per-sleeve 5 bps)": base}
 scen["Flat 5 bps netted, no penalty"] = build(lp.netted_nets(sub, pk(trades), pk(sigs), pk(pos), pk(phases), W, VOL, "none", 0.0, "b"))
+# check (2026-11-29): the published Classical tabs are netted at product level since 2026-11-15, so the netted, unpenalised books must reproduce them
+# (before, this compared the per-sleeve books and has failed since the netting change)
+STYLE_ROWS = ("By Style: Momentum", "By Style: Carry", "By Style: CarryMom", "By Style: Value", "By Style: Skewness")   # single-strategy rows keep their own (per-sleeve) cost, as in the published tab
+for r in REF["windows"]["full"]:
+    src_ = base if r["name"] in STYLE_ROWS else scen["Flat 5 bps netted, no penalty"]
+    if r["name"] in src_:
+        assert abs(_metrics(src_[r["name"]].loc["2012-01-01":])["ir"] - r["ir"]) < 6e-4, r["name"]
+print("check PASS: unpenalised books (netted portfolio rows, per-sleeve strategy rows) reproduce", "classical" if CLASSICAL_ONLY else "classical_ng", "tab")
 for model in lp.MODELS:
     for cap in lp.CAPITALS_M:
         scen[f"{model} ${cap}M"] = build(lp.netted_nets(sub, pk(trades), pk(sigs), pk(pos), pk(phases), W, VOL, model, float(cap), "b"))
@@ -120,7 +124,8 @@ for s, b in scen.items():
 json.dump(pay, open(OUT / f"{tag}_pen_b_page.json", "w"))
 # check: the unpenalised books reproduce every row of the published tab that this payload carries
 ref_w = {r["name"]: r for r in REF["windows"]["full"]}
-bw = {r["name"]: r for r in win(base)["full"]}
+bw = {r["name"]: r for r in win(scen["Flat 5 bps netted, no penalty"])["full"] if r["name"] not in STYLE_ROWS}
+bw.update({r["name"]: r for r in win(base)["full"] if r["name"] in STYLE_ROWS})
 n = 0
 for nm, r in bw.items():
     if nm in ref_w:

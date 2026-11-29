@@ -2,7 +2,7 @@
 research/configs/emissions.py
 ===============================
 Config for the European gas and carbon products of the "Gas and Emissions" bucket (renamed from "Power, Emissions and Nat Gas" on 2026-11-04) of the research dashboard: EUA carbon allowances (ICE Endex, Bloomberg
-root MO), TTF natural gas (ICE Endex, root TZT) and, since 2026-11-04, UK Gas (ICE NBP, root FN, pence per therm; monthly; calendar = Bloomberg expiry history (scripts/new_products.py); Carry F1-F2 + F1-F13 like TTF, F13 quoted from 2008-04-11). Added 2026-10-31. Henry Hub stays in configs/energy.py (the bucket takes NatGas from there). The other power
+root MO), TTF natural gas (ICE Endex, root TZT) and, since 2026-11-04, UK Gas (ICE NBP, root FN, pence per therm; monthly; calendar = Bloomberg expiry history (scripts/new_products.py); Carry F1-F3 + F1-F13 like TTF since 2026-11-29 (F1-F2 + F1-F13 before), F13 quoted from 2008-04-11). Added 2026-10-31. Henry Hub stays in configs/energy.py (the bucket takes NatGas from there). The other power
 products come later. Mirrors configs/energy.py: same signal forms, same engine, nothing new in the shared engine. (The module name is historical: it holds the
 non-US products of the bucket.)
 
@@ -22,7 +22,8 @@ START DATES (user decision 2026-10-31: research starts in 2011, so a later start
 
 CARRY (user decision 2026-10-31, replaces the earlier F1-F3-only rule): a short pair F1-F2 plus a pair about 12 months out, for both products, matching the Precious / Agriculture
 convention (short F1-F2 plus a long pair of roughly 12 months). EUA is quarterly, so F1-F2 spans 3 months and F1-F5 spans 12 months. TTF is monthly, so F1-F2 spans 1 month and F1-F13
-spans 12 months. EUA F5 is quoted on 99.8% of days from 2008-04. TTF F13 only exists from 2013-10-04 (F4 and F5 are almost never quoted before 2012, F6 starts 2012-10-02, F7 to F72
+spans 12 months. UPDATE 2026-11-29 (user decision): TTF and UK Gas now use F1-F3 as the short pair (two months, as Henry Hub, Petroleum and NGL), see CARRY_SHORT_BY_PRODUCT;
+EUA keeps F1-F2. EUA F5 is quoted on 99.8% of days from 2008-04. TTF F13 only exists from 2013-10-04 (F4 and F5 are almost never quoted before 2012, F6 starts 2012-10-02, F7 to F72
 start 2013-10-04), so the TTF long-pair z-score cannot exist before about October 2014 (252-day window); until then the summed carry value is missing and the previous signal is kept
 (flat before any signal exists), i.e. TTF Carry and Carry momentum are flat for the first part of the reporting window. Carry V2 = sign of the summed z-scores (research/carry_zsum.py).
 
@@ -67,7 +68,10 @@ ANALYSIS_STARTS = {"EUA": "2008-04-01",    # first Phase II day, see the module 
 MOMENTUM_PAIRS: tuple[tuple[int, int], ...] = ((1, 20), (5, 60), (20, 250))
 MOMENTUM_SHIFT_N = 1
 
-CARRY_TENOR_PAIRS: list[tuple[str, str]] = [("F1", "F2")]   # short pair for both products (user decision 2026-10-31)
+CARRY_TENOR_PAIRS: list[tuple[str, str]] = [("F1", "F2")]   # default short pair (user decision 2026-10-31); EUA keeps it (quarterly, so F1-F2 spans 3 months)
+# 2026-11-29 (user decision): the monthly gas contracts TTF and UK Gas use F1-F3 as the short pair, a two-month spread like Henry Hub (F1-F3), Petroleum (F1-F3)
+# and NGL (F2-F4); before this date they used F1-F2 (one month). The long pairs are unchanged.
+CARRY_SHORT_BY_PRODUCT: dict[str, tuple[str, str]] = {"TTF": ("F1", "F3"), "UKGas": ("F1", "F3")}
 CARRY_LONG_FAR_BY_PRODUCT: dict[str, str] = {"TTF": "F13", "EUA": "F5", "UKGas": "F13"}   # long pair F1-far: 12 months out (monthly TTF: F13; quarterly EUA: F5)
 CARRY_ZSCORE_WINDOW = 252
 CARRY_SHIFT_N = 1
@@ -77,10 +81,11 @@ ROLL_N = 5
 
 
 def carry_pairs(product: str) -> list[tuple[str, str]]:
-    """Carry / Carry-Momentum tenor pairs (summed z-scores): the short pair F1-F2 plus the product's long pair (TTF F1-F13, EUA F1-F5)."""
+    """Carry / Carry-Momentum tenor pairs (summed z-scores): the product's short pair (TTF and UK Gas F1-F3 since 2026-11-29, EUA F1-F2) plus its long pair
+    (TTF and UK Gas F1-F13, EUA F1-F5)."""
     if product not in SHEET_NAMES:
         raise ValueError(f"Unknown product {product!r}; valid: {PRODUCTS}")
-    pairs = list(CARRY_TENOR_PAIRS)
+    pairs = [CARRY_SHORT_BY_PRODUCT[product]] if product in CARRY_SHORT_BY_PRODUCT else list(CARRY_TENOR_PAIRS)
     far = CARRY_LONG_FAR_BY_PRODUCT.get(product)
     if far is not None and ("F1", far) not in pairs:
         pairs.append(("F1", far))

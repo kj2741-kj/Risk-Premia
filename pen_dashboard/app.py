@@ -12,7 +12,7 @@ Each product keeps its own data file, roll calendar and start date:
   * UK Gas (FN):     same files, from 2006, pence per therm. Monthly contracts, last trade two business days before the delivery month (Bloomberg expiry
                      history).
   * EUA (MO):        same files, from 2008-04-01 (the first EU ETS Phase II day; the earlier generic series is Phase I contracts at 0.01-0.07 EUR). Quarterly contracts.
-The Portfolio tab and the cross-asset hub use Carry F1-F2 + F1-F13 for TTF and UK Gas, F1-F2 + F1-F5 for EUA and F1-F3 + F1-F13 for Henry Hub (research/configs/pen.py).
+The Portfolio tab and the cross-asset hub use Carry F1-F3 + F1-F13 for TTF and UK Gas (since 2026-11-29), F1-F2 + F1-F5 for EUA and F1-F3 + F1-F13 for Henry Hub (research/configs/pen.py).
 """
 
 import os
@@ -165,6 +165,6 @@ with tab_compare:
 with tab_portfolio:
     st.caption("Combines the 4 products (Henry Hub, TTF, UK Gas, EUA) into one bucket-level portfolio, independent of the sidebar's Product selection above, "
                "which only affects the Momentum/Carry/Value/Skewness/Comparison tabs. The common data window starts with the latest product start "
-               "(EUA, 2008-04-01). Carry and Carry momentum: Henry Hub F1-F3 + F1-F13, TTF and UK Gas F1-F2 + F1-F13, EUA F1-F2 + F1-F5.")
+               "(EUA, 2008-04-01). Carry and Carry momentum: Henry Hub F1-F3 + F1-F13, TTF and UK Gas F1-F3 + F1-F13, EUA F1-F2 + F1-F5.")
     render_portfolio_tab(pen_research_cfg, key_prefix="pen_portfolio",
                           excluded_products=PEN_PORTFOLIO_EXCLUDED)

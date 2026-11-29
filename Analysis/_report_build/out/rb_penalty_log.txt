@@ -1,0 +1,61 @@
+validation PASS: dynamic-dollar build with no penalty equals rb_core netted buckets at 0 and 5 bps
+done Energy (classical)
+done Petroleum
+done Gas and Emissions
+done NGL
+done Petroleum + NGL
+done Petroleum + Gas and Emissions
+done Gas and Emissions + NGL
+done Energy-only portfolio
+
+Sharpe by flat cost (bps)
+tc_bps                           0     5     10    20
+portfolio                                            
+Energy (classical)             0.83  0.77  0.71  0.60
+Petroleum                      1.00  0.95  0.89  0.78
+Gas and Emissions              0.59  0.54  0.50  0.41
+NGL                            1.28  1.22  1.17  1.06
+Petroleum + NGL                1.33  1.26  1.20  1.07
+Petroleum + Gas and Emissions  1.03  0.97  0.90  0.77
+Gas and Emissions + NGL        1.15  1.08  1.02  0.89
+Energy-only portfolio          1.32  1.25  1.17  1.03
+
+Sharpe with 5 bps + sqrt penalty, threshold 10%, capital USD m
+capital_m                      100.0   250.0   500.0   1000.0
+portfolio                                                    
+Energy (classical)               0.77    0.77    0.77    0.77
+Petroleum                        0.95    0.95    0.95    0.95
+Gas and Emissions                0.54    0.54    0.54    0.45
+NGL                              0.22   -0.72   -1.40   -1.78
+Petroleum + NGL                  1.06    0.57    0.12   -0.33
+Petroleum + Gas and Emissions    0.97    0.97    0.97    0.96
+Gas and Emissions + NGL          0.88    0.40   -0.03   -0.47
+Energy-only portfolio            1.19    0.90    0.60    0.24
+
+Sharpe with 5 bps + sqrt penalty, threshold 5%, capital USD m
+capital_m                      100.0   250.0   500.0   1000.0
+portfolio                                                    
+Energy (classical)               0.77    0.77    0.77    0.77
+Petroleum                        0.95    0.95    0.95    0.95
+Gas and Emissions                0.54    0.54    0.48    0.21
+NGL                             -0.00   -0.92   -1.60   -1.90
+Petroleum + NGL                  0.86    0.43   -0.01   -0.46
+Petroleum + Gas and Emissions    0.97    0.97    0.96    0.92
+Gas and Emissions + NGL          0.69    0.27   -0.16   -0.64
+Energy-only portfolio            1.05    0.79    0.49    0.13
+
+Participation of one sleeve unit at USD 250M (energy-only portfolio)
+           bucket          product  daily_volume_usd_m  unit_usd_m_at_250m  one_unit_pct_of_volume  full_net_5units_pct
+        Petroleum              WTI            53956.21                3.33                    0.01                 0.03
+        Petroleum            Brent            75507.95                3.33                    0.00                 0.02
+        Petroleum             RBOB            15983.32                3.33                    0.02                 0.10
+        Petroleum      Heating Oil            18658.61                3.33                    0.02                 0.09
+        Petroleum          Gas Oil            23765.91                3.33                    0.01                 0.07
+Gas and Emissions        Henry Hub            18992.92                4.17                    0.02                 0.11
+Gas and Emissions              TTF             8128.26                4.17                    0.05                 0.26
+Gas and Emissions            UKGas             1155.93                4.17                    0.36                 1.80
+Gas and Emissions              EUA             2526.51                4.17                    0.16                 0.82
+              NGL           Ethane               47.96                4.17                    8.69                43.44
+              NGL          Propane              596.51                4.17                    0.70                 3.49
+              NGL           Butane              213.54                4.17                    1.95                 9.76
+              NGL Natural Gasoline               46.67                4.17                    8.93                44.64

@@ -1,0 +1,6191 @@
+{
+"A1": {
+"title": "Classical asset-class portfolios and the four-class portfolio, before costs",
+"header": [
+"Portfolio",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Energy, equal weight",
+"0.83",
+"0.57",
+"1.30",
+"0.64",
+"9.8",
+"11.8",
+"20.7"
+],
+[
+"Energy, inverse volatility",
+"0.85",
+"0.60",
+"1.35",
+"0.64",
+"10.0",
+"11.7",
+"18.7"
+],
+[
+"Base Metals, equal weight",
+"0.11",
+"0.44",
+"0.13",
+"-0.21",
+"0.6",
+"5.7",
+"23.4"
+],
+[
+"Base Metals, inverse volatility",
+"0.24",
+"0.66",
+"0.15",
+"-0.04",
+"1.2",
+"5.1",
+"19.2"
+],
+[
+"Precious Metals, equal weight",
+"-0.13",
+"-0.09",
+"0.07",
+"-0.31",
+"-1.1",
+"7.8",
+"31.5"
+],
+[
+"Precious Metals, inverse volatility",
+"-0.19",
+"-0.26",
+"0.00",
+"-0.29",
+"-1.5",
+"7.7",
+"32.7"
+],
+[
+"Agriculture, equal weight",
+"-0.29",
+"0.07",
+"-0.27",
+"-0.64",
+"-1.5",
+"5.2",
+"31.2"
+],
+[
+"Agriculture, inverse volatility",
+"-0.31",
+"-0.03",
+"-0.29",
+"-0.57",
+"-1.6",
+"5.1",
+"28.8"
+],
+[
+"Four-class portfolio, equal weight",
+"0.44",
+"0.54",
+"0.92",
+"0.01",
+"1.9",
+"4.3",
+"16.7"
+],
+[
+"Four-class portfolio, inverse volatility",
+"0.24",
+"0.57",
+"0.67",
+"-0.31",
+"0.8",
+"3.3",
+"14.2"
+]
+],
+"widths": [
+2.1,
+0.55,
+0.62,
+0.62,
+0.62,
+0.65,
+0.7,
+0.7
+],
+"note": "Equal weight: the five signals are combined with equal weights; inverse volatility: with weights proportional to the inverse of each signal sleeve's trailing 63-day volatility. The four-class portfolio combines the four asset classes with the same weighting. Maximum drawdown is shown as a positive percentage loss."
+},
+"A2": {
+"title": "Information ratio by signal and asset class, full sample and sub-periods, before costs",
+"header": [
+"Asset class",
+"Signal",
+"Full",
+"2012–16",
+"2017–21",
+"2022–26"
+],
+"rows": [
+[
+"Energy",
+"Momentum",
+"0.53",
+"0.69",
+"0.67",
+"0.26"
+],
+[
+"Energy",
+"Carry",
+"0.49",
+"0.73",
+"0.60",
+"0.21"
+],
+[
+"Energy",
+"Carry-Momentum",
+"0.84",
+"0.91",
+"0.96",
+"0.72"
+],
+[
+"Energy",
+"Value",
+"-0.12",
+"-0.38",
+"0.10",
+"-0.10"
+],
+[
+"Energy",
+"Skewness",
+"0.18",
+"-0.44",
+"0.35",
+"0.52"
+],
+[
+"Base Metals",
+"Momentum",
+"-0.26",
+"-0.38",
+"0.12",
+"-0.51"
+],
+[
+"Base Metals",
+"Carry",
+"0.20",
+"0.51",
+"0.10",
+"0.00"
+],
+[
+"Base Metals",
+"Carry-Momentum",
+"0.06",
+"0.92",
+"-0.42",
+"-0.32"
+],
+[
+"Base Metals",
+"Value",
+"0.42",
+"0.37",
+"0.11",
+"0.84"
+],
+[
+"Base Metals",
+"Skewness",
+"-0.05",
+"-0.20",
+"0.40",
+"-0.30"
+],
+[
+"Precious Metals",
+"Momentum",
+"-0.18",
+"0.11",
+"-0.41",
+"-0.22"
+],
+[
+"Precious Metals",
+"Carry",
+"-0.02",
+"-0.07",
+"-0.05",
+"0.04"
+],
+[
+"Precious Metals",
+"Carry-Momentum",
+"-0.15",
+"0.04",
+"0.40",
+"-0.69"
+],
+[
+"Precious Metals",
+"Value",
+"-0.03",
+"0.03",
+"-0.04",
+"-0.07"
+],
+[
+"Precious Metals",
+"Skewness",
+"0.10",
+"-0.25",
+"0.26",
+"0.23"
+],
+[
+"Agriculture",
+"Momentum",
+"-0.12",
+"-0.06",
+"0.00",
+"-0.30"
+],
+[
+"Agriculture",
+"Carry",
+"-0.16",
+"0.15",
+"-0.17",
+"-0.48"
+],
+[
+"Agriculture",
+"Carry-Momentum",
+"-0.38",
+"0.02",
+"0.09",
+"-1.22"
+],
+[
+"Agriculture",
+"Value",
+"-0.16",
+"-0.16",
+"-0.10",
+"-0.21"
+],
+[
+"Agriculture",
+"Skewness",
+"0.15",
+"0.21",
+"-0.51",
+"0.69"
+]
+],
+"widths": [
+1.4,
+1.5,
+0.8,
+0.8,
+0.8,
+0.8
+],
+"note": "Each signal is equally weighted across the products of the asset class."
+},
+"A3": {
+"title": "Information ratio by product and signal, classical asset classes, 2012–2026, before costs",
+"header": [
+"Asset class",
+"Product",
+"Mom.",
+"Carry",
+"Carry-Mom.",
+"Value",
+"Skew.",
+"Five-signal",
+"Inverse vol"
+],
+"rows": [
+[
+"Energy",
+"WTI",
+"0.51",
+"0.17",
+"0.89",
+"-0.06",
+"0.33",
+"0.87",
+"0.92"
+],
+[
+"Energy",
+"Brent",
+"0.45",
+"0.30",
+"0.53",
+"0.04",
+"0.40",
+"0.73",
+"0.73"
+],
+[
+"Energy",
+"RBOB",
+"0.31",
+"0.35",
+"0.39",
+"-0.11",
+"0.34",
+"0.60",
+"0.61"
+],
+[
+"Energy",
+"Heating Oil",
+"0.68",
+"0.61",
+"0.36",
+"-0.22",
+"0.26",
+"0.73",
+"0.75"
+],
+[
+"Energy",
+"Henry Hub",
+"0.04",
+"0.28",
+"0.32",
+"-0.10",
+"-0.39",
+"0.03",
+"0.01"
+],
+[
+"Base Metals",
+"Copper",
+"-0.27",
+"0.18",
+"0.15",
+"0.13",
+"0.02",
+"0.08",
+"0.02"
+],
+[
+"Base Metals",
+"Aluminium",
+"0.26",
+"0.30",
+"0.12",
+"0.18",
+"-0.01",
+"0.36",
+"0.45"
+],
+[
+"Base Metals",
+"Lead",
+"-0.52",
+"-0.14",
+"-0.16",
+"0.45",
+"0.05",
+"-0.24",
+"0.01"
+],
+[
+"Base Metals",
+"Zinc",
+"-0.13",
+"0.15",
+"0.05",
+"0.41",
+"-0.15",
+"0.10",
+"0.02"
+],
+[
+"Precious Metals",
+"Gold",
+"0.10",
+"0.06",
+"-0.06",
+"-0.20",
+"0.02",
+"-0.03",
+"-0.11"
+],
+[
+"Precious Metals",
+"Silver",
+"-0.01",
+"0.20",
+"-0.02",
+"-0.02",
+"0.14",
+"0.13",
+"0.13"
+],
+[
+"Precious Metals",
+"Platinum",
+"-0.11",
+"0.10",
+"0.05",
+"0.09",
+"0.08",
+"0.07",
+"0.16"
+],
+[
+"Precious Metals",
+"Palladium",
+"-0.34",
+"-0.29",
+"-0.25",
+"-0.02",
+"0.02",
+"-0.44",
+"-0.46"
+],
+[
+"Agriculture",
+"Corn",
+"-0.23",
+"-0.09",
+"-0.14",
+"-0.35",
+"0.27",
+"-0.23",
+"-0.22"
+],
+[
+"Agriculture",
+"Wheat",
+"-0.21",
+"-0.04",
+"-0.48",
+"0.18",
+"0.22",
+"-0.16",
+"-0.14"
+],
+[
+"Agriculture",
+"Soybean",
+"-0.05",
+"-0.09",
+"-0.20",
+"-0.16",
+"0.37",
+"-0.06",
+"-0.08"
+],
+[
+"Agriculture",
+"Coffee",
+"0.13",
+"0.13",
+"0.13",
+"0.01",
+"-0.28",
+"0.05",
+"-0.03"
+],
+[
+"Agriculture",
+"Live Cattle",
+"0.05",
+"-0.55",
+"-0.55",
+"-0.28",
+"0.11",
+"-0.57",
+"-0.55"
+],
+[
+"Agriculture",
+"Sugar",
+"-0.04",
+"-0.04",
+"0.04",
+"-0.06",
+"-0.07",
+"-0.06",
+"-0.19"
+]
+],
+"widths": [
+1.2,
+1.0,
+0.55,
+0.55,
+0.7,
+0.55,
+0.55,
+0.7,
+0.7
+]
+},
+"A4": {
+"title": "Product five-signal portfolios, classical asset classes: stability and curve shape, before costs",
+"header": [
+"Product",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Years positive",
+"Best year",
+"IR without best year",
+"Share of class return",
+"Days in contango"
+],
+"rows": [
+[
+"WTI",
+"0.74",
+"1.23",
+"0.64",
+"10 of 15",
+"2020",
+"0.68",
+"32%",
+"35%"
+],
+[
+"Brent",
+"0.66",
+"1.52",
+"0.12",
+"11 of 15",
+"2020",
+"0.55",
+"25%",
+"28%"
+],
+[
+"RBOB",
+"-0.16",
+"1.21",
+"0.72",
+"9 of 15",
+"2020",
+"0.38",
+"19%",
+"21%"
+],
+[
+"Heating Oil",
+"0.27",
+"1.11",
+"0.78",
+"10 of 15",
+"2020",
+"0.48",
+"23%",
+"37%"
+],
+[
+"Henry Hub",
+"0.20",
+"-0.24",
+"0.12",
+"7 of 15",
+"2022",
+"-0.09",
+"2%",
+"70%"
+],
+[
+"Copper",
+"-0.21",
+"0.61",
+"-0.13",
+"7 of 15",
+"2020",
+"-0.11",
+"27%",
+"62%"
+],
+[
+"Aluminium",
+"0.82",
+"-0.47",
+"0.81",
+"9 of 15",
+"2022",
+"0.21",
+"131%",
+"88%"
+],
+[
+"Lead",
+"0.22",
+"-0.30",
+"-0.59",
+"4 of 15",
+"2015",
+"-0.37",
+"-100%",
+"85%"
+],
+[
+"Zinc",
+"0.35",
+"0.46",
+"-0.53",
+"10 of 15",
+"2015",
+"0.02",
+"41%",
+"61%"
+],
+[
+"Gold",
+"0.36",
+"-0.96",
+"0.29",
+"6 of 15",
+"2016",
+"-0.14",
+"",
+"100%"
+],
+[
+"Silver",
+"0.07",
+"0.35",
+"0.03",
+"9 of 15",
+"2019",
+"0.07",
+"",
+"100%"
+],
+[
+"Platinum",
+"-0.36",
+"0.36",
+"0.09",
+"11 of 15",
+"2020",
+"0.01",
+"",
+"99%"
+],
+[
+"Palladium",
+"-0.17",
+"-0.11",
+"-0.86",
+"6 of 15",
+"2018",
+"-0.54",
+"",
+"72%"
+],
+[
+"Corn",
+"-0.14",
+"-0.62",
+"0.12",
+"6 of 15",
+"2023",
+"-0.32",
+"",
+"69%"
+],
+[
+"Wheat",
+"-0.10",
+"-0.54",
+"0.04",
+"7 of 15",
+"2014",
+"-0.29",
+"",
+"94%"
+],
+[
+"Soybean",
+"-0.27",
+"0.46",
+"-0.32",
+"7 of 15",
+"2020",
+"-0.17",
+"",
+"44%"
+],
+[
+"Coffee",
+"0.63",
+"0.36",
+"-0.69",
+"8 of 15",
+"2012",
+"-0.11",
+"",
+"71%"
+],
+[
+"Live Cattle",
+"-0.56",
+"-0.67",
+"-0.44",
+"4 of 15",
+"2017",
+"-0.75",
+"",
+"50%"
+],
+[
+"Sugar",
+"0.11",
+"0.20",
+"-0.51",
+"6 of 15",
+"2020",
+"-0.16",
+"",
+"56%"
+]
+],
+"widths": [
+1.0,
+0.6,
+0.6,
+0.6,
+0.7,
+0.55,
+0.7,
+0.75,
+0.7
+],
+"note": "Years positive counts calendar years 2012–2025 and 2026 to 30 September with a positive log return. IR without best year removes the calendar year with the largest log return. Share of class return: the product's summed log return as a share of the sum over the products of its asset class (negative when the product lost). Days in contango: share of days on which the nearest contract traded below the contract about a year out (Figure 5.1)."
+},
+"A5": {
+"title": "Correlation of the daily returns of the four asset-class portfolios, 2012–2026",
+"header": [
+"",
+"Energy",
+"Base Metals",
+"Precious Metals",
+"Agriculture"
+],
+"rows": [
+[
+"Energy",
+"1.00",
+"0.06",
+"0.03",
+"0.04"
+],
+[
+"Base Metals",
+"0.06",
+"1.00",
+"0.12",
+"0.03"
+],
+[
+"Precious Metals",
+"0.03",
+"0.12",
+"1.00",
+"0.04"
+],
+[
+"Agriculture",
+"0.04",
+"0.03",
+"0.04",
+"1.00"
+]
+],
+"widths": [
+1.5,
+1.2,
+1.2,
+1.2,
+1.2
+]
+},
+"B1": {
+"title": "Energy buckets and their combinations, before costs",
+"header": [
+"Portfolio",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Petroleum, equal weight",
+"1.00",
+"0.53",
+"1.52",
+"0.91",
+"13.2",
+"13.1",
+"19.4"
+],
+[
+"Petroleum, inverse volatility",
+"1.06",
+"0.63",
+"1.60",
+"0.94",
+"13.6",
+"12.8",
+"20.2"
+],
+[
+"Gas and Emissions, equal weight",
+"0.59",
+"0.34",
+"1.22",
+"0.32",
+"9.6",
+"16.4",
+"32.9"
+],
+[
+"Gas and Emissions, inverse volatility",
+"0.57",
+"0.36",
+"1.19",
+"0.29",
+"9.0",
+"15.9",
+"30.3"
+],
+[
+"NGL, equal weight",
+"1.28",
+"0.64",
+"2.05",
+"1.02",
+"15.1",
+"11.8",
+"22.5"
+],
+[
+"NGL, inverse volatility",
+"1.25",
+"0.57",
+"1.89",
+"1.15",
+"14.8",
+"11.8",
+"20.4"
+],
+[
+"Petroleum + Gas and Emissions",
+"1.03",
+"0.60",
+"1.91",
+"0.72",
+"11.5",
+"11.1",
+"20.1"
+],
+[
+"Petroleum + NGL",
+"1.33",
+"0.74",
+"2.07",
+"1.09",
+"14.1",
+"10.6",
+"16.9"
+],
+[
+"Gas and Emissions + NGL",
+"1.15",
+"0.64",
+"2.21",
+"0.73",
+"12.4",
+"10.8",
+"20.7"
+],
+[
+"All three: equal / equal",
+"1.32",
+"0.77",
+"2.35",
+"0.93",
+"12.7",
+"9.6",
+"17.2"
+],
+[
+"All three: equal / inverse vol",
+"1.32",
+"0.84",
+"2.13",
+"1.02",
+"11.9",
+"9.1",
+"16.3"
+],
+[
+"All three: inverse vol / equal",
+"1.33",
+"0.81",
+"2.30",
+"0.97",
+"12.6",
+"9.4",
+"14.6"
+],
+[
+"All three: inverse vol / inverse vol",
+"1.33",
+"0.87",
+"2.05",
+"1.11",
+"11.8",
+"8.9",
+"13.8"
+]
+],
+"widths": [
+2.1,
+0.55,
+0.62,
+0.62,
+0.62,
+0.65,
+0.7,
+0.7
+],
+"note": "For the portfolio of all three buckets, the first term is the weighting of the signals within each bucket and the second the weighting of the buckets. Pairs use equal weights throughout. Maximum drawdown is shown as a positive percentage loss."
+},
+"B2": {
+"title": "Information ratio by signal and energy bucket, full sample and sub-periods, before costs",
+"header": [
+"Bucket",
+"Signal",
+"Full",
+"2012–16",
+"2017–21",
+"2022–26"
+],
+"rows": [
+[
+"Petroleum",
+"Momentum",
+"0.63",
+"0.60",
+"0.72",
+"0.57"
+],
+[
+"Petroleum",
+"Carry",
+"0.51",
+"0.51",
+"0.69",
+"0.36"
+],
+[
+"Petroleum",
+"Carry-Momentum",
+"0.84",
+"1.03",
+"1.05",
+"0.55"
+],
+[
+"Petroleum",
+"Value",
+"-0.11",
+"-0.39",
+"0.13",
+"-0.11"
+],
+[
+"Petroleum",
+"Skewness",
+"0.42",
+"-0.32",
+"0.60",
+"0.89"
+],
+[
+"Gas and Emissions",
+"Momentum",
+"0.29",
+"-0.25",
+"1.39",
+"-0.11"
+],
+[
+"Gas and Emissions",
+"Carry",
+"0.44",
+"0.41",
+"1.07",
+"0.05"
+],
+[
+"Gas and Emissions",
+"Carry-Momentum",
+"0.51",
+"0.15",
+"1.27",
+"0.24"
+],
+[
+"Gas and Emissions",
+"Value",
+"-0.13",
+"-0.09",
+"-0.83",
+"0.50"
+],
+[
+"Gas and Emissions",
+"Skewness",
+"0.31",
+"0.69",
+"0.31",
+"0.14"
+],
+[
+"NGL",
+"Momentum",
+"0.94",
+"0.79",
+"1.64",
+"0.34"
+],
+[
+"NGL",
+"Carry",
+"0.88",
+"1.12",
+"1.05",
+"0.46"
+],
+[
+"NGL",
+"Carry-Momentum",
+"0.94",
+"0.75",
+"0.97",
+"1.16"
+],
+[
+"NGL",
+"Value",
+"0.07",
+"-0.42",
+"-0.01",
+"0.93"
+],
+[
+"NGL",
+"Skewness",
+"0.16",
+"-0.73",
+"1.05",
+"0.07"
+]
+],
+"widths": [
+1.4,
+1.5,
+0.8,
+0.8,
+0.8,
+0.8
+]
+},
+"B3": {
+"title": "Information ratio by product and signal, energy buckets, 2012–2026, before costs",
+"header": [
+"Asset class",
+"Product",
+"Mom.",
+"Carry",
+"Carry-Mom.",
+"Value",
+"Skew.",
+"Five-signal",
+"Inverse vol"
+],
+"rows": [
+[
+"Petroleum",
+"WTI",
+"0.51",
+"0.17",
+"0.89",
+"-0.06",
+"0.33",
+"0.87",
+"0.92"
+],
+[
+"Petroleum",
+"Brent",
+"0.45",
+"0.30",
+"0.53",
+"0.04",
+"0.40",
+"0.73",
+"0.73"
+],
+[
+"Petroleum",
+"RBOB",
+"0.31",
+"0.35",
+"0.39",
+"-0.11",
+"0.34",
+"0.60",
+"0.61"
+],
+[
+"Petroleum",
+"Heating Oil",
+"0.68",
+"0.61",
+"0.36",
+"-0.22",
+"0.26",
+"0.73",
+"0.75"
+],
+[
+"Petroleum",
+"Gas Oil",
+"0.66",
+"0.63",
+"0.72",
+"-0.14",
+"0.43",
+"0.96",
+"0.96"
+],
+[
+"Gas and Emissions",
+"Henry Hub",
+"0.04",
+"0.28",
+"0.32",
+"-0.10",
+"-0.39",
+"0.03",
+"0.01"
+],
+[
+"Gas and Emissions",
+"TTF",
+"0.53",
+"0.60",
+"0.50",
+"-0.07",
+"0.65",
+"0.84",
+"0.81"
+],
+[
+"Gas and Emissions",
+"UK Gas",
+"0.34",
+"0.27",
+"0.22",
+"0.03",
+"0.40",
+"0.55",
+"0.48"
+],
+[
+"Gas and Emissions",
+"EUA",
+"-0.20",
+"-0.08",
+"0.19",
+"-0.22",
+"0.08",
+"-0.11",
+"-0.11"
+],
+[
+"NGL",
+"Ethane",
+"0.85",
+"0.28",
+"0.20",
+"-0.09",
+"0.28",
+"0.58",
+"0.51"
+],
+[
+"NGL",
+"Propane",
+"0.70",
+"0.99",
+"0.90",
+"0.02",
+"-0.07",
+"1.04",
+"0.94"
+],
+[
+"NGL",
+"Butane",
+"1.15",
+"0.96",
+"0.57",
+"0.26",
+"-0.05",
+"1.18",
+"1.18"
+],
+[
+"NGL",
+"Natural Gasoline",
+"0.07",
+"0.23",
+"0.86",
+"0.07",
+"0.27",
+"0.67",
+"0.79"
+]
+],
+"widths": [
+1.2,
+1.0,
+0.55,
+0.55,
+0.7,
+0.55,
+0.55,
+0.7,
+0.7
+]
+},
+"B4": {
+"title": "Product five-signal portfolios, energy buckets: stability over time and contribution, before costs",
+"header": [
+"Product",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Years positive",
+"Best year",
+"IR without best year",
+"Best three years' share",
+"Share of bucket return"
+],
+"rows": [
+[
+"WTI",
+"0.74",
+"1.23",
+"0.64",
+"10 of 15",
+"2020",
+"0.68",
+"72%",
+"24%"
+],
+[
+"Brent",
+"0.66",
+"1.52",
+"0.12",
+"11 of 15",
+"2020",
+"0.55",
+"79%",
+"19%"
+],
+[
+"RBOB",
+"-0.16",
+"1.21",
+"0.72",
+"9 of 15",
+"2020",
+"0.38",
+"96%",
+"14%"
+],
+[
+"Heating Oil",
+"0.27",
+"1.11",
+"0.78",
+"10 of 15",
+"2020",
+"0.48",
+"90%",
+"17%"
+],
+[
+"Gas Oil",
+"0.31",
+"1.21",
+"1.29",
+"11 of 15",
+"2020",
+"0.78",
+"68%",
+"25%"
+],
+[
+"Henry Hub",
+"0.20",
+"-0.24",
+"0.12",
+"7 of 15",
+"2022",
+"-0.09",
+"793%",
+"2%"
+],
+[
+"TTF",
+"0.71",
+"1.76",
+"0.56",
+"13 of 15",
+"2021",
+"0.62",
+"68%",
+"63%"
+],
+[
+"UK Gas",
+"0.79",
+"1.35",
+"0.10",
+"11 of 15",
+"2021",
+"0.37",
+"81%",
+"41%"
+],
+[
+"EUA",
+"-0.22",
+"0.15",
+"-0.24",
+"7 of 15",
+"2021",
+"-0.21",
+"",
+"-7%"
+],
+[
+"Ethane",
+"0.23",
+"1.18",
+"0.28",
+"10 of 15",
+"2018",
+"0.44",
+"76%",
+"21%"
+],
+[
+"Propane",
+"0.95",
+"1.24",
+"0.91",
+"12 of 15",
+"2021",
+"0.89",
+"52%",
+"29%"
+],
+[
+"Butane",
+"0.55",
+"1.79",
+"1.13",
+"13 of 15",
+"2020",
+"1.05",
+"52%",
+"31%"
+],
+[
+"Natural Gasoline",
+"-0.11",
+"1.35",
+"0.66",
+"10 of 15",
+"2026",
+"0.49",
+"75%",
+"19%"
+]
+],
+"widths": [
+1.0,
+0.6,
+0.6,
+0.6,
+0.7,
+0.55,
+0.7,
+0.75,
+0.75
+],
+"note": "As Table A.4. Best three years' share: the summed log return of the three best calendar years as a share of the total, shown only when the total is positive."
+},
+"B5": {
+"title": "Long and short legs: summed log return of each signal on long and on short days, 2012–2026, before costs",
+"header": [
+"Product",
+"Momentum",
+"Carry",
+"Carry-Mom.",
+"Value",
+"Skewness"
+],
+"rows": [
+[
+"WTI",
+"1.47 / 1.64",
+"0.49 / 0.66",
+"2.46 / 2.63",
+"-0.58 / 0.24",
+"0.89 / 1.06"
+],
+[
+"Brent",
+"1.39 / 0.87",
+"1.03 / 0.51",
+"1.57 / 1.05",
+"-0.18 / 0.36",
+"1.27 / 0.74"
+],
+[
+"RBOB",
+"1.40 / 0.20",
+"1.49 / 0.30",
+"1.60 / 0.40",
+"0.09 / -0.63",
+"1.44 / 0.25"
+],
+[
+"Heating Oil",
+"2.18 / 0.94",
+"2.03 / 0.79",
+"1.49 / 0.25",
+"-0.15 / -0.88",
+"1.24 / 0.00"
+],
+[
+"Gas Oil",
+"2.35 / 0.95",
+"2.28 / 0.89",
+"2.47 / 1.07",
+"0.06 / -0.80",
+"1.82 / 0.42"
+],
+[
+"Henry Hub",
+"-1.84 / 2.13",
+"-1.00 / 2.96",
+"-0.87 / 3.10",
+"-1.41 / 0.75",
+"-3.61 / 0.35"
+],
+[
+"TTF",
+"1.23 / 2.86",
+"1.35 / 3.27",
+"0.99 / 2.91",
+"-0.65 / 0.01",
+"1.54 / 3.45"
+],
+[
+"UK Gas",
+"-0.49 / 3.44",
+"-0.76 / 3.13",
+"-0.97 / 2.92",
+"-1.49 / 1.73",
+"-0.21 / 3.68"
+],
+[
+"EUA",
+"0.49 / -1.96",
+"0.85 / -1.41",
+"1.79 / -0.47",
+"0.24 / -1.84",
+"1.40 / -0.86"
+],
+[
+"Ethane",
+"1.12 / 3.50",
+"-0.33 / 2.05",
+"-0.58 / 1.79",
+"-0.80 / 0.25",
+"-0.34 / 2.04"
+],
+[
+"Propane",
+"1.53 / 1.85",
+"2.14 / 2.46",
+"1.95 / 2.28",
+"0.05 / 0.03",
+"-0.36 / -0.04"
+],
+[
+"Butane",
+"3.16 / 1.91",
+"2.79 / 1.54",
+"2.00 / 0.75",
+"1.05 / 0.09",
+"0.48 / -0.77"
+],
+[
+"Natural Gasoline",
+"0.41 / 0.00",
+"0.85 / 0.44",
+"2.39 / 1.98",
+"0.09 / 0.25",
+"0.95 / 0.54"
+]
+],
+"widths": [
+1.2,
+1.05,
+1.05,
+1.05,
+1.05,
+1.05
+],
+"note": "Each cell shows the summed daily log return earned while the signal was long, then while it was short (log units; 1.00 is a doubling)."
+},
+"B6": {
+"title": "Return by state of the futures curve: annualised log return on backwardation and on contango days (%), before costs",
+"header": [
+"Product",
+"Days in contango",
+"Momentum",
+"Carry",
+"Carry-Mom.",
+"Value",
+"Skewness"
+],
+"rows": [
+[
+"WTI",
+"35%",
+"10.8 / 40.5",
+"-0.3 / 22.7",
+"24.0 / 54.0",
+"9.1 / -23.4",
+"22.4 / -3.9"
+],
+[
+"Brent",
+"28%",
+"2.8 / 46.4",
+"3.3 / 28.1",
+"6.1 / 46.3",
+"11.7 / -25.9",
+"18.9 / -1.2"
+],
+[
+"RBOB",
+"21%",
+"5.0 / 32.6",
+"10.0 / 20.1",
+"9.5 / 28.5",
+"2.8 / -27.7",
+"17.1 / -9.2"
+],
+[
+"Heating Oil",
+"37%",
+"14.9 / 31.5",
+"9.6 / 34.7",
+"5.3 / 22.4",
+"-9.2 / -3.4",
+"16.5 / -4.7"
+],
+[
+"Gas Oil",
+"35%",
+"15.2 / 33.0",
+"18.3 / 27.6",
+"17.1 / 36.7",
+"-1.6 / -11.5",
+"22.7 / 3.4"
+],
+[
+"Henry Hub",
+"70%",
+"22.4 / -7.2",
+"34.0 / 4.4",
+"51.3 / -0.7",
+"15.5 / -12.8",
+"4.2 / -33.4"
+],
+[
+"TTF",
+"57%",
+"10.1 / 52.2",
+"50.2 / 22.5",
+"38.8 / 22.0",
+"-14.8 / 2.5",
+"8.5 / 60.5"
+],
+[
+"UK Gas",
+"67%",
+"15.7 / 21.5",
+"17.5 / 14.9",
+"8.6 / 14.9",
+"-25.7 / 15.0",
+"64.6 / 3.5"
+],
+[
+"EUA",
+"100%",
+"nan / -9.7",
+"nan / -3.7",
+"nan / 8.8",
+"nan / -10.6",
+"nan / 3.6"
+],
+[
+"Ethane",
+"67%",
+"53.9 / 21.3",
+"37.6 / -0.3",
+"28.8 / -1.7",
+"2.2 / -7.1",
+"49.4 / -7.1"
+],
+[
+"Propane",
+"37%",
+"20.2 / 27.0",
+"30.8 / 31.3",
+"34.6 / 18.2",
+"17.5 / -27.2",
+"13.2 / -28.5"
+],
+[
+"Butane",
+"18%",
+"31.8 / 48.0",
+"21.8 / 63.8",
+"15.4 / 33.6",
+"22.3 / -56.9",
+"8.4 / -47.7"
+],
+[
+"Natural Gasoline",
+"24%",
+"3.2 / 1.2",
+"11.3 / 2.1",
+"23.6 / 48.7",
+"7.7 / -14.6",
+"16.7 / -10.8"
+]
+],
+"widths": [
+1.1,
+0.7,
+0.95,
+0.95,
+0.95,
+0.95,
+0.95
+],
+"note": "Each cell shows the backwardation-day value, then the contango-day value. Curve state from the long tenor pair: F1/F13 (Petroleum, Henry Hub, TTF, UK Gas), F1/F5 (EUA), F2/F14 (NGL)."
+},
+"B7": {
+"title": "Mean slope of the front of the curve by calendar month, ln(near/far) in per cent, 2012–2026",
+"header": [
+"Product",
+"Spread",
+"Jan",
+"Feb",
+"Mar",
+"Apr",
+"May",
+"Jun",
+"Jul",
+"Aug",
+"Sep",
+"Oct",
+"Nov",
+"Dec"
+],
+"rows": [
+[
+"WTI",
+"F1/F3",
+"-0.6",
+"-0.9",
+"-0.7",
+"-1.9",
+"0.3",
+"0.7",
+"1.2",
+"0.5",
+"0.8",
+"0.2",
+"-0.5",
+"-0.8"
+],
+[
+"Brent",
+"F1/F3",
+"0.2",
+"0.5",
+"0.5",
+"0.1",
+"0.8",
+"0.8",
+"1.0",
+"0.7",
+"1.1",
+"0.6",
+"0.2",
+"0.0"
+],
+[
+"RBOB",
+"F1/F3",
+"-10.3",
+"-9.8",
+"0.5",
+"0.9",
+"2.4",
+"3.0",
+"9.9",
+"9.7",
+"4.6",
+"2.7",
+"1.1",
+"-1.2"
+],
+[
+"Heating Oil",
+"F1/F3",
+"2.0",
+"1.9",
+"2.1",
+"0.8",
+"0.2",
+"-0.1",
+"0.0",
+"0.1",
+"0.9",
+"1.0",
+"0.7",
+"0.6"
+],
+[
+"Gas Oil",
+"F1/F3",
+"0.6",
+"1.1",
+"2.6",
+"0.8",
+"0.3",
+"0.6",
+"0.9",
+"0.7",
+"1.7",
+"1.7",
+"0.9",
+"-0.0"
+],
+[
+"Henry Hub",
+"F1/F2",
+"5.2",
+"-0.6",
+"-2.4",
+"-4.2",
+"-4.0",
+"-1.3",
+"-0.1",
+"-2.1",
+"-5.4",
+"-8.0",
+"-3.5",
+"1.8"
+],
+[
+"TTF",
+"F1/F2",
+"0.9",
+"1.2",
+"0.5",
+"-0.5",
+"-0.9",
+"-1.4",
+"-2.8",
+"-5.8",
+"-7.2",
+"-3.5",
+"-1.5",
+"-0.5"
+],
+[
+"UK Gas",
+"F1/F2",
+"2.7",
+"2.4",
+"2.0",
+"0.2",
+"-1.8",
+"-3.5",
+"-5.3",
+"-6.0",
+"-11.6",
+"-7.4",
+"-3.0",
+"-0.7"
+],
+[
+"EUA",
+"F1/F2",
+"-0.5",
+"-0.5",
+"-0.4",
+"-0.4",
+"-0.5",
+"-0.4",
+"-0.4",
+"-0.4",
+"-0.4",
+"-0.6",
+"-0.6",
+"-0.5"
+],
+[
+"Ethane",
+"F2/F4",
+"1.7",
+"1.5",
+"-0.2",
+"-1.9",
+"-1.5",
+"-2.4",
+"-3.4",
+"-2.9",
+"-1.8",
+"-1.5",
+"-2.2",
+"-0.6"
+],
+[
+"Propane",
+"F2/F4",
+"5.8",
+"4.3",
+"1.4",
+"-0.3",
+"-1.2",
+"-2.9",
+"-2.4",
+"-2.4",
+"-1.0",
+"-1.1",
+"-0.2",
+"3.5"
+],
+[
+"Butane",
+"F2/F4",
+"9.8",
+"5.3",
+"2.0",
+"0.2",
+"-0.9",
+"-2.5",
+"-1.9",
+"-1.1",
+"-0.0",
+"0.5",
+"2.7",
+"7.3"
+],
+[
+"Natural Gasoline",
+"F2/F4",
+"1.3",
+"1.7",
+"2.5",
+"0.8",
+"0.2",
+"-1.2",
+"-0.1",
+"0.1",
+"0.3",
+"-0.0",
+"0.1",
+"1.1"
+]
+],
+"widths": [
+1.05,
+0.5,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41,
+0.41
+],
+"size": 7.5,
+"note": "Positive values are backwardation. For the NGL swaps F2 is the first tradable contract."
+},
+"B8": {
+"title": "Position changes per year by product and signal, 2012–2026",
+"header": [
+"Product",
+"Momentum",
+"Carry",
+"Carry-Mom.",
+"Value",
+"Skewness"
+],
+"rows": [
+[
+"WTI",
+"24.7",
+"20.6",
+"44.6",
+"10.3",
+"4.1"
+],
+[
+"Brent",
+"25.8",
+"23.6",
+"51.0",
+"9.8",
+"2.1"
+],
+[
+"RBOB",
+"29.3",
+"23.1",
+"47.6",
+"9.4",
+"2.7"
+],
+[
+"Heating Oil",
+"28.4",
+"25.5",
+"44.5",
+"9.9",
+"6.5"
+],
+[
+"Gas Oil",
+"26.6",
+"31.2",
+"48.4",
+"11.4",
+"5.0"
+],
+[
+"Henry Hub",
+"31.3",
+"23.3",
+"53.3",
+"16.3",
+"3.0"
+],
+[
+"TTF",
+"25.9",
+"14.6",
+"53.2",
+"9.1",
+"6.1"
+],
+[
+"UK Gas",
+"29.7",
+"17.0",
+"50.4",
+"8.4",
+"5.1"
+],
+[
+"EUA",
+"31.0",
+"28.1",
+"65.1",
+"7.3",
+"7.3"
+],
+[
+"Ethane",
+"25.0",
+"21.0",
+"49.4",
+"6.7",
+"8.4"
+],
+[
+"Propane",
+"22.1",
+"15.6",
+"35.4",
+"7.3",
+"3.5"
+],
+[
+"Butane",
+"20.6",
+"17.9",
+"39.6",
+"9.9",
+"4.6"
+],
+[
+"Natural Gasoline",
+"29.9",
+"20.4",
+"47.2",
+"7.6",
+"4.6"
+]
+],
+"widths": [
+1.2,
+1.05,
+1.05,
+1.05,
+1.05,
+1.05
+],
+"note": "Sum of absolute daily changes in position divided by the number of years; a switch from long to short counts as two units; roll trades are excluded."
+},
+"B9": {
+"title": "Correlation of the daily returns of the product five-signal portfolios, energy, 2012–2026",
+"header": [
+"",
+"WTI",
+"Brent",
+"RBOB",
+"HO",
+"GO",
+"HH",
+"TTF",
+"UKG",
+"EUA",
+"C2",
+"C3",
+"C4",
+"NG"
+],
+"rows": [
+[
+"WTI",
+"1.00",
+"0.78",
+"0.47",
+"0.52",
+"0.48",
+"0.03",
+"0.09",
+"0.08",
+"0.06",
+"0.07",
+"0.20",
+"0.30",
+"0.57"
+],
+[
+"Brent",
+"0.78",
+"1.00",
+"0.47",
+"0.60",
+"0.51",
+"0.04",
+"0.10",
+"0.09",
+"0.03",
+"0.07",
+"0.22",
+"0.26",
+"0.55"
+],
+[
+"RBOB",
+"0.47",
+"0.47",
+"1.00",
+"0.42",
+"0.35",
+"0.01",
+"0.06",
+"0.07",
+"0.06",
+"0.07",
+"0.21",
+"0.23",
+"0.46"
+],
+[
+"Heating Oil",
+"0.52",
+"0.60",
+"0.42",
+"1.00",
+"0.65",
+"0.04",
+"0.09",
+"0.07",
+"0.04",
+"0.07",
+"0.19",
+"0.24",
+"0.44"
+],
+[
+"Gas Oil",
+"0.48",
+"0.51",
+"0.35",
+"0.65",
+"1.00",
+"0.03",
+"0.08",
+"0.06",
+"0.01",
+"0.05",
+"0.18",
+"0.20",
+"0.38"
+],
+[
+"Henry Hub",
+"0.03",
+"0.04",
+"0.01",
+"0.04",
+"0.03",
+"1.00",
+"0.05",
+"0.06",
+"0.03",
+"0.26",
+"0.05",
+"0.02",
+"0.02"
+],
+[
+"TTF",
+"0.09",
+"0.10",
+"0.06",
+"0.09",
+"0.08",
+"0.05",
+"1.00",
+"0.78",
+"0.02",
+"0.06",
+"0.06",
+"0.05",
+"0.07"
+],
+[
+"UK Gas",
+"0.08",
+"0.09",
+"0.07",
+"0.07",
+"0.06",
+"0.06",
+"0.78",
+"1.00",
+"0.02",
+"0.05",
+"0.07",
+"0.03",
+"0.06"
+],
+[
+"EUA",
+"0.06",
+"0.03",
+"0.06",
+"0.04",
+"0.01",
+"0.03",
+"0.02",
+"0.02",
+"1.00",
+"0.06",
+"0.04",
+"0.06",
+"0.05"
+],
+[
+"Ethane",
+"0.07",
+"0.07",
+"0.07",
+"0.07",
+"0.05",
+"0.26",
+"0.06",
+"0.05",
+"0.06",
+"1.00",
+"0.17",
+"0.11",
+"0.09"
+],
+[
+"Propane",
+"0.20",
+"0.22",
+"0.21",
+"0.19",
+"0.18",
+"0.05",
+"0.06",
+"0.07",
+"0.04",
+"0.17",
+"1.00",
+"0.54",
+"0.30"
+],
+[
+"Butane",
+"0.30",
+"0.26",
+"0.23",
+"0.24",
+"0.20",
+"0.02",
+"0.05",
+"0.03",
+"0.06",
+"0.11",
+"0.54",
+"1.00",
+"0.36"
+],
+[
+"Natural Gasoline",
+"0.57",
+"0.55",
+"0.46",
+"0.44",
+"0.38",
+"0.02",
+"0.07",
+"0.06",
+"0.05",
+"0.09",
+"0.30",
+"0.36",
+"1.00"
+]
+],
+"widths": [
+1.05,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42,
+0.42
+],
+"size": 7,
+"note": "HO Heating Oil, GO Gas Oil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline."
+},
+"B10": {
+"title": "Calendar-year log return of the energy bucket portfolios (%), before costs",
+"header": [
+"Year",
+"Petroleum",
+"Gas and Emissions",
+"NGL",
+"All three buckets"
+],
+"rows": [
+[
+"2012",
+"2.4",
+"-13.2",
+"9.7",
+"-0.3"
+],
+[
+"2013",
+"0.7",
+"-1.9",
+"2.9",
+"0.5"
+],
+[
+"2014",
+"7.4",
+"18.8",
+"19.0",
+"15.1"
+],
+[
+"2015",
+"9.0",
+"1.4",
+"-14.5",
+"-1.3"
+],
+[
+"2016",
+"4.6",
+"12.3",
+"10.2",
+"9.0"
+],
+[
+"2017",
+"2.4",
+"-12.1",
+"5.3",
+"-1.5"
+],
+[
+"2018",
+"9.6",
+"-0.6",
+"27.5",
+"12.2"
+],
+[
+"2019",
+"-2.8",
+"12.2",
+"14.6",
+"8.0"
+],
+[
+"2020",
+"63.1",
+"28.2",
+"43.5",
+"44.9"
+],
+[
+"2021",
+"24.5",
+"56.8",
+"31.6",
+"37.7"
+],
+[
+"2022",
+"22.0",
+"21.6",
+"32.3",
+"25.3"
+],
+[
+"2023",
+"4.6",
+"17.0",
+"11.2",
+"11.0"
+],
+[
+"2024",
+"-8.1",
+"2.4",
+"-1.1",
+"-2.3"
+],
+[
+"2025",
+"-6.1",
+"-11.4",
+"-11.9",
+"-9.8"
+],
+[
+"2026 (to 30 Sep)",
+"48.7",
+"2.0",
+"27.0",
+"25.9"
+]
+],
+"widths": [
+1.3,
+1.2,
+1.3,
+1.2,
+1.3
+]
+},
+"B11": {
+"title": "Energy portfolios against a passive long portfolio of the same contracts, monthly, 2012–2026, before costs",
+"header": [
+"Portfolio",
+"Correlation",
+"Beta",
+"Variance explained",
+"Return not explained, % a year",
+"IR of passive",
+"Mean month, passive worst 10% (%)",
+"Mean month, passive best 10% (%)",
+"Mean month, other 80% (%)"
+],
+"rows": [
+[
+"Petroleum",
+"0.20",
+"0.07",
+"4%",
+"11.9",
+"0.17",
+"2.7",
+"5.3",
+"0.3"
+],
+[
+"Gas and Emissions",
+"0.06",
+"0.03",
+"0%",
+"9.4",
+"-0.31",
+"2.8",
+"2.8",
+"0.2"
+],
+[
+"NGL",
+"0.21",
+"0.08",
+"4%",
+"14.2",
+"-0.06",
+"3.0",
+"7.0",
+"0.2"
+],
+[
+"All three buckets",
+"0.22",
+"0.08",
+"5%",
+"12.1",
+"-0.11",
+"2.1",
+"4.8",
+"0.4"
+]
+],
+"widths": [
+1.2,
+0.65,
+0.5,
+0.65,
+0.75,
+0.6,
+0.75,
+0.75,
+0.75
+],
+"note": "The passive portfolio holds every contract of the bucket long with equal weights, built from the same continuous series and combined in the same stages. Beta and the unexplained return come from a regression of the strategy's monthly log return on the passive portfolio's."
+},
+"B12": {
+"title": "Portfolio of all three buckets and the passive long portfolio in four episodes, cumulative return (%), before costs",
+"header": [
+"Episode",
+"From",
+"To",
+"All three buckets",
+"Passive long"
+],
+"rows": [
+[
+"Oil price collapse",
+"2014-07-01",
+"2016-02-29",
+"11.2",
+"-62.5"
+],
+[
+"COVID crash",
+"2020-01-01",
+"2020-04-30",
+"24.8",
+"-48.8"
+],
+[
+"Rally of 2021–22",
+"2021-01-01",
+"2022-06-30",
+"63.2",
+"195.0"
+],
+[
+"Decline of 2022–23",
+"2022-07-01",
+"2023-06-30",
+"30.1",
+"-50.0"
+]
+],
+"widths": [
+1.6,
+1.0,
+1.0,
+1.3,
+1.3
+]
+},
+"B13": {
+"title": "Product and signal pairs profitable in all three sub-periods, against chance",
+"header": [
+"Bucket",
+"Pairs",
+"Positive in all three sub-periods",
+"Share",
+"Expected by chance"
+],
+"rows": [
+[
+"Petroleum",
+"25",
+"12",
+"48%",
+"3.1"
+],
+[
+"Gas and Emissions",
+"20",
+"6",
+"30%",
+"2.5"
+],
+[
+"NGL",
+"20",
+"9",
+"45%",
+"2.5"
+]
+],
+"widths": [
+1.6,
+0.8,
+1.6,
+0.8,
+1.3
+],
+"note": "A signal without a premium is positive in each sub-period with probability one half, so it passes all three in about one case in eight."
+},
+"C1": {
+"title": "Inputs of the liquidity metric, Calendar 2025",
+"header": [
+"Product",
+"Multiplier (units)",
+"Price (USD per unit)",
+"Daily vol. σ₂₅",
+"ADV, strip (lots)",
+"ADV, held contract (lots)",
+"Days with a trade",
+"V, strip (USD m a day)",
+"V, held contract (USD m a day)",
+"L (days)"
+],
+"rows": [
+[
+"WTI",
+"1,000",
+"64.462",
+"1.93%",
+"837,025",
+"274,754",
+"100%",
+"53,956.2",
+"17,711.1",
+"0.000962"
+],
+[
+"Brent",
+"1,000",
+"67.652",
+"1.75%",
+"1,116,127",
+"332,388",
+"100%",
+"75,507.9",
+"22,486.7",
+"0.000755"
+],
+[
+"RBOB",
+"42,000",
+"2.024",
+"1.60%",
+"188,064",
+"67,175",
+"100%",
+"15,983.3",
+"5,709.1",
+"0.00391"
+],
+[
+"Heating Oil",
+"42,000",
+"2.276",
+"1.88%",
+"195,204",
+"65,391",
+"100%",
+"18,658.6",
+"6,250.4",
+"0.00284"
+],
+[
+"Gas Oil",
+"100",
+"676.379",
+"2.10%",
+"351,370",
+"79,944",
+"100%",
+"23,765.9",
+"5,407.3",
+"0.00201"
+],
+[
+"Henry Hub",
+"10,000",
+"3.683",
+"3.52%",
+"515,680",
+"143,514",
+"100%",
+"18,992.9",
+"5,285.8",
+"0.0015"
+],
+[
+"TTF",
+"730.5",
+"41.197",
+"2.61%",
+"270,092",
+"57,693",
+"99%",
+"8,128.3",
+"1,736.2",
+"0.00472"
+],
+[
+"UK Gas",
+"30,416.7",
+"1.188",
+"2.72%",
+"31,979",
+"9,179",
+"100%",
+"1,155.9",
+"331.8",
+"0.0318"
+],
+[
+"EUA",
+"1,000",
+"83.929",
+"1.55%",
+"30,103",
+"8,645",
+"99%",
+"2,526.5",
+"725.6",
+"0.0255"
+],
+[
+"Ethane",
+"42,000",
+"0.255",
+"2.70%",
+"4,483",
+"1,071",
+"99%",
+"48.0",
+"11.5",
+"0.773"
+],
+[
+"Propane",
+"42,000",
+"0.740",
+"1.89%",
+"19,181",
+"4,412",
+"100%",
+"596.5",
+"137.2",
+"0.0889"
+],
+[
+"Butane",
+"42,000",
+"0.900",
+"1.65%",
+"5,648",
+"1,379",
+"100%",
+"213.5",
+"52.2",
+"0.284"
+],
+[
+"Natural Gasoline",
+"42,000",
+"1.331",
+"1.74%",
+"835",
+"183",
+"99%",
+"46.7",
+"10.2",
+"1.23"
+],
+[
+"Naphtha",
+"1,000",
+"558.377",
+"1.65%",
+"12",
+"3",
+"55%",
+"6.5",
+"1.6",
+"9.36"
+]
+],
+"widths": [
+1.0,
+0.65,
+0.65,
+0.55,
+0.7,
+0.7,
+0.55,
+0.7,
+0.7,
+0.55
+],
+"size": 7.5,
+"note": "12-month strip unless stated; NGL volume is CME plus ICE, with price and volatility volume-weighted across the two exchanges. Prices in euros and pence are converted at 2025 average rates. L uses K = USD 1 million of daily risk; a lower L is a more liquid market."
+},
+"C2": {
+"title": "Capital at which one unit of one signal reaches the 10% threshold",
+"header": [
+"Product",
+"Bucket",
+"V (USD m a day)",
+"Portfolio of all three buckets (USD m)",
+"Bucket on its own (USD m)"
+],
+"rows": [
+[
+"WTI",
+"Petroleum",
+"53,956",
+"404,672",
+"134,891"
+],
+[
+"Brent",
+"Petroleum",
+"75,508",
+"566,310",
+"188,770"
+],
+[
+"RBOB",
+"Petroleum",
+"15,983",
+"119,875",
+"39,958"
+],
+[
+"Heating Oil",
+"Petroleum",
+"18,659",
+"139,940",
+"46,647"
+],
+[
+"Gas Oil",
+"Petroleum",
+"23,766",
+"178,244",
+"59,415"
+],
+[
+"Henry Hub",
+"Gas and Emissions",
+"18,993",
+"113,958",
+"37,986"
+],
+[
+"TTF",
+"Gas and Emissions",
+"8,128",
+"48,770",
+"16,257"
+],
+[
+"UK Gas",
+"Gas and Emissions",
+"1,156",
+"6,936",
+"2,312"
+],
+[
+"EUA",
+"Gas and Emissions",
+"2,527",
+"15,159",
+"5,053"
+],
+[
+"Ethane",
+"NGL",
+"48",
+"288",
+"96"
+],
+[
+"Propane",
+"NGL",
+"597",
+"3,579",
+"1,193"
+],
+[
+"Butane",
+"NGL",
+"214",
+"1,281",
+"427"
+],
+[
+"Natural Gasoline",
+"NGL",
+"47",
+"280",
+"93"
+],
+[
+"Naphtha (excluded)",
+"NGL",
+"6.5",
+"48",
+"16"
+]
+],
+"widths": [
+1.3,
+1.3,
+1.0,
+1.5,
+1.4
+],
+"note": "One unit of one signal is C × w / 5, with w the product's share of capital. Naphtha is shown inside a five-product NGL bucket. A net trade can be several units, so the penalty can start at lower capital."
+},
+"D1": {
+"title": "US Power (standalone): signals and portfolios, before costs",
+"header": [
+"Signal or portfolio",
+"IR 2017–2026",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Momentum",
+"0.22",
+"0.11",
+"0.31",
+"12.1",
+"55.3",
+"75.5"
+],
+[
+"Carry",
+"0.38",
+"2.25",
+"-0.39",
+"21.4",
+"55.9",
+"88.4"
+],
+[
+"Carry-Momentum",
+"-0.11",
+"0.27",
+"-0.32",
+"-6.0",
+"54.7",
+"87.5"
+],
+[
+"Value",
+"0.40",
+"0.86",
+"0.18",
+"23.1",
+"57.8",
+"75.6"
+],
+[
+"Skewness",
+"0.03",
+"-0.51",
+"0.41",
+"1.3",
+"51.7",
+"85.0"
+],
+[
+"Five-signal portfolio",
+"0.33",
+"0.93",
+"0.00",
+"9.8",
+"29.4",
+"46.9"
+],
+[
+"Inverse-vol portfolio",
+"0.34",
+"0.83",
+"0.08",
+"9.7",
+"28.1",
+"44.2"
+]
+],
+"widths": [
+1.8,
+0.75,
+0.75,
+0.75,
+0.8,
+0.8,
+0.8
+],
+"note": "ICE monthly power futures on PJM Western Hub (peak and off-peak), ERCOT North 345KV (peak and off-peak) and MISO Indiana Hub (peak). The data start in 2015 and Value needs two years of history, so results start in 2017. Not part of any portfolio in the report."
+},
+"D2": {
+"title": "US Power: information ratio by product and signal, 2017–2026, before costs",
+"header": [
+"Product",
+"Mom.",
+"Carry",
+"Carry-Mom.",
+"Value",
+"Skew.",
+"Five-signal"
+],
+"rows": [
+[
+"PJM Peak",
+"0.45",
+"0.09",
+"0.28",
+"0.37",
+"-0.44",
+"0.22"
+],
+[
+"PJM Off-peak",
+"0.10",
+"0.22",
+"0.18",
+"0.37",
+"-0.41",
+"0.12"
+],
+[
+"ERCOT Peak",
+"0.37",
+"0.69",
+"-0.09",
+"0.34",
+"0.12",
+"0.47"
+],
+[
+"ERCOT Off-peak",
+"-0.19",
+"-0.12",
+"-0.47",
+"0.20",
+"0.89",
+"-0.04"
+],
+[
+"MISO Peak",
+"0.02",
+"0.39",
+"0.08",
+"0.19",
+"0.04",
+"0.26"
+]
+],
+"widths": [
+1.4,
+0.75,
+0.75,
+0.85,
+0.75,
+0.75,
+0.85
+]
+},
+"A6": {
+"title": "Contribution of each asset class to the four-class portfolio, 2012–2026, before costs",
+"header": [
+"Asset class",
+"Summed log return of the class (%)",
+"Share of the portfolio's return"
+],
+"rows": [
+[
+"Energy",
+"138.2",
+"127%"
+],
+[
+"Base Metals",
+"9.0",
+"8%"
+],
+[
+"Precious Metals",
+"-15.6",
+"-14%"
+],
+[
+"Agriculture",
+"-22.8",
+"-21%"
+],
+[
+"Portfolio",
+"27.2",
+"100%"
+]
+],
+"widths": [
+2.0,
+2.2,
+2.0
+],
+"note": "The four asset classes are combined with equal weights on common dates, so each contributes a quarter of its own summed log return. Shares above 100% and below zero mean that the other classes together lost money."
+},
+"B14": {
+"title": "Contribution of each bucket to the portfolio of all three buckets, 2012–2026, before costs",
+"header": [
+"Bucket",
+"Summed log return of the bucket (%)",
+"Share of the portfolio's return"
+],
+"rows": [
+[
+"Petroleum",
+"182.0",
+"35%"
+],
+[
+"Gas and Emissions",
+"133.6",
+"26%"
+],
+[
+"NGL",
+"207.5",
+"40%"
+],
+[
+"Portfolio",
+"174.4",
+"100%"
+]
+],
+"widths": [
+2.0,
+2.2,
+2.0
+],
+"note": "As Table A.6, with three buckets each weighted one third."
+},
+"A7": {
+"title": "Energy: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"WTI",
+"Momentum",
+"0.51",
+"0.74",
+"0.55",
+"0.32",
+"23.5",
+"46.2",
+"61.3"
+],
+[
+"WTI",
+"Carry",
+"0.17",
+"0.27",
+"0.48",
+"-0.28",
+"8.1",
+"46.2",
+"74.4"
+],
+[
+"WTI",
+"Carry-Momentum",
+"0.89",
+"1.45",
+"0.84",
+"0.61",
+"41.2",
+"46.3",
+"53.4"
+],
+[
+"WTI",
+"Value",
+"-0.06",
+"-0.35",
+"-0.12",
+"0.37",
+"-2.2",
+"39.2",
+"88.6"
+],
+[
+"WTI",
+"Skewness",
+"0.33",
+"-0.24",
+"0.47",
+"0.74",
+"14.1",
+"43.3",
+"73.7"
+],
+[
+"WTI",
+"Five-signal portfolio",
+"0.87",
+"0.74",
+"1.23",
+"0.64",
+"16.0",
+"18.3",
+"29.1"
+],
+[
+"WTI",
+"Inverse-vol portfolio",
+"0.92",
+"0.71",
+"1.18",
+"0.86",
+"16.1",
+"17.5",
+"28.3"
+],
+[
+"Brent",
+"Momentum",
+"0.45",
+"0.56",
+"0.68",
+"0.12",
+"16.1",
+"35.8",
+"56.7"
+],
+[
+"Brent",
+"Carry",
+"0.30",
+"0.59",
+"0.76",
+"-0.35",
+"10.8",
+"35.8",
+"74.3"
+],
+[
+"Brent",
+"Carry-Momentum",
+"0.53",
+"0.94",
+"1.06",
+"-0.26",
+"18.9",
+"35.9",
+"80.3"
+],
+[
+"Brent",
+"Value",
+"0.04",
+"-0.42",
+"0.16",
+"0.44",
+"1.2",
+"32.0",
+"75.1"
+],
+[
+"Brent",
+"Skewness",
+"0.40",
+"-0.04",
+"0.70",
+"0.53",
+"14.3",
+"35.7",
+"55.6"
+],
+[
+"Brent",
+"Five-signal portfolio",
+"0.73",
+"0.66",
+"1.52",
+"0.12",
+"12.1",
+"16.5",
+"47.6"
+],
+[
+"Brent",
+"Inverse-vol portfolio",
+"0.73",
+"0.53",
+"1.54",
+"0.20",
+"11.4",
+"15.7",
+"42.6"
+],
+[
+"RBOB",
+"Momentum",
+"0.31",
+"0.32",
+"0.39",
+"0.21",
+"11.5",
+"37.0",
+"61.6"
+],
+[
+"RBOB",
+"Carry",
+"0.35",
+"0.00",
+"0.74",
+"0.24",
+"12.9",
+"37.0",
+"59.0"
+],
+[
+"RBOB",
+"Carry-Momentum",
+"0.39",
+"0.00",
+"0.44",
+"0.75",
+"14.5",
+"36.9",
+"57.6"
+],
+[
+"RBOB",
+"Value",
+"-0.11",
+"-0.32",
+"0.16",
+"-0.23",
+"-3.6",
+"33.2",
+"66.0"
+],
+[
+"RBOB",
+"Skewness",
+"0.34",
+"-0.33",
+"0.52",
+"0.84",
+"12.2",
+"36.2",
+"77.7"
+],
+[
+"RBOB",
+"Five-signal portfolio",
+"0.60",
+"-0.16",
+"1.21",
+"0.72",
+"9.3",
+"15.4",
+"34.2"
+],
+[
+"RBOB",
+"Inverse-vol portfolio",
+"0.61",
+"-0.22",
+"1.20",
+"0.86",
+"9.1",
+"14.9",
+"34.7"
+],
+[
+"Heating Oil",
+"Momentum",
+"0.68",
+"0.51",
+"0.87",
+"0.68",
+"23.6",
+"34.5",
+"53.0"
+],
+[
+"Heating Oil",
+"Carry",
+"0.61",
+"0.66",
+"0.44",
+"0.76",
+"21.0",
+"34.5",
+"61.2"
+],
+[
+"Heating Oil",
+"Carry-Momentum",
+"0.36",
+"0.35",
+"0.56",
+"0.22",
+"12.5",
+"34.5",
+"60.1"
+],
+[
+"Heating Oil",
+"Value",
+"-0.22",
+"-0.31",
+"0.22",
+"-0.47",
+"-6.8",
+"31.4",
+"70.8"
+],
+[
+"Heating Oil",
+"Skewness",
+"0.26",
+"-0.47",
+"0.45",
+"0.75",
+"8.8",
+"34.4",
+"67.1"
+],
+[
+"Heating Oil",
+"Five-signal portfolio",
+"0.73",
+"0.27",
+"1.11",
+"0.78",
+"11.3",
+"15.5",
+"27.2"
+],
+[
+"Heating Oil",
+"Inverse-vol portfolio",
+"0.75",
+"0.19",
+"1.26",
+"0.84",
+"11.2",
+"14.8",
+"29.3"
+],
+[
+"Henry Hub",
+"Momentum",
+"0.04",
+"0.32",
+"0.08",
+"-0.16",
+"2.0",
+"51.1",
+"79.8"
+],
+[
+"Henry Hub",
+"Carry",
+"0.28",
+"0.74",
+"-0.16",
+"0.37",
+"14.2",
+"51.0",
+"60.0"
+],
+[
+"Henry Hub",
+"Carry-Momentum",
+"0.32",
+"-0.03",
+"0.11",
+"0.85",
+"16.4",
+"51.1",
+"69.2"
+],
+[
+"Henry Hub",
+"Value",
+"-0.10",
+"-0.12",
+"0.10",
+"-0.21",
+"-4.4",
+"45.0",
+"82.5"
+],
+[
+"Henry Hub",
+"Skewness",
+"-0.39",
+"-0.32",
+"-0.54",
+"-0.33",
+"-19.9",
+"51.2",
+"97.6"
+],
+[
+"Henry Hub",
+"Five-signal portfolio",
+"0.03",
+"0.20",
+"-0.24",
+"0.12",
+"0.8",
+"22.8",
+"41.9"
+],
+[
+"Henry Hub",
+"Inverse-vol portfolio",
+"0.01",
+"0.16",
+"-0.26",
+"0.10",
+"0.2",
+"21.9",
+"43.8"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"A8": {
+"title": "Base Metals: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Copper",
+"Momentum",
+"-0.27",
+"-0.45",
+"-0.05",
+"-0.29",
+"-5.3",
+"19.9",
+"70.4"
+],
+[
+"Copper",
+"Carry",
+"0.18",
+"-0.24",
+"0.65",
+"0.14",
+"3.5",
+"20.0",
+"52.1"
+],
+[
+"Copper",
+"Carry-Momentum",
+"0.15",
+"0.21",
+"0.31",
+"-0.08",
+"2.9",
+"20.0",
+"41.0"
+],
+[
+"Copper",
+"Value",
+"0.13",
+"0.09",
+"0.10",
+"0.19",
+"2.1",
+"16.3",
+"42.4"
+],
+[
+"Copper",
+"Skewness",
+"0.02",
+"-0.01",
+"0.30",
+"-0.21",
+"0.4",
+"19.9",
+"57.6"
+],
+[
+"Copper",
+"Five-signal portfolio",
+"0.08",
+"-0.21",
+"0.61",
+"-0.13",
+"0.7",
+"8.5",
+"28.7"
+],
+[
+"Copper",
+"Inverse-vol portfolio",
+"0.02",
+"-0.37",
+"0.66",
+"-0.08",
+"0.2",
+"8.3",
+"26.8"
+],
+[
+"Aluminium",
+"Momentum",
+"0.26",
+"-0.02",
+"0.11",
+"0.66",
+"5.3",
+"20.1",
+"50.7"
+],
+[
+"Aluminium",
+"Carry",
+"0.30",
+"0.66",
+"-0.12",
+"0.39",
+"6.0",
+"20.1",
+"34.7"
+],
+[
+"Aluminium",
+"Carry-Momentum",
+"0.12",
+"0.54",
+"-0.51",
+"0.38",
+"2.4",
+"20.1",
+"55.1"
+],
+[
+"Aluminium",
+"Value",
+"0.18",
+"0.10",
+"-0.19",
+"0.64",
+"3.0",
+"16.1",
+"46.2"
+],
+[
+"Aluminium",
+"Skewness",
+"-0.01",
+"0.48",
+"-0.37",
+"-0.07",
+"-0.2",
+"20.1",
+"59.9"
+],
+[
+"Aluminium",
+"Five-signal portfolio",
+"0.36",
+"0.82",
+"-0.47",
+"0.81",
+"3.2",
+"8.9",
+"23.4"
+],
+[
+"Aluminium",
+"Inverse-vol portfolio",
+"0.45",
+"0.49",
+"-0.53",
+"1.24",
+"4.0",
+"8.9",
+"19.2"
+],
+[
+"Lead",
+"Momentum",
+"-0.52",
+"-0.50",
+"-0.00",
+"-1.12",
+"-11.6",
+"22.2",
+"83.6"
+],
+[
+"Lead",
+"Carry",
+"-0.14",
+"0.43",
+"-0.51",
+"-0.27",
+"-3.0",
+"22.2",
+"66.8"
+],
+[
+"Lead",
+"Carry-Momentum",
+"-0.16",
+"0.74",
+"-0.67",
+"-0.45",
+"-3.6",
+"22.2",
+"80.8"
+],
+[
+"Lead",
+"Value",
+"0.45",
+"0.27",
+"0.46",
+"0.93",
+"6.1",
+"13.7",
+"19.2"
+],
+[
+"Lead",
+"Skewness",
+"0.05",
+"-0.29",
+"0.33",
+"0.12",
+"1.0",
+"22.2",
+"43.2"
+],
+[
+"Lead",
+"Five-signal portfolio",
+"-0.24",
+"0.22",
+"-0.30",
+"-0.59",
+"-2.4",
+"10.0",
+"44.1"
+],
+[
+"Lead",
+"Inverse-vol portfolio",
+"0.01",
+"0.40",
+"-0.32",
+"-0.01",
+"0.1",
+"9.1",
+"32.4"
+],
+[
+"Zinc",
+"Momentum",
+"-0.13",
+"-0.10",
+"0.25",
+"-0.49",
+"-3.1",
+"23.9",
+"67.5"
+],
+[
+"Zinc",
+"Carry",
+"0.15",
+"0.40",
+"0.33",
+"-0.21",
+"3.6",
+"23.9",
+"52.0"
+],
+[
+"Zinc",
+"Carry-Momentum",
+"0.05",
+"0.64",
+"0.09",
+"-0.45",
+"1.1",
+"23.9",
+"66.1"
+],
+[
+"Zinc",
+"Value",
+"0.41",
+"0.59",
+"-0.03",
+"0.77",
+"7.3",
+"17.6",
+"39.0"
+],
+[
+"Zinc",
+"Skewness",
+"-0.15",
+"-0.52",
+"0.49",
+"-0.35",
+"-3.5",
+"23.9",
+"62.0"
+],
+[
+"Zinc",
+"Five-signal portfolio",
+"0.10",
+"0.35",
+"0.46",
+"-0.53",
+"1.0",
+"10.4",
+"35.6"
+],
+[
+"Zinc",
+"Inverse-vol portfolio",
+"0.02",
+"0.08",
+"0.35",
+"-0.43",
+"0.2",
+"9.7",
+"29.4"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"A9": {
+"title": "Precious Metals: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Gold",
+"Momentum",
+"0.10",
+"0.18",
+"-0.33",
+"0.38",
+"1.7",
+"16.9",
+"35.5"
+],
+[
+"Gold",
+"Carry",
+"0.06",
+"0.05",
+"-0.30",
+"0.38",
+"1.0",
+"16.9",
+"37.0"
+],
+[
+"Gold",
+"Carry-Momentum",
+"-0.06",
+"-0.03",
+"-0.32",
+"0.12",
+"-1.0",
+"17.0",
+"47.2"
+],
+[
+"Gold",
+"Value",
+"-0.20",
+"0.31",
+"-0.24",
+"-0.55",
+"-3.1",
+"15.2",
+"63.9"
+],
+[
+"Gold",
+"Skewness",
+"0.02",
+"0.26",
+"-0.64",
+"0.36",
+"0.4",
+"17.0",
+"53.8"
+],
+[
+"Gold",
+"Five-signal portfolio",
+"-0.03",
+"0.36",
+"-0.96",
+"0.29",
+"-0.2",
+"6.9",
+"31.9"
+],
+[
+"Gold",
+"Inverse-vol portfolio",
+"-0.11",
+"-0.05",
+"-1.09",
+"0.32",
+"-0.8",
+"7.1",
+"30.7"
+],
+[
+"Silver",
+"Momentum",
+"-0.01",
+"0.35",
+"-0.25",
+"-0.08",
+"-0.4",
+"32.7",
+"82.9"
+],
+[
+"Silver",
+"Carry",
+"0.20",
+"0.16",
+"0.03",
+"0.39",
+"6.7",
+"32.7",
+"67.5"
+],
+[
+"Silver",
+"Carry-Momentum",
+"-0.02",
+"0.02",
+"0.62",
+"-0.45",
+"-0.6",
+"32.7",
+"73.6"
+],
+[
+"Silver",
+"Value",
+"-0.02",
+"-0.00",
+"0.28",
+"-0.20",
+"-0.5",
+"31.6",
+"76.9"
+],
+[
+"Silver",
+"Skewness",
+"0.14",
+"-0.33",
+"0.17",
+"0.50",
+"4.6",
+"33.7",
+"70.2"
+],
+[
+"Silver",
+"Five-signal portfolio",
+"0.13",
+"0.07",
+"0.35",
+"0.03",
+"1.9",
+"14.5",
+"40.6"
+],
+[
+"Silver",
+"Inverse-vol portfolio",
+"0.13",
+"0.07",
+"0.24",
+"0.12",
+"1.9",
+"14.2",
+"36.2"
+],
+[
+"Platinum",
+"Momentum",
+"-0.11",
+"0.24",
+"-0.10",
+"-0.32",
+"-3.2",
+"28.8",
+"71.9"
+],
+[
+"Platinum",
+"Carry",
+"0.10",
+"-0.32",
+"0.36",
+"0.15",
+"2.8",
+"28.9",
+"46.8"
+],
+[
+"Platinum",
+"Carry-Momentum",
+"0.05",
+"-0.07",
+"0.37",
+"-0.13",
+"1.3",
+"28.8",
+"60.2"
+],
+[
+"Platinum",
+"Value",
+"0.09",
+"-0.26",
+"0.34",
+"0.11",
+"2.0",
+"22.9",
+"59.3"
+],
+[
+"Platinum",
+"Skewness",
+"0.08",
+"-0.41",
+"-0.01",
+"0.49",
+"2.2",
+"28.7",
+"69.5"
+],
+[
+"Platinum",
+"Five-signal portfolio",
+"0.07",
+"-0.36",
+"0.36",
+"0.09",
+"1.0",
+"13.4",
+"36.6"
+],
+[
+"Platinum",
+"Inverse-vol portfolio",
+"0.16",
+"-0.54",
+"0.45",
+"0.35",
+"2.0",
+"12.5",
+"34.0"
+],
+[
+"Palladium",
+"Momentum",
+"-0.34",
+"-0.36",
+"-0.38",
+"-0.32",
+"-12.6",
+"36.7",
+"94.4"
+],
+[
+"Palladium",
+"Carry",
+"-0.29",
+"-0.09",
+"-0.24",
+"-0.45",
+"-11.0",
+"37.2",
+"91.0"
+],
+[
+"Palladium",
+"Carry-Momentum",
+"-0.25",
+"0.12",
+"0.09",
+"-0.66",
+"-9.2",
+"37.1",
+"95.9"
+],
+[
+"Palladium",
+"Value",
+"-0.02",
+"0.08",
+"-0.34",
+"0.24",
+"-0.6",
+"35.0",
+"75.1"
+],
+[
+"Palladium",
+"Skewness",
+"0.02",
+"-0.10",
+"0.79",
+"-0.41",
+"0.9",
+"37.0",
+"78.7"
+],
+[
+"Palladium",
+"Five-signal portfolio",
+"-0.44",
+"-0.17",
+"-0.11",
+"-0.86",
+"-6.7",
+"15.2",
+"75.3"
+],
+[
+"Palladium",
+"Inverse-vol portfolio",
+"-0.46",
+"-0.16",
+"-0.10",
+"-0.93",
+"-6.9",
+"14.9",
+"76.1"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"A10": {
+"title": "Agriculture: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Corn",
+"Momentum",
+"-0.23",
+"-0.19",
+"0.04",
+"-0.55",
+"-5.4",
+"23.2",
+"64.4"
+],
+[
+"Corn",
+"Carry",
+"-0.09",
+"0.01",
+"-0.22",
+"-0.06",
+"-2.0",
+"23.2",
+"73.8"
+],
+[
+"Corn",
+"Carry-Momentum",
+"-0.14",
+"-0.09",
+"-0.33",
+"0.03",
+"-3.1",
+"23.2",
+"59.4"
+],
+[
+"Corn",
+"Value",
+"-0.35",
+"-0.53",
+"-0.42",
+"-0.02",
+"-7.1",
+"20.4",
+"78.6"
+],
+[
+"Corn",
+"Skewness",
+"0.27",
+"0.56",
+"-0.60",
+"1.02",
+"6.2",
+"23.2",
+"70.6"
+],
+[
+"Corn",
+"Five-signal portfolio",
+"-0.23",
+"-0.14",
+"-0.62",
+"0.12",
+"-2.4",
+"10.5",
+"50.4"
+],
+[
+"Corn",
+"Inverse-vol portfolio",
+"-0.22",
+"-0.23",
+"-0.44",
+"-0.02",
+"-2.2",
+"10.1",
+"41.4"
+],
+[
+"Wheat",
+"Momentum",
+"-0.21",
+"-0.42",
+"-0.22",
+"-0.01",
+"-6.1",
+"29.6",
+"70.7"
+],
+[
+"Wheat",
+"Carry",
+"-0.04",
+"0.26",
+"-0.48",
+"0.11",
+"-1.1",
+"29.6",
+"74.4"
+],
+[
+"Wheat",
+"Carry-Momentum",
+"-0.48",
+"-0.27",
+"-0.40",
+"-0.69",
+"-14.0",
+"29.5",
+"92.1"
+],
+[
+"Wheat",
+"Value",
+"0.18",
+"-0.24",
+"0.27",
+"0.49",
+"4.4",
+"24.1",
+"63.7"
+],
+[
+"Wheat",
+"Skewness",
+"0.22",
+"0.47",
+"-0.25",
+"0.45",
+"6.6",
+"29.4",
+"64.8"
+],
+[
+"Wheat",
+"Five-signal portfolio",
+"-0.16",
+"-0.10",
+"-0.54",
+"0.04",
+"-2.3",
+"14.3",
+"59.9"
+],
+[
+"Wheat",
+"Inverse-vol portfolio",
+"-0.14",
+"-0.46",
+"-0.48",
+"0.26",
+"-2.0",
+"14.0",
+"56.8"
+],
+[
+"Soybean",
+"Momentum",
+"-0.05",
+"-0.04",
+"0.20",
+"-0.30",
+"-1.0",
+"19.6",
+"49.8"
+],
+[
+"Soybean",
+"Carry",
+"-0.09",
+"-0.35",
+"0.42",
+"-0.29",
+"-1.8",
+"19.6",
+"61.3"
+],
+[
+"Soybean",
+"Carry-Momentum",
+"-0.20",
+"0.00",
+"0.01",
+"-0.60",
+"-3.8",
+"19.6",
+"57.2"
+],
+[
+"Soybean",
+"Value",
+"-0.16",
+"-0.10",
+"-0.14",
+"-0.26",
+"-2.9",
+"17.4",
+"53.4"
+],
+[
+"Soybean",
+"Skewness",
+"0.37",
+"-0.06",
+"0.48",
+"0.80",
+"7.3",
+"19.6",
+"40.4"
+],
+[
+"Soybean",
+"Five-signal portfolio",
+"-0.06",
+"-0.27",
+"0.46",
+"-0.32",
+"-0.5",
+"8.3",
+"24.1"
+],
+[
+"Soybean",
+"Inverse-vol portfolio",
+"-0.08",
+"-0.39",
+"0.42",
+"-0.16",
+"-0.7",
+"8.0",
+"25.4"
+],
+[
+"Coffee",
+"Momentum",
+"0.13",
+"0.24",
+"0.02",
+"0.12",
+"4.5",
+"34.0",
+"76.6"
+],
+[
+"Coffee",
+"Carry",
+"0.13",
+"0.66",
+"0.60",
+"-0.62",
+"4.4",
+"33.9",
+"74.0"
+],
+[
+"Coffee",
+"Carry-Momentum",
+"0.13",
+"0.41",
+"0.93",
+"-0.64",
+"4.5",
+"34.0",
+"77.4"
+],
+[
+"Coffee",
+"Value",
+"0.01",
+"0.55",
+"-0.09",
+"-0.29",
+"0.4",
+"29.8",
+"71.9"
+],
+[
+"Coffee",
+"Skewness",
+"-0.28",
+"-0.18",
+"-0.56",
+"-0.12",
+"-9.5",
+"33.8",
+"85.4"
+],
+[
+"Coffee",
+"Five-signal portfolio",
+"0.05",
+"0.63",
+"0.36",
+"-0.69",
+"0.7",
+"15.5",
+"54.9"
+],
+[
+"Coffee",
+"Inverse-vol portfolio",
+"-0.03",
+"0.42",
+"0.44",
+"-0.71",
+"-0.5",
+"14.7",
+"54.5"
+],
+[
+"Live Cattle",
+"Momentum",
+"0.05",
+"0.09",
+"-0.13",
+"0.27",
+"0.8",
+"15.8",
+"47.1"
+],
+[
+"Live Cattle",
+"Carry",
+"-0.55",
+"-0.49",
+"-1.04",
+"0.17",
+"-8.6",
+"15.7",
+"79.2"
+],
+[
+"Live Cattle",
+"Carry-Momentum",
+"-0.55",
+"-0.46",
+"-0.40",
+"-0.89",
+"-8.7",
+"15.7",
+"74.6"
+],
+[
+"Live Cattle",
+"Value",
+"-0.28",
+"-0.18",
+"0.16",
+"-0.85",
+"-3.9",
+"14.0",
+"56.1"
+],
+[
+"Live Cattle",
+"Skewness",
+"0.11",
+"-0.24",
+"0.17",
+"0.47",
+"1.8",
+"15.8",
+"38.4"
+],
+[
+"Live Cattle",
+"Five-signal portfolio",
+"-0.57",
+"-0.56",
+"-0.67",
+"-0.44",
+"-3.8",
+"6.7",
+"45.5"
+],
+[
+"Live Cattle",
+"Inverse-vol portfolio",
+"-0.55",
+"-0.48",
+"-0.70",
+"-0.44",
+"-3.6",
+"6.6",
+"41.3"
+],
+[
+"Sugar",
+"Momentum",
+"-0.04",
+"0.16",
+"0.12",
+"-0.40",
+"-1.0",
+"25.9",
+"65.0"
+],
+[
+"Sugar",
+"Carry",
+"-0.04",
+"-0.08",
+"0.13",
+"-0.19",
+"-1.1",
+"25.9",
+"55.2"
+],
+[
+"Sugar",
+"Carry-Momentum",
+"0.04",
+"0.21",
+"0.27",
+"-0.36",
+"1.1",
+"25.9",
+"57.1"
+],
+[
+"Sugar",
+"Value",
+"-0.06",
+"-0.08",
+"-0.06",
+"-0.03",
+"-1.3",
+"22.8",
+"57.7"
+],
+[
+"Sugar",
+"Skewness",
+"-0.07",
+"0.04",
+"0.04",
+"-0.29",
+"-1.8",
+"25.9",
+"69.2"
+],
+[
+"Sugar",
+"Five-signal portfolio",
+"-0.06",
+"0.11",
+"0.20",
+"-0.51",
+"-0.8",
+"12.7",
+"39.4"
+],
+[
+"Sugar",
+"Inverse-vol portfolio",
+"-0.19",
+"0.10",
+"-0.02",
+"-0.67",
+"-2.3",
+"12.1",
+"43.2"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"B15": {
+"title": "Petroleum: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"WTI",
+"Momentum",
+"0.51",
+"0.74",
+"0.55",
+"0.32",
+"23.5",
+"46.2",
+"61.3"
+],
+[
+"WTI",
+"Carry",
+"0.17",
+"0.27",
+"0.48",
+"-0.28",
+"8.1",
+"46.2",
+"74.4"
+],
+[
+"WTI",
+"Carry-Momentum",
+"0.89",
+"1.45",
+"0.84",
+"0.61",
+"41.2",
+"46.3",
+"53.4"
+],
+[
+"WTI",
+"Value",
+"-0.06",
+"-0.35",
+"-0.12",
+"0.37",
+"-2.2",
+"39.2",
+"88.6"
+],
+[
+"WTI",
+"Skewness",
+"0.33",
+"-0.24",
+"0.47",
+"0.74",
+"14.1",
+"43.3",
+"73.7"
+],
+[
+"WTI",
+"Five-signal portfolio",
+"0.87",
+"0.74",
+"1.23",
+"0.64",
+"16.0",
+"18.3",
+"29.1"
+],
+[
+"WTI",
+"Inverse-vol portfolio",
+"0.92",
+"0.71",
+"1.18",
+"0.86",
+"16.1",
+"17.5",
+"28.3"
+],
+[
+"Brent",
+"Momentum",
+"0.45",
+"0.56",
+"0.68",
+"0.12",
+"16.1",
+"35.8",
+"56.7"
+],
+[
+"Brent",
+"Carry",
+"0.30",
+"0.59",
+"0.76",
+"-0.35",
+"10.8",
+"35.8",
+"74.3"
+],
+[
+"Brent",
+"Carry-Momentum",
+"0.53",
+"0.94",
+"1.06",
+"-0.26",
+"18.9",
+"35.9",
+"80.3"
+],
+[
+"Brent",
+"Value",
+"0.04",
+"-0.42",
+"0.16",
+"0.44",
+"1.2",
+"32.0",
+"75.1"
+],
+[
+"Brent",
+"Skewness",
+"0.40",
+"-0.04",
+"0.70",
+"0.53",
+"14.3",
+"35.7",
+"55.6"
+],
+[
+"Brent",
+"Five-signal portfolio",
+"0.73",
+"0.66",
+"1.52",
+"0.12",
+"12.1",
+"16.5",
+"47.6"
+],
+[
+"Brent",
+"Inverse-vol portfolio",
+"0.73",
+"0.53",
+"1.54",
+"0.20",
+"11.4",
+"15.7",
+"42.6"
+],
+[
+"RBOB",
+"Momentum",
+"0.31",
+"0.32",
+"0.39",
+"0.21",
+"11.5",
+"37.0",
+"61.6"
+],
+[
+"RBOB",
+"Carry",
+"0.35",
+"0.00",
+"0.74",
+"0.24",
+"12.9",
+"37.0",
+"59.0"
+],
+[
+"RBOB",
+"Carry-Momentum",
+"0.39",
+"0.00",
+"0.44",
+"0.75",
+"14.5",
+"36.9",
+"57.6"
+],
+[
+"RBOB",
+"Value",
+"-0.11",
+"-0.32",
+"0.16",
+"-0.23",
+"-3.6",
+"33.2",
+"66.0"
+],
+[
+"RBOB",
+"Skewness",
+"0.34",
+"-0.33",
+"0.52",
+"0.84",
+"12.2",
+"36.2",
+"77.7"
+],
+[
+"RBOB",
+"Five-signal portfolio",
+"0.60",
+"-0.16",
+"1.21",
+"0.72",
+"9.3",
+"15.4",
+"34.2"
+],
+[
+"RBOB",
+"Inverse-vol portfolio",
+"0.61",
+"-0.22",
+"1.20",
+"0.86",
+"9.1",
+"14.9",
+"34.7"
+],
+[
+"Heating Oil",
+"Momentum",
+"0.68",
+"0.51",
+"0.87",
+"0.68",
+"23.6",
+"34.5",
+"53.0"
+],
+[
+"Heating Oil",
+"Carry",
+"0.61",
+"0.66",
+"0.44",
+"0.76",
+"21.0",
+"34.5",
+"61.2"
+],
+[
+"Heating Oil",
+"Carry-Momentum",
+"0.36",
+"0.35",
+"0.56",
+"0.22",
+"12.5",
+"34.5",
+"60.1"
+],
+[
+"Heating Oil",
+"Value",
+"-0.22",
+"-0.31",
+"0.22",
+"-0.47",
+"-6.8",
+"31.4",
+"70.8"
+],
+[
+"Heating Oil",
+"Skewness",
+"0.26",
+"-0.47",
+"0.45",
+"0.75",
+"8.8",
+"34.4",
+"67.1"
+],
+[
+"Heating Oil",
+"Five-signal portfolio",
+"0.73",
+"0.27",
+"1.11",
+"0.78",
+"11.3",
+"15.5",
+"27.2"
+],
+[
+"Heating Oil",
+"Inverse-vol portfolio",
+"0.75",
+"0.19",
+"1.26",
+"0.84",
+"11.2",
+"14.8",
+"29.3"
+],
+[
+"Gas Oil",
+"Momentum",
+"0.66",
+"0.36",
+"0.65",
+"0.95",
+"24.4",
+"36.8",
+"43.8"
+],
+[
+"Gas Oil",
+"Carry",
+"0.63",
+"0.33",
+"0.39",
+"1.15",
+"23.3",
+"36.8",
+"59.9"
+],
+[
+"Gas Oil",
+"Carry-Momentum",
+"0.72",
+"0.55",
+"0.92",
+"0.72",
+"26.4",
+"36.8",
+"49.7"
+],
+[
+"Gas Oil",
+"Value",
+"-0.14",
+"-0.36",
+"0.33",
+"-0.33",
+"-4.8",
+"33.5",
+"71.4"
+],
+[
+"Gas Oil",
+"Skewness",
+"0.43",
+"-0.10",
+"0.52",
+"0.78",
+"15.9",
+"36.8",
+"55.6"
+],
+[
+"Gas Oil",
+"Five-signal portfolio",
+"0.96",
+"0.31",
+"1.21",
+"1.29",
+"16.5",
+"17.1",
+"26.3"
+],
+[
+"Gas Oil",
+"Inverse-vol portfolio",
+"0.96",
+"0.23",
+"1.16",
+"1.42",
+"15.9",
+"16.6",
+"26.2"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"B16": {
+"title": "Gas and Emissions: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Henry Hub",
+"Momentum",
+"0.04",
+"0.32",
+"0.08",
+"-0.16",
+"2.0",
+"51.1",
+"79.8"
+],
+[
+"Henry Hub",
+"Carry",
+"0.28",
+"0.74",
+"-0.16",
+"0.37",
+"14.2",
+"51.0",
+"60.0"
+],
+[
+"Henry Hub",
+"Carry-Momentum",
+"0.32",
+"-0.03",
+"0.11",
+"0.85",
+"16.4",
+"51.1",
+"69.2"
+],
+[
+"Henry Hub",
+"Value",
+"-0.10",
+"-0.12",
+"0.10",
+"-0.21",
+"-4.4",
+"45.0",
+"82.5"
+],
+[
+"Henry Hub",
+"Skewness",
+"-0.39",
+"-0.32",
+"-0.54",
+"-0.33",
+"-19.9",
+"51.2",
+"97.6"
+],
+[
+"Henry Hub",
+"Five-signal portfolio",
+"0.03",
+"0.20",
+"-0.24",
+"0.12",
+"0.8",
+"22.8",
+"41.9"
+],
+[
+"Henry Hub",
+"Inverse-vol portfolio",
+"0.01",
+"0.16",
+"-0.26",
+"0.10",
+"0.2",
+"21.9",
+"43.8"
+],
+[
+"TTF",
+"Momentum",
+"0.53",
+"0.34",
+"1.47",
+"0.16",
+"31.1",
+"59.1",
+"82.5"
+],
+[
+"TTF",
+"Carry",
+"0.60",
+"0.09",
+"1.51",
+"0.39",
+"35.7",
+"59.5",
+"90.7"
+],
+[
+"TTF",
+"Carry-Momentum",
+"0.50",
+"0.10",
+"1.82",
+"0.03",
+"29.4",
+"59.5",
+"80.8"
+],
+[
+"TTF",
+"Value",
+"-0.07",
+"-0.03",
+"-0.65",
+"0.45",
+"-4.2",
+"56.8",
+"98.5"
+],
+[
+"TTF",
+"Skewness",
+"0.65",
+"1.40",
+"0.76",
+"0.49",
+"39.1",
+"60.3",
+"85.5"
+],
+[
+"TTF",
+"Five-signal portfolio",
+"0.84",
+"0.71",
+"1.76",
+"0.56",
+"25.2",
+"29.9",
+"66.1"
+],
+[
+"TTF",
+"Inverse-vol portfolio",
+"0.81",
+"0.72",
+"1.71",
+"0.54",
+"24.1",
+"29.7",
+"66.4"
+],
+[
+"UK Gas",
+"Momentum",
+"0.34",
+"0.18",
+"1.41",
+"-0.07",
+"21.8",
+"64.4",
+"94.9"
+],
+[
+"UK Gas",
+"Carry",
+"0.27",
+"0.48",
+"1.62",
+"-0.31",
+"17.2",
+"64.5",
+"93.7"
+],
+[
+"UK Gas",
+"Carry-Momentum",
+"0.22",
+"0.30",
+"0.81",
+"-0.09",
+"14.0",
+"64.8",
+"88.7"
+],
+[
+"UK Gas",
+"Value",
+"0.03",
+"-0.22",
+"-0.53",
+"0.67",
+"1.6",
+"62.1",
+"96.7"
+],
+[
+"UK Gas",
+"Skewness",
+"0.40",
+"1.20",
+"0.41",
+"0.26",
+"26.2",
+"65.5",
+"86.2"
+],
+[
+"UK Gas",
+"Five-signal portfolio",
+"0.55",
+"0.79",
+"1.35",
+"0.10",
+"15.8",
+"28.6",
+"66.0"
+],
+[
+"UK Gas",
+"Inverse-vol portfolio",
+"0.48",
+"0.71",
+"1.23",
+"0.06",
+"13.5",
+"28.1",
+"65.0"
+],
+[
+"EUA",
+"Momentum",
+"-0.20",
+"-0.66",
+"0.81",
+"-0.40",
+"-9.2",
+"46.6",
+"94.9"
+],
+[
+"EUA",
+"Carry",
+"-0.08",
+"-0.13",
+"0.05",
+"-0.17",
+"-3.7",
+"47.4",
+"82.9"
+],
+[
+"EUA",
+"Carry-Momentum",
+"0.19",
+"0.07",
+"0.42",
+"0.11",
+"9.2",
+"48.5",
+"74.6"
+],
+[
+"EUA",
+"Value",
+"-0.22",
+"0.05",
+"-0.81",
+"0.44",
+"-10.1",
+"45.7",
+"93.4"
+],
+[
+"EUA",
+"Skewness",
+"0.08",
+"0.22",
+"0.20",
+"-0.29",
+"3.7",
+"48.5",
+"83.9"
+],
+[
+"EUA",
+"Five-signal portfolio",
+"-0.11",
+"-0.22",
+"0.15",
+"-0.24",
+"-2.3",
+"21.6",
+"62.6"
+],
+[
+"EUA",
+"Inverse-vol portfolio",
+"-0.11",
+"-0.23",
+"0.15",
+"-0.24",
+"-2.3",
+"21.7",
+"62.8"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"B17": {
+"title": "NGL: every product by signal, full sample and sub-periods, before costs",
+"header": [
+"Product",
+"Signal",
+"IR full",
+"IR 2012–16",
+"IR 2017–21",
+"IR 2022–26",
+"Return % a year",
+"Volatility % a year",
+"Max. drawdown %"
+],
+"rows": [
+[
+"Ethane",
+"Momentum",
+"0.85",
+"0.57",
+"1.29",
+"0.70",
+"36.9",
+"43.4",
+"53.0"
+],
+[
+"Ethane",
+"Carry",
+"0.28",
+"0.79",
+"0.04",
+"0.11",
+"12.3",
+"43.5",
+"76.0"
+],
+[
+"Ethane",
+"Carry-Momentum",
+"0.20",
+"0.09",
+"0.07",
+"0.46",
+"8.6",
+"43.4",
+"73.2"
+],
+[
+"Ethane",
+"Value",
+"-0.09",
+"-0.49",
+"0.32",
+"-0.03",
+"-3.7",
+"39.9",
+"85.5"
+],
+[
+"Ethane",
+"Skewness",
+"0.28",
+"-0.25",
+"1.84",
+"-0.37",
+"12.2",
+"43.6",
+"85.2"
+],
+[
+"Ethane",
+"Five-signal portfolio",
+"0.58",
+"0.23",
+"1.18",
+"0.28",
+"12.5",
+"21.6",
+"43.0"
+],
+[
+"Ethane",
+"Inverse-vol portfolio",
+"0.51",
+"0.21",
+"1.08",
+"0.22",
+"10.8",
+"21.0",
+"39.8"
+],
+[
+"Propane",
+"Momentum",
+"0.70",
+"0.93",
+"1.50",
+"-0.28",
+"25.8",
+"36.9",
+"75.0"
+],
+[
+"Propane",
+"Carry",
+"0.99",
+"1.70",
+"1.03",
+"0.33",
+"36.6",
+"36.9",
+"58.0"
+],
+[
+"Propane",
+"Carry-Momentum",
+"0.90",
+"0.80",
+"0.61",
+"1.45",
+"33.2",
+"36.9",
+"51.3"
+],
+[
+"Propane",
+"Value",
+"0.02",
+"-0.33",
+"-0.41",
+"1.49",
+"0.6",
+"32.9",
+"85.4"
+],
+[
+"Propane",
+"Skewness",
+"-0.07",
+"-0.66",
+"0.55",
+"-0.09",
+"-2.7",
+"36.8",
+"91.5"
+],
+[
+"Propane",
+"Five-signal portfolio",
+"1.04",
+"0.95",
+"1.24",
+"0.91",
+"17.5",
+"16.9",
+"26.9"
+],
+[
+"Propane",
+"Inverse-vol portfolio",
+"0.94",
+"0.71",
+"1.03",
+"1.07",
+"15.3",
+"16.4",
+"26.9"
+],
+[
+"Butane",
+"Momentum",
+"1.15",
+"1.06",
+"1.67",
+"0.70",
+"41.0",
+"35.7",
+"54.1"
+],
+[
+"Butane",
+"Carry",
+"0.96",
+"1.01",
+"1.37",
+"0.49",
+"34.2",
+"35.7",
+"53.8"
+],
+[
+"Butane",
+"Carry-Momentum",
+"0.57",
+"0.40",
+"0.84",
+"0.45",
+"20.5",
+"35.6",
+"51.8"
+],
+[
+"Butane",
+"Value",
+"0.26",
+"-0.12",
+"0.13",
+"1.05",
+"8.1",
+"31.3",
+"72.7"
+],
+[
+"Butane",
+"Skewness",
+"-0.05",
+"-0.79",
+"0.17",
+"0.52",
+"-1.9",
+"35.4",
+"94.6"
+],
+[
+"Butane",
+"Five-signal portfolio",
+"1.18",
+"0.55",
+"1.79",
+"1.13",
+"19.3",
+"16.4",
+"30.7"
+],
+[
+"Butane",
+"Inverse-vol portfolio",
+"1.18",
+"0.58",
+"1.78",
+"1.09",
+"18.2",
+"15.4",
+"30.6"
+],
+[
+"Natural Gasoline",
+"Momentum",
+"0.07",
+"-0.21",
+"0.47",
+"-0.15",
+"2.8",
+"39.9",
+"83.2"
+],
+[
+"Natural Gasoline",
+"Carry",
+"0.23",
+"-0.17",
+"0.49",
+"0.30",
+"9.2",
+"40.0",
+"71.1"
+],
+[
+"Natural Gasoline",
+"Carry-Momentum",
+"0.86",
+"0.66",
+"1.26",
+"0.63",
+"34.5",
+"40.2",
+"55.1"
+],
+[
+"Natural Gasoline",
+"Value",
+"0.07",
+"-0.26",
+"-0.02",
+"0.61",
+"2.4",
+"35.6",
+"69.6"
+],
+[
+"Natural Gasoline",
+"Skewness",
+"0.27",
+"-0.18",
+"0.58",
+"0.36",
+"10.6",
+"39.5",
+"64.3"
+],
+[
+"Natural Gasoline",
+"Five-signal portfolio",
+"0.67",
+"-0.11",
+"1.35",
+"0.66",
+"11.3",
+"16.9",
+"34.9"
+],
+[
+"Natural Gasoline",
+"Inverse-vol portfolio",
+"0.79",
+"-0.07",
+"1.28",
+"0.87",
+"13.3",
+"16.9",
+"34.9"
+]
+],
+"widths": [
+1.05,
+1.35,
+0.5,
+0.6,
+0.6,
+0.6,
+0.62,
+0.68,
+0.68
+],
+"size": 7.5,
+"note": "Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss."
+},
+"A11": {
+"title": "Share of days in contango by sub-period, classical asset classes",
+"header": [
+"Group",
+"Product",
+"Pair",
+"Full",
+"2012–16",
+"2017–21",
+"2022–26"
+],
+"rows": [
+[
+"Energy",
+"WTI",
+"F1/F13",
+"35%",
+"62%",
+"39%",
+"2%"
+],
+[
+"Energy",
+"Brent",
+"F1/F13",
+"28%",
+"48%",
+"33%",
+"1%"
+],
+[
+"Energy",
+"RBOB",
+"F1/F13",
+"21%",
+"32%",
+"31%",
+"0%"
+],
+[
+"Energy",
+"Heating Oil",
+"F1/F13",
+"37%",
+"56%",
+"48%",
+"7%"
+],
+[
+"Energy",
+"Henry Hub",
+"F1/F13",
+"70%",
+"83%",
+"49%",
+"78%"
+],
+[
+"Base Metals",
+"Copper",
+"F1/F13",
+"62%",
+"51%",
+"74%",
+"62%"
+],
+[
+"Base Metals",
+"Aluminium",
+"F1/F13",
+"88%",
+"99%",
+"86%",
+"78%"
+],
+[
+"Base Metals",
+"Lead",
+"F1/F13",
+"85%",
+"99%",
+"80%",
+"76%"
+],
+[
+"Base Metals",
+"Zinc",
+"F1/F13",
+"61%",
+"97%",
+"36%",
+"50%"
+],
+[
+"Precious Metals",
+"Gold",
+"F1/F7",
+"100%",
+"100%",
+"100%",
+"100%"
+],
+[
+"Precious Metals",
+"Silver",
+"F1/F6",
+"100%",
+"100%",
+"100%",
+"100%"
+],
+[
+"Precious Metals",
+"Platinum",
+"F1/F5",
+"99%",
+"100%",
+"99%",
+"97%"
+],
+[
+"Precious Metals",
+"Palladium",
+"F1/F5",
+"72%",
+"99%",
+"19%",
+"99%"
+],
+[
+"Agriculture",
+"Corn",
+"F1/F6",
+"69%",
+"69%",
+"75%",
+"63%"
+],
+[
+"Agriculture",
+"Wheat",
+"F1/F6",
+"94%",
+"94%",
+"92%",
+"94%"
+],
+[
+"Agriculture",
+"Soybean",
+"F1/F7",
+"44%",
+"20%",
+"68%",
+"44%"
+],
+[
+"Agriculture",
+"Coffee",
+"F1/F6",
+"71%",
+"100%",
+"98%",
+"12%"
+],
+[
+"Agriculture",
+"Live Cattle",
+"F1/F7",
+"50%",
+"39%",
+"61%",
+"52%"
+],
+[
+"Agriculture",
+"Sugar",
+"F1/F6",
+"56%",
+"73%",
+"67%",
+"27%"
+]
+],
+"widths": [
+1.3,
+1.1,
+0.7,
+0.75,
+0.75,
+0.75,
+0.75
+],
+"note": "Contango: the near contract below the contract about a year out (Figure 5.1)."
+},
+"B18": {
+"title": "Share of days in contango by sub-period, energy buckets",
+"header": [
+"Group",
+"Product",
+"Pair",
+"Full",
+"2012–16",
+"2017–21",
+"2022–26"
+],
+"rows": [
+[
+"Petroleum",
+"WTI",
+"F1/F13",
+"35%",
+"62%",
+"39%",
+"2%"
+],
+[
+"Petroleum",
+"Brent",
+"F1/F13",
+"28%",
+"48%",
+"33%",
+"1%"
+],
+[
+"Petroleum",
+"RBOB",
+"F1/F13",
+"21%",
+"32%",
+"31%",
+"0%"
+],
+[
+"Petroleum",
+"Heating Oil",
+"F1/F13",
+"37%",
+"56%",
+"48%",
+"7%"
+],
+[
+"Petroleum",
+"Gas Oil",
+"F1/F13",
+"35%",
+"55%",
+"45%",
+"3%"
+],
+[
+"Gas and Emissions",
+"Henry Hub",
+"F1/F13",
+"70%",
+"83%",
+"49%",
+"78%"
+],
+[
+"Gas and Emissions",
+"TTF",
+"F1/F13",
+"57%",
+"82%",
+"53%",
+"43%"
+],
+[
+"Gas and Emissions",
+"UK Gas",
+"F1/F13",
+"67%",
+"82%",
+"57%",
+"62%"
+],
+[
+"Gas and Emissions",
+"EUA",
+"F1/F5",
+"100%",
+"100%",
+"100%",
+"100%"
+],
+[
+"NGL",
+"Ethane",
+"F2/F14",
+"67%",
+"82%",
+"58%",
+"60%"
+],
+[
+"NGL",
+"Propane",
+"F2/F14",
+"37%",
+"66%",
+"19%",
+"25%"
+],
+[
+"NGL",
+"Butane",
+"F2/F14",
+"18%",
+"33%",
+"10%",
+"11%"
+],
+[
+"NGL",
+"Natural Gasoline",
+"F2/F14",
+"24%",
+"44%",
+"26%",
+"2%"
+]
+],
+"widths": [
+1.3,
+1.1,
+0.7,
+0.75,
+0.75,
+0.75,
+0.75
+],
+"note": "As Table A.11; NGL uses F2, the first tradable swap, and F14; EUA, a quarterly contract, uses F5."
+}
+}

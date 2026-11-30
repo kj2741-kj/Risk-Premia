@@ -1,0 +1,90 @@
+{
+ "All three buckets": {
+  "100": {
+   "WTI": 0.0,
+   "Brent": 0.0,
+   "RBOB": 0.0,
+   "Heating Oil": 0.0,
+   "Gas Oil": 0.0,
+   "Henry Hub": 0.0,
+   "TTF": 0.0,
+   "UKGas": 0.0,
+   "EUA": 0.0,
+   "Ethane": 0.24,
+   "Propane": 0.0,
+   "Butane": 0.0,
+   "Natural Gasoline": 0.21
+  },
+  "250": {
+   "WTI": 0.0,
+   "Brent": 0.0,
+   "RBOB": 0.0,
+   "Heating Oil": 0.0,
+   "Gas Oil": 0.0,
+   "Henry Hub": 0.0,
+   "TTF": 0.0,
+   "UKGas": 0.0,
+   "EUA": 0.0,
+   "Ethane": 1.65,
+   "Propane": 0.0,
+   "Butane": 0.0,
+   "Natural Gasoline": 1.37
+  },
+  "500": {
+   "WTI": 0.0,
+   "Brent": 0.0,
+   "RBOB": 0.0,
+   "Heating Oil": 0.0,
+   "Gas Oil": 0.0,
+   "Henry Hub": 0.0,
+   "TTF": 0.0,
+   "UKGas": 0.0,
+   "EUA": 0.0,
+   "Ethane": 2.95,
+   "Propane": 0.0,
+   "Butane": 0.23,
+   "Natural Gasoline": 2.44
+  },
+  "1000": {
+   "WTI": 0.0,
+   "Brent": 0.0,
+   "RBOB": 0.0,
+   "Heating Oil": 0.0,
+   "Gas Oil": 0.0,
+   "Henry Hub": 0.0,
+   "TTF": 0.0,
+   "UKGas": 0.0,
+   "EUA": 0.0,
+   "Ethane": 4.3,
+   "Propane": 0.1,
+   "Butane": 0.99,
+   "Natural Gasoline": 3.53
+  }
+ },
+ "NGL": {
+  "100": {
+   "Ethane": 5.93,
+   "Propane": 0.0,
+   "Butane": 0.09,
+   "Natural Gasoline": 4.94
+  },
+  "250": {
+   "Ethane": 11.29,
+   "Propane": 0.06,
+   "Butane": 1.98,
+   "Natural Gasoline": 9.3
+  },
+  "500": {
+   "Ethane": 14.94,
+   "Propane": 0.74,
+   "Butane": 4.46,
+   "Natural Gasoline": 12.19
+  },
+  "1000": {
+   "Ethane": 15.33,
+   "Propane": 3.23,
+   "Butane": 7.26,
+   "Natural Gasoline": 12.52
+  }
+ }
+}

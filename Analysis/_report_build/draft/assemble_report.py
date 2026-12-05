@@ -1,4 +1,5 @@
-"""Assemble the full report (2026-11-29): title page, table of contents, Sections 1-8 and the Appendix in ONE Word document.
+"""Assemble the full report (2026-11-29; 2026-12-05: abstract D and conclusion A from the options file, unnumbered Abstract,
+Sections renumbered 1-7 at assembly, see RN below): title page, table of contents, Sections and the Appendix in ONE Word document.
 Runs each section builder (S1_S2_v4, S3_v4, S4_v4, S5_v4, S6_v5, S7_v5, S8_v4, Appendix) into one shared document instead of its own file:
   * one footnote list and one equation counter for the whole report;
   * repeated citations shortened to "cited in Section 2";
@@ -47,10 +48,40 @@ def add_runs(par, text, size=None, bold=False):
         LINKS.append(m.group(1))
 
 
-G["add_runs"] = add_runs
+# ---------------- section numbering (2026-12-05): the Abstract is unnumbered, so the builders' Sections 2-8 become 1-7 ----------------
+# Applied to every piece of text on its way into the document (running text, table cells, captions, notes, headings, footnotes),
+# so the section builders keep their own numbering. Only numbers that follow "Section(s)", "Figure(s)" or "Table(s)" are touched;
+# appendix labels (Table A.1, Figure B.2) start with a letter and are left alone; equation numbers run through the report and do not change.
+_NUM = r"\d(?:\.\d+)?(?!\d)"
+_SEP = r"(?:,\s*|\s+and\s+|\s+to\s+|\s+or\s+|–|-)"
+
+
+def _shift(m):
+    word, nums = m.group(1), m.group(2)
+    if word.startswith(("Figure", "Table")) and not re.fullmatch(rf"\d\.\d+(?:{_SEP}\d\.\d+)*", nums):
+        return m.group(0)
+    return word + " " + re.sub(_NUM, lambda t: str(int(t.group(0)[0]) - 1) + t.group(0)[1:], nums)
+
+
+def RN(text):
+    return re.sub(rf"\b(Sections?|Figures?|Tables?) ({_NUM}(?:{_SEP}{_NUM})*)", _shift, text)
+
+
+def RN_HEAD(t):
+    return re.sub(r"^(\d)(?=\.)", lambda d: str(int(d.group(1)) - 1), RN(t))
+
+
+def add_runs_rn(par, text, size=None, bold=False):
+    return add_runs(par, RN(text), size, bold)
+
+
+G["add_runs"] = add_runs_rn
+
+_orig_CAP = G["CAP"]
+G["CAP"] = lambda label, text: _orig_CAP(RN(label), text)
 
 # ---------------- every numbered section on a new page ----------------
-_orig_H1 = G["H1"]
+_orig_H1, _orig_H2 = G["H1"], G["H2"]
 FIRST = [True]
 
 
@@ -58,10 +89,11 @@ def H1(t):
     if not FIRST[0]:
         doc.add_page_break()
     FIRST[0] = False
-    return _orig_H1(t)
+    return _orig_H1(RN_HEAD(t))
 
 
 G["H1"] = H1
+G["H2"] = lambda t: _orig_H2(RN_HEAD(t))
 
 # ---------------- title page and table of contents ----------------
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(160)
@@ -69,7 +101,7 @@ r = p.add_run("Risk Premia in Commodity Futures"); r.bold = True; r.font.size = 
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run("Where They Work and How Much Capital They Can Carry"); r.font.size = Pt(15)
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(30)
-r = p.add_run("Draft, 29 November 2026"); r.italic = True; r.font.size = Pt(11)
+r = p.add_run("Draft, 5 December 2026"); r.italic = True; r.font.size = Pt(11)
 doc.add_page_break()
 p = doc.add_paragraph(); r = p.add_run("Contents"); r.bold = True; r.font.size = Pt(14)
 p = doc.add_paragraph()
@@ -94,6 +126,7 @@ SHORT = {
 L = lambda b, t: "[[ap:" + b + "|" + t + "]]"
 REFS = {
     "build_docx_3v4.py": [
+        ("so that signals trading in opposite directions offset each other.", "so that signals trading in opposite directions offset each other. Table 3.3 lists the symbols."),
         ("These results are reported in the appendix and do not change the conclusions.", f"These results are reported in the appendix ({L('AppTabA1', 'Appendix Table A.1')} and {L('AppTabB1', 'Table B.1')}) and do not change the conclusions."),
     ],
     "build_docx_4v4.py": [
@@ -146,7 +179,7 @@ REFS = {
     ],
 }
 
-ORDER = ["build_docx_12v4.py", "build_docx_3v4.py", "build_docx_4v4.py", "build_docx_5v4.py", "build_docx_6v5.py", "build_docx_7v5.py", "build_docx_8v4.py", "build_docx_app.py"]
+ORDER = ["build_docx_12v5.py", "build_docx_3v4.py", "build_docx_4v4.py", "build_docx_5v4.py", "build_docx_6v5.py", "build_docx_7v5.py", "build_docx_8v5.py", "build_docx_app.py"]
 for fn in ORDER:
     s = open(f"{D}/{fn}", encoding="utf-8").read()
     for old, new in REFS.get(fn, []):
@@ -165,5 +198,6 @@ for fn in ORDER:
         G["SRC"].update(SHORT)
     print("added", fn, "footnotes so far", len(G["FN"]), "equations", G["EQN"][0], flush=True)
 
+G["FN"][:] = [RN(t) for t in G["FN"]]
 exec(compile(tail, "tail", "exec"), G)
 print("links:", len(LINKS), sorted(set(LINKS)))

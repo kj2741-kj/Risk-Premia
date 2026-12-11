@@ -113,7 +113,7 @@ def eq_panels(groups, fname, ncol=2):
     for ax, (title, mem, key) in zip(axs.flat, groups):
         for (c, ls), m in zip(styles, mem):
             s_ = res["products"][m]["ew"].loc[S:].dropna()
-            ax.plot(s_.index, 100 * np.exp(s_.cumsum()), color=c, ls=ls, lw=0.9, label=lab(m))
+            ax.plot(s_.index, 100 * np.exp(s_.cumsum()), color=c, ls=ls, lw=0.9, label=lab(m).replace("Aluminium", "Aluminum"))   # 2026-12-11: US spelling, legend only (lab() is also a lookup key)
         for sk, c, ls, nm in (("ew", "#222222", "-", "Class portfolio, equal weight"), ("iv", "#888888", "--", "Class portfolio, inverse vol")):
             s_ = res["buckets"][key][sk].loc[S:].dropna()
             ax.plot(s_.index, 100 * np.exp(s_.cumsum()), color=c, ls=ls, lw=1.7, label=nm)

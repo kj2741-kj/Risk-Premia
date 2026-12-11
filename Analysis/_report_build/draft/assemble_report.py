@@ -66,19 +66,38 @@ def _shift(m):
 # ---------------- US spelling and product names (2026-12-10, mentor comments 13 and 51), applied with the renumbering ----------------
 US = [(r"\b([Aa])nnualis", r"\1nnualiz"), (r"\b([Oo])ptimis", r"\1ptimiz"), (r"\b([Ii])nitialis", r"\1nitializ"), (r"\b([Ss])tandardis", r"\1tandardiz"),
       (r"\b([Nn])ormalis", r"\1ormaliz"), (r"\b([Mm])inimis", r"\1inimiz"), (r"\b([Mm])aximis", r"\1aximiz"), (r"\b([Bb])ehaviour", r"\1ehavior"),
-      (r"\b([Cc])olour", r"\1olor"), (r"\b([Ff])avour", r"\1avor"), (r"\b([Cc])entre", r"\1enter"), (r"\bGas Oil\b", "Gasoil")]
+      (r"\b([Cc])olour", r"\1olor"), (r"\b([Ff])avour", r"\1avor"), (r"\b([Cc])entre", r"\1enter"), (r"\bGas Oil\b", "Gasoil"),
+      # 2026-12-11 (Kartavya's v3 draft): more US spelling, and mentor comment 11, "sub-sector" for the three energy groups
+      (r"\bAluminium\b", "Aluminum"), (r"\bper cent\b", "percent"), (r"\b([Mm])odelling\b", r"\1odeling"), (r"\b([Ss])ignalled\b", r"\1ignaled"),
+      (r"\bthe three-bucket portfolio\b", "the portfolio of all three sub-sectors"), (r"\bthree-bucket portfolio\b", "portfolio of all three sub-sectors"),
+      (r"\bmulti-bucket portfolios\b", "portfolios of several sub-sectors"),
+      (r"\bBuckets\b", "Sub-sectors"), (r"\bbuckets\b", "sub-sectors"), (r"\bBucket\b", "Sub-sector"), (r"\bbucket\b", "sub-sector"),
+      # 2026-12-11: two Bogorad papers of 2025 (the NGL paper, data to February 2025 = 2025a; the risk premia paper, December 2025 = 2025b)
+      (r"Bogorad \(n\.d\.\)", "Bogorad (2025a)"), (r"Bogorad, M\. \(n\.d\.\)", "Bogorad, M. (2025a)"),
+      (r"Bogorad \(2025\)", "Bogorad (2025b)"), (r"Bogorad, M\. \(2025\)", "Bogorad, M. (2025b)")]
+
+# ---------------- appendix renumbering (2026-12-11, mentor comments 34 and 36): Tables A.1 and A.5 move into Section 3 (builder Tables 4.1, 4.2),
+# the new A12 (Carry position, passive long, slope variability) closes Appendix A. Builders keep the OLD numbers and bookmarks; only the shown
+# label changes. Old A.1 / A.5 must not be referred to any more.
+APPMAP = {2: 1, 3: 2, 4: 3, 6: 4, 7: 5, 8: 6, 9: 7, 10: 8, 11: 9, 12: 10}
+
+
+def _appnum(m):
+    n = int(m.group(2))
+    assert n in APPMAP, ("reference to a table that left Appendix A", m.group(0))
+    return f"{m.group(1)} A.{APPMAP[n]}"
 
 
 def USP(text):
     for a, b in US:
         text = re.sub(a, b, text)
-    return text
+    return re.sub(r"\b(Tables?) A\.(\d+)\b", _appnum, text)
 
 
 def RN(text):
-    text = INL(text)
-    CITED.update(sh for sh, rx in _CITE_RX if re.search(rx, text))
-    return USP(re.sub(rf"\b(Sections?|Figures?|Tables?) ({_NUM}(?:{_SEP}{_NUM})*)", _shift, text))
+    text = USP(re.sub(rf"\b(Sections?|Figures?|Tables?) ({_NUM}(?:{_SEP}{_NUM})*)", _shift, INL(text)))
+    CITED.update(sh for sh, rx in _CITE_RX if re.search(rx, text))      # after USP (2026-12-11), which sets the Bogorad years
+    return text
 
 
 # ---------------- reference list (2026-12-10, mentor comment 4): full citations leave the footnotes for a list at the end ----------------
@@ -87,8 +106,13 @@ def RN(text):
 REFLIST = [
     ("Asness et al. (2013)", "Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013), “Value and Momentum Everywhere”, *Journal of Finance* 68(3), 929–985"),
     ("Almgren et al. (2005)", "Almgren, R., Thum, C., Hauptmann, E. and Li, H. (2005), “Direct Estimation of Equity Market Impact”, *Risk* 18(7), 57–62"),
-    ("Bogorad (2025)", "Bogorad, M. (2025), “Risk Premia in Diversified Energy Portfolios”, unpublished M.S. paper, New York University, December 2025"),
-    ("Bogorad (n.d.)", "Bogorad, M. (n.d.), “Evaluating Trading Real Optionality Between NGLs and Petrochemicals”, unpublished M.S. paper, New York University"),
+    ("Bogorad (2025a)", "Bogorad, M. (2025a), “Evaluating Trading Real Optionality Between NGLs and Petrochemicals”, unpublished M.S. paper, New York University"),
+    ("Bogorad (2025b)", "Bogorad, M. (2025b), “Risk Premia in Diversified Energy Portfolios”, unpublished M.S. paper, New York University, December 2025"),
+    ("International Coffee Organization (2021)", "International Coffee Organization (2021), *Coffee Market Report, July 2021*, London: International Coffee Organization"),
+    ("Johnson Matthey (2026)", "Johnson Matthey (2026), *PGM Market Report, May 2026*, London: Johnson Matthey"),
+    ("Silver Institute (2025)", "Silver Institute (2025), *World Silver Survey 2025*, Washington, DC: The Silver Institute"),
+    ("Williams et al. (2025)", "Williams, B., Miller, M., Dohlman, E., Grossen, G. and Haley, M. (2025), “Livestock Production Cycles Affect Long-Term Price Outlook for Cattle, Hogs, and Chickens”, *Amber Waves*, USDA Economic Research Service, 17 March 2025"),
+    ("World Gold Council (2026)", "World Gold Council (2026), *Gold Demand Trends: Q3 2026*, London: World Gold Council"),
     ("Bouchaud et al. (2018)", "Bouchaud, J.-P., Bonart, J., Donier, J. and Gould, M. (2018), *Trades, Quotes and Prices: Financial Markets Under the Microscope*, Cambridge University Press"),
     ("Bouchouev (2023)", "Bouchouev, I. (2023), *Virtual Barrels: Quantitative Trading in the Oil Market*, Springer"),
     ("Bouchouev (2026)", "Bouchouev, I. (2026), “An Introduction to the Theory of Storage”, CQL Working Paper No. 3, Carnegie Mellon University Commodities Quant Lab, November 2026"),
@@ -113,7 +137,7 @@ REFLIST = [
     ("Tóth et al. (2011)", "Tóth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. and Bouchaud, J.-P. (2011), “Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets”, *Physical Review X* 1(2), 021006"),
     ("Working (1949)", "Working, H. (1949), “The Theory of Price of Storage”, *American Economic Review* 39(6), 1254–1262"),
 ]
-REFLIST.sort(key=lambda r: (r[1].split(",")[0].replace("Tó", "To"), (re.search(r"\((\d{4})\)", r[1]) or [None, "9999"])[1]))
+REFLIST.sort(key=lambda r: (r[1].split(",")[0].split(" (")[0].replace("Tó", "To"), (re.search(r"\((\d{4}[a-z]?)\)", r[1]) or [None, "9999"])[1]))
 CITE_USED = set()
 CITED = set()
 _CITE_RX = []
@@ -126,8 +150,8 @@ def CITE(text):
             text = text.replace(full, short)
     text = text.replace("Asness, Moskowitz and Pedersen (2013)", "Asness et al. (2013)")
     text = re.sub(r",? cited (?:in Section \d+|above)", "", text)
-    text = re.sub(r"(\((?:\d{4}|n\.d\.)\)), (show|estimate|derive|find|reaches)\b", r"\1 \2", text)
-    text = text.replace("(n.d.), which describes", "(n.d.) describes")
+    text = re.sub(r"(\((?:\d{4}[a-z]?|n\.d\.)\)), (show|estimate|derive|find|reaches)\b", r"\1 \2", text)
+    text = text.replace("(n.d.), which describes", "(n.d.) describes").replace("(2025a), which describes", "(2025a) describes")
     return text
 
 
@@ -155,6 +179,15 @@ INLINE = {
 }
 G["SRC"]["gortonfive"] = "Gorton et al. (2013) show that the convenience yield is a decreasing, nonlinear function of inventories and that the futures basis and past returns reflect the state of inventories."
 G["SRC"]["almgren"] = "Almgren et al. (2005) estimate an exponent of 3/5 for equities."
+# 2026-12-11 (Kartavya's v3 draft; mentor comments 21 and 23; his 5 December note on "The terms ... are his"): two new footnotes, and the
+# stock-out / tank-tops footnote becomes an in-text citation (the terms are standard in the storage literature, not Bouchouev's own).
+INLINE["cqlstorage"] = " (Bouchouev, 2026, pp. 3–4)"
+G["SRC"]["products"] = ("The 27 products are WTI, Brent, RBOB Gasoline, Heating Oil, Henry Hub, Gasoil, TTF, UK Gas (NBP), EUA, Ethane, Propane, Butane, "
+                   "Natural Gasoline, Copper, Aluminum, Lead, Zinc, Gold, Silver, Platinum, Palladium, Corn, Wheat, Soybean, Live Cattle, Sugar and Coffee. "
+                   "Table 3.1 gives their exchanges.")
+G["SRC"]["swaps"] = ("These are exchange-listed, financially settled monthly contracts that CME markets as swap futures. A conventional futures contract "
+                     "settles to a price at expiry. These contracts settle to the arithmetic average of the daily OPIS price over the calendar month, "
+                     "with no physical delivery. This is why the first generic series is not a tradable price (Section 3.2).")
 
 
 def INL(text):
@@ -162,12 +195,12 @@ def INL(text):
 
 
 def _cite_rx(short):                   # "Gorton et al. (2013)" -> matches "Gorton et al. (2013)", "Gorton et al., 2013", "Hirshleifer, 1988, 1990"
-    m = re.fullmatch(r"(.*) \((\d{4}|n\.d\.)\)", short)
-    return re.escape(m.group(1)) + r"(?:,? \(?(?:\d{4}|n\.d\.)\)?)*,? \(?" + re.escape(m.group(2))
+    m = re.fullmatch(r"(.*) \((\d{4}[a-z]?|n\.d\.)\)", short)
+    return re.escape(m.group(1)) + r"(?:,? \(?(?:\d{4}[a-z]?|n\.d\.)\)?)*,? \(?" + re.escape(m.group(2)) + r"(?![a-z])"
 
 
 def REFSTYLE(full):                    # "A, B. (2013), “Title”, *J* 1(2), 3–4" -> "A, B. (2013). Title. *J* 1(2), 3–4."
-    m = re.fullmatch(r"(.*?\((?:\d{4}|n\.d\.)\)), (“[^”]+”|\*[^*]+\*), ?(.*)", full)
+    m = re.fullmatch(r"(.*?\((?:\d{4}[a-z]?|n\.d\.)\)), (“[^”]+”|\*[^*]+\*), ?(.*)", full)
     au, ti, rest = m.groups()
     ti = ti[1:-1] if ti.startswith("“") else ti
     rest = rest[:1].upper() + rest[1:]
@@ -195,8 +228,24 @@ _orig_H1, _orig_H2 = G["H1"], G["H2"]
 FIRST = [True]
 
 
+def TOC_PAGE():
+    p = doc.add_paragraph(); r = p.add_run("Contents"); r.bold = True; r.font.size = Pt(14)
+    p = doc.add_paragraph()
+    for kind, txt in (("begin", None), (None, 'TOC \\o "1-2" \\h \\z \\u'), ("separate", None), ("text", "Right-click and choose Update Field to build the table of contents."), ("end", None)):
+        run = p.add_run()
+        if kind in ("begin", "separate", "end"):
+            fc = OxmlElement("w:fldChar"); fc.set(qn("w:fldCharType"), kind); run._r.append(fc)
+        elif kind == "text":
+            run.text = txt
+        else:
+            it = OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve"); it.text = txt; run._r.append(it)
+
+
 def H1(t):
     if not FIRST[0]:
+        doc.add_page_break()
+    if t.startswith("2. Introduction"):        # 2026-12-11: the abstract sits under the title; the contents page follows it
+        TOC_PAGE()
         doc.add_page_break()
     FIRST[0] = False
     return _orig_H1(RN_HEAD(t))
@@ -206,24 +255,13 @@ G["H1"] = H1
 G["H2"] = lambda t: _orig_H2(RN_HEAD(t))
 
 # ---------------- title page and table of contents ----------------
-p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(160)
+# 2026-12-11 (user): title and abstract share the first page, as in the earlier structure; the contents page follows (H1 above)
+p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(48)
 r = p.add_run("Risk Premia in Commodity Futures"); r.bold = True; r.font.size = Pt(22)
 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 r = p.add_run("Where They Work and How Much Capital They Can Carry"); r.font.size = Pt(15)
-p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(30)
-r = p.add_run("Draft, 5 December 2026"); r.italic = True; r.font.size = Pt(11)
-doc.add_page_break()
-p = doc.add_paragraph(); r = p.add_run("Contents"); r.bold = True; r.font.size = Pt(14)
-p = doc.add_paragraph()
-for kind, txt in (("begin", None), (None, 'TOC \\o "1-2" \\h \\z \\u'), ("separate", None), ("text", "Right-click and choose Update Field to build the table of contents."), ("end", None)):
-    run = p.add_run()
-    if kind in ("begin", "separate", "end"):
-        fc = OxmlElement("w:fldChar"); fc.set(qn("w:fldCharType"), kind); run._r.append(fc)
-    elif kind == "text":
-        run.text = txt
-    else:
-        it = OxmlElement("w:instrText"); it.set(qn("xml:space"), "preserve"); it.text = txt; run._r.append(it)
-doc.add_page_break()
+p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(18); p.paragraph_format.space_after = Pt(30)
+r = p.add_run("Draft, 11 December 2026"); r.italic = True; r.font.size = Pt(11)
 
 # ---------------- shortened repeated citations ----------------
 SHORT = {
@@ -237,7 +275,7 @@ L = lambda b, t: "[[ap:" + b + "|" + t + "]]"
 REFS = {
     "build_docx_3v4.py": [
         ("so that signals trading in opposite directions offset each other.", "so that signals trading in opposite directions offset each other. Table 3.3 lists the symbols."),
-        ("These results are reported in the appendix and do not change the conclusions.", f"These results are reported in the appendix ({L('AppTabA1', 'Appendix Table A.1')} and {L('AppTabB1', 'Table B.1')}) and do not change the conclusions."),
+        ("These results are reported in the appendix and do not change the conclusions.", f"These results are reported in Table 4.1 and {L('AppTabB1', 'Appendix Table B.1')} and do not change the conclusions."),
     ],
     "build_docx_4v4.py": [
         ("and energy leads in each of them.", f"and energy leads in each of them ({L('AppTabA1', 'Appendix Table A.1')})."),
@@ -289,7 +327,80 @@ REFS = {
     ],
 }
 
-ORDER = ["build_docx_12v5.py", "build_docx_3v4.py", "build_docx_4v4.py", "build_docx_5v4.py", "build_docx_6v5.py", "build_docx_7v5.py", "build_docx_8v5.py", "build_docx_refs.py", "build_docx_app.py"]
+# ---------------- text changes of 2026-12-11: Kartavya's v3 draft (mentor comments 1, 8, 11, 17, 21, 23, 29, 39, 40, 49) and the fixes of our
+# review of it (his 5 December points: "a fifth to a third", "clearest" seasonal cycle, "Petroleum untouched"; Henry Hub units). Applied to the
+# builder source after REFS, like REFS; each old text must occur once. Section 4 itself is the new build_docx_4v5.py.
+TENOR = ("(Table 3.2). The two pairs read different things. The short pair, F1–F3, reads near-term scarcity at the front of the curve, where inventories bind first. "
+         "The long pair, F1–F13, compares the same calendar month a year apart for monthly contracts, so that seasonal shape largely cancels and the slope reflects "
+         "the persistent state of inventories. Each slope is z-scored against its own trailing 252 observations, so that every product is judged against its own "
+         "normal curve. Carry sums the two z-scores, so that both horizons vote, and Carry-Momentum takes the sign of the summed 20-observation changes of the two "
+         "slopes, asking whether the curve is becoming more backwardated. Where contracts are listed less often, the nearest available contracts keep the two "
+         "horizons. Natural gas liquids use F2–F4 and F2–F14, because the first NGL contract is a monthly average-price swap that is partly priced (Section 3.2). "
+         "EUA, whose contracts are quarterly, uses F1–F2 and F1–F5. Precious Metals and Agriculture use F1–F2 with a long pair between F1–F5 and F1–F7, according "
+         "to the contract cycle.")
+CONTANGO_P = ('\nP("*A curve in contango does not by itself rule out a premium, since a short position collects the roll as a deferred contract converges on the nearer one.* '
+              'Three facts qualify this argument. First, our Carry signal is relative and not a bet on the sign of the slope: it compares each curve with its own past year '
+              'and is long whenever the curve is more backwardated than usual for the product. Carry was therefore long on 39% to 60% of days in every classical product, '
+              'including gold, which it held long on 49% of days although the curve was in contango on all but one of them. Second, where the short side pays, our signals '
+              'show it. Henry Hub\'s Carry and Carry-Momentum earn summed log returns of 2.96 and 3.10 on short positions and lose 1.00 and 0.87 on long positions '
+              '([[ap:AppTabB5|Appendix Table B.5]]), so the roll return exists, but two-sided signals give part of it back, and the contract\'s five-signal IR is 0.03. '
+              'Third, in gold and silver there is little to collect and little to read. The slope of the long pair has a standard deviation of 1.8% and 1.7%, against '
+              '9.7% to 12.4% for the oil contracts, and a passive long position in gold earned 4.7% a year despite the contango, so a short position collecting the roll '
+              'would have lost ([[ap:AppTabA12|Appendix Table A.12]]).", "j")')
+EDITS = {
+    "build_docx_12v5.py": [
+        ("metals, whose curves sit in contango on most days, or in crops, whose shortages are repaired by the next harvest.", "metals, whose curves stay in a steady contango that says little about scarcity, or in agriculture, where crop shortages are repaired by the next harvest."),   # mentor comment 1
+        ("natural gas liquids, which have the clearest seasonal storage cycle;", "natural gas liquids (NGL: Ethane, Propane, Butane and Natural Gasoline), which have a clear seasonal storage cycle;"),
+        ("The curve is therefore a window onto inventories.", "The curve therefore reveals the state of inventories."),
+        ("provide diversification{fn:fnbook}.", "provide diversification{fn:fnbook}. Section 4 tests this claim by applying the same signals and rules to all four asset classes."),
+        ("27 futures products in three steps", "27 futures products{fn:products} in three steps"),
+        ("and compare their performance and correlations.", "and compare their performance and correlations. Natural gas liquids are hydrocarbons produced together with natural gas and oil and used as fuel and as petrochemical feedstock; we use four of them: Ethane, Propane, Butane and Natural Gasoline."),
+        ("Third, a portfolio lesson follows: standard petroleum, together with gas and emissions, is the base", "Third, for portfolio construction, petroleum together with gas and emissions is the base"),
+        ("The report follows the path of the question. ", ""),
+    ],
+    "build_docx_3v4.py": [
+        ("The design of the study rests on one principle: the method is held fixed and only the market varies, so that any difference in the results can be attributed to the market. Five rule-based signals are applied with identical rules to 27 futures products, grouped in two ways:",
+         "Five rule-based signals are applied with identical rules to 27 futures products, so that any difference in the results can be attributed to the market. The products are grouped in two ways:"),
+        ("Henry Hub belongs both to the classical", "The NGL bucket holds four products, Ethane, Propane, Butane and Natural Gasoline, traded as CME Mont Belvieu swaps.{fn:swaps} Henry Hub belongs both to the classical"),
+        ("Naphtha is not used, because its market is too thin to trade (Section 7.7).", "Naphtha is left out of every portfolio because its market is too thin to trade; Section 7 uses it only to show the effect of liquidity."),
+        ("the last three rows are the energy buckets of Section 6.", "the last three rows are the energy buckets of Section 6. WTI, Brent, RBOB Gasoline, Heating Oil and Henry Hub appear in both a classical row and an energy bucket, so the 32 entries in the table are 27 distinct products."),
+        ("(Table 3.2). Where contracts are listed less often, the nearest available contracts are used.", TENOR),
+    ],
+    "build_docx_5v4.py": [
+        ("none in Henry Hub natural gas, metals or crops,", "none in Henry Hub natural gas, metals or agriculture,"),
+        ("*Storage binds more often in energy than in metals or crops.*", "*Storage binds more often in energy than in metals or agriculture.*"),
+        ("in contango on only a fifth to a third of them,", "in contango on only a fifth to two fifths of them,"),
+        ("*The exceptions point the same way, with one qualification.* The energy contract whose curve looks most like a metal's is also the one energy contract without a premium, while the crops show that the shape of the curve is not enough on its own.",
+         "*The exceptions point the same way, but agriculture adds a qualification.* The energy contract whose curve looks most like a metal's is also the one energy contract without a premium, while agricultural products show that the shape of the curve is not enough on its own."),
+        ("In crops, backwardation is consistent with the harvest cycle, which repairs a shortage within a season, rather than with a lasting imbalance in inventories.\")",
+         "For Soybean and the other crops, backwardation is consistent with the harvest cycle, which repairs a shortage within a season. Live Cattle, which is livestock, is discussed in Section 4.4.\")" + CONTANGO_P),
+    ],
+    "build_docx_6v5.py": [
+        ("in contango on only a fifth to a third of the days in the sample.", "in contango on only a fifth to two fifths of the days in the sample."),
+        ("Contango marks a market in which", "Contango typically indicates a market in which"),
+        ("and its products have the clearest storage cycle.*", "and two of its products follow a clear seasonal storage cycle.*"),
+        ("Natural gas liquids sit between the two other markets.", "Natural gas liquids are priced between gas and oil."),
+        ("Petroleum is one bet placed five ways", "Petroleum is in effect one position held through five contracts"),
+        ("earns its place", "adds value"),
+        ("The relation is convex", "The relation looks convex"),
+        ("where the seasonal cycle of Propane and Butane is clearest.", "where Propane and Butane follow a clear seasonal cycle."),
+    ],
+    "build_docx_7v5.py": [
+        ("It leaves Petroleum untouched,", "Under its main specification it leaves Petroleum untouched,"),
+    ],
+    "build_docx_8v5.py": [
+        ("natural gas liquids, whose seasonal storage cycle is the clearest.", "natural gas liquids, where Propane and Butane follow a clear seasonal storage cycle."),
+        ("while petroleum is untouched at every size.", "while under the main specification of the penalty petroleum is untouched at every size."),
+    ],
+    "build_docx_app.py": [
+        ('TAB("A1"); TAB("A2")', 'TAB("A2")'),
+        ('TAB("A5"); TAB("A6"); TAB("A7"); TAB("A8"); TAB("A9"); TAB("A10"); TAB("A11")', 'TAB("A6"); TAB("A7"); TAB("A8"); TAB("A9"); TAB("A10"); TAB("A11"); TAB("A12")'),
+    ],
+}
+for _fn, _eds in EDITS.items():
+    REFS.setdefault(_fn, []).extend(_eds)
+
+ORDER = ["build_docx_12v5.py", "build_docx_3v4.py", "build_docx_4v5.py", "build_docx_5v4.py", "build_docx_6v5.py", "build_docx_7v5.py", "build_docx_8v5.py", "build_docx_refs.py", "build_docx_app.py"]
 for fn in ORDER:
     s = open(f"{D}/{fn}", encoding="utf-8").read()
     for old, new in REFS.get(fn, []):

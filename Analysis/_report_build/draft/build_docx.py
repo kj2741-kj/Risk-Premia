@@ -53,10 +53,14 @@ SEEN = set()
 
 def add_runs(par, text, size=None, bold=False):
     """text with *italic* markers and {fn:key} footnote markers"""
-    for part in re.split(r"(\{fn:[a-z]+\}|\*[^*]+\*)", text):
+    for part in re.split(r"(\{fn:[a-z]+\}|\*[^*]+\*|_\{[^}]+\})", text):
         if not part:
             continue
-        if part.startswith("{fn:"):
+        if part.startswith("_{"):                      # subscript markup, e.g. P_{V}(t), MA_{5y}(t)
+            r = par.add_run(part[2:-1]); r.font.subscript = True
+            if size: r.font.size = Pt(size)
+            r.bold = bold
+        elif part.startswith("{fn:"):
             key = part[4:-1]
             FN.append(SRC[key]); fid = len(FN)
             r = par.add_run()

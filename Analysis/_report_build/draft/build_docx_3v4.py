@@ -14,6 +14,8 @@ g = {}
 exec(compile(head, "head", "exec"), g)
 P, H1, H2, BUL, EQ, TABLE, CAP, NOTE, SRC = g["P"], g["H1"], g["H2"], g["BUL"], g["EQ"], g["TABLE"], g["CAP"], g["NOTE"], g["SRC"]
 g["OUTFILE"] = f"{D}/Risk_Premia_Draft_S3_v4.docx"
+SRC["zscore"] = "The z-score is z(t) = ( s(t) − m(t) ) / v(t), where m(t) and v(t) are the mean and the standard deviation of the slope s over the past 252 observations. The denominator is therefore the volatility of the slope itself, not of prices."
+SRC["skdef"] = "SK(t) is the sample skewness: the average cubed deviation of the daily log returns from their mean, divided by the cube of their standard deviation, with the usual small-sample adjustment."
 SRC["storage"] = "Kaldor (1939), Working (1949) and Brennan (1958), cited in Section 2."
 
 H1("3. Data and Methodology")
@@ -53,16 +55,16 @@ P("*Momentum.* Let MA(n) be the n-day simple moving average of the nearest-contr
 EQ("Mom(t) = sign( ⅓ × Σ_{k} sign( MA(m_{k}) − MA(n_{k}) ) ),   k = 1, 2, 3")
 P("*Carry.* For a pair of tenors the carry slope is the relative difference between the near and the far price, positive when the curve is backwardated and negative when it is in contango:", "j")
 EQ("s(t) = ( F_{near}(t) − F_{far}(t) ) / F_{near}(t)")
-P("For each pair, z(t) is the z-score of s(t) against the pair's own trailing 252 observations. Each product has a short and a long tenor pair (Table 3.2), and the Carry signal is the sign of the sum of the two z-scores{fn:carry}:", "j")
+P("For each pair, z(t) is the z-score of s(t) against the pair's own trailing 252 observations{fn:zscore}. Each product has a short and a long tenor pair (Table 3.2), and the Carry signal is the sign of the sum of the two z-scores{fn:carry}:", "j")
 EQ("Carry(t) = sign( z_{short}(t) + z_{long}(t) )")
-P("A long position is therefore held when the curve is more backwardated than is usual for the product, and a short position when it is less backwardated. If a z-score is missing, the last signal is kept.", "j")
+P("A long position is therefore held when the curve is more backwardated than is usual for the product, and a short position when it is less backwardated. On a day when a contract of a pair is not quoted, the previous day's position is kept.", "j")
 P("*Carry-Momentum.* Whereas Carry reads the level of the slope, Carry-Momentum reads its direction{fn:cm}. With Δs(t) = s(t) − s(t−20) the change of the slope over 20 observations for each pair,", "j")
 EQ("CM(t) = sign( Δs_{short}(t) + Δs_{long}(t) )")
 P("so that a long position is held when the curve is becoming more backwardated.", "j")
-P("*Value.* The Value contract is the third generic contract (F3), or the second (F2) for Precious Metals and Agriculture, whose contract cycles are sparse. Let P_V(t) be its price and MA₁₂₆₀(t) its 1,260-observation, or about five-year, simple average, for which at least 504 observations are required{fn:value}. The deviation is", "j")
-EQ("d(t) = ( P_{V}(t) − MA_{1260}(t) ) / MA_{1260}(t),")
+P("*Value.* The Value contract is the third generic contract (F3), or the second (F2) for Precious Metals and Agriculture, whose contract cycles are sparse. Let P_{V}(t) be its price and MA_{5y}(t) its 1,260-observation, or about five-year, simple average, for which at least 504 observations are required{fn:value}. The deviation is", "j")
+EQ("d(t) = ( P_{V}(t) − MA_{5y}(t) ) / MA_{5y}(t),")
 P("and the signal is +1 if d(t) < −10%, −1 if d(t) > +10%, and 0 otherwise.", "j")
-P("*Skewness.* Investors who prefer lottery-like payoffs overpay for positively skewed products, so negatively skewed products earn a premium{fn:skew}. We use a time-series version. With SK(t) the skewness of the daily log returns of the continuous series over the past 252 observations,", "j")
+P("*Skewness.* Investors who prefer lottery-like payoffs overpay for positively skewed products, so negatively skewed products earn a premium{fn:skew}. We use a time-series version. With SK(t) the skewness of the daily log returns of the continuous series over the past 252 observations{fn:skdef},", "j")
 EQ("Skew(t) = − sign( SK(t) ),")
 P("so that a product is held long after crash-prone returns and short after spike-prone returns.", "j")
 P("*The tenor pairs follow one rule: a short pair about two months apart where the contract cycle allows it, and a long pair about a year apart* (Table 3.2). Where contracts are listed less often, the nearest available contracts are used. The long pair of TTF joins the signal once its far contract is quoted and its z-score exists, from September 2014; before then TTF Carry uses the short pair alone.", "j")
@@ -99,7 +101,7 @@ TABLE([
     ["Symbol", "Meaning"],
     ["t", "Trading day"],
     ["F1(t), F2(t)", "Settlement price of the nearest and second generic futures contract on day t"],
-    ["F_near(t), F_far(t)", "Prices of the near and far contract of a tenor pair"],
+    ["F_{near}(t), F_{far}(t)", "Prices of the near and far contract of a tenor pair"],
     ["P(t)", "Level of the continuous (roll-adjusted) price series"],
     ["π(t)", "Position held over day t: +1 long, 0 flat, −1 short"],
     ["MA(n)", "n-day simple moving average of the nearest-contract price"],
@@ -107,8 +109,8 @@ TABLE([
     ["s(t)", "Carry slope of a tenor pair, relative price difference between near and far contract"],
     ["z(t)", "z-score of s(t) over its trailing 252 observations"],
     ["Δs(t)", "Change of the carry slope over 20 observations, s(t) − s(t−20)"],
-    ["P_V(t), d(t)", "Price of the Value contract and its relative deviation from its five-year average"],
-    ["MA₁₂₆₀(t)", "1,260-observation simple moving average of the Value contract"],
+    ["P_{V}(t), d(t)", "Price of the Value contract and its relative deviation from its five-year average"],
+    ["MA_{5y}(t)", "1,260-observation simple moving average of the Value contract"],
     ["SK(t)", "Skewness of daily log returns over the past 252 observations"],
     ["r(t)", "Daily log return of a position"],
     ["w(i,t), σ(i,t)", "Weight of sleeve i and its trailing 63-day volatility (appendix)"],

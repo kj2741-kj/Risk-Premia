@@ -64,7 +64,7 @@ for fn in ORDER:
         G["SRC"].update(SHORT)
     CALLS.append(dict(kind="END_FILE", file=fn))
 SRC = dict(G["SRC"])
-SRC = {k: RN(v) for k, v in SRC.items()}
+SRC = {k: NS["CITE"](RN(v)) for k, v in SRC.items()}
 
 if __name__ == "__main__":
     json.dump(dict(calls=CALLS, src=SRC), open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=0)

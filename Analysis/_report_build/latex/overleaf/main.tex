@@ -47,29 +47,31 @@
 \tableofcontents
 \clearpage
 \section*{Abstract}\addcontentsline{toc}{section}{Abstract}
-The theory of storage implies that futures curves carry information about returns where inventories are costly to hold. We examine whether commodity risk premia follow this pattern by applying five rule-based signals with the same rules to 27 futures products from 2012 to 2026. The signals earn a persistent premium in energy, whose stocks are expensive to carry and periodically run short, and little or none in metals, whose curves sit in contango on most days, or in crops, whose shortages are repaired by the next harvest. Inside energy, the premium is largest and most evenly earned in natural gas liquids, which have the clearest seasonal storage cycle; it is steady in petroleum and concentrated in a single crisis in European gas. Storage explains where the premium arises, but liquidity decides how much of it can be collected. Under a square-root market-impact penalty, natural gas liquids lose most of their premium at USD 100 million of capital and all of it at USD 250 million, and the premium that survives at scale is that of petroleum combined with gas and emissions.
+The theory of storage implies that futures curves carry information about returns where inventories are costly to hold. We examine whether commodity risk premia follow this pattern by applying five rule-based signals with the same rules to 27 futures products from 2012 to 2026. The signals earn a persistent premium in energy, whose stocks are expensive to carry and periodically run short, and little or none in metals, whose curves sit in contango on most days, or in crops, whose shortages are repaired by the next harvest. Inside energy, the premium is largest and most evenly earned in natural gas liquids, which have the clearest seasonal storage cycle; it is steady in petroleum and concentrated in the European gas crisis of 2021--2022. Storage explains where the premium arises, but liquidity decides how much of it can be collected. Under a square-root market-impact penalty, natural gas liquids lose most of their premium at USD 100 million of capital and all of it at USD 250 million, and the premium that survives at scale is that of petroleum combined with gas and emissions.
 
 \clearpage
 \section{Introduction}\label{sec:1}
 An investor who follows rules rather than forecasts in commodity futures faces two questions. The first is where the premia that such rules collect actually exist: in every commodity, or only in some. The second is how much of a premium measured on paper survives once the portfolio has to trade in markets of finite depth. This study answers both with one set of signals, applied in the same way across the commodity complex and then inside energy.
 
 \subsection{Why Commodity Futures Pay}\label{sec:1.1}
-\emph{Two ideas explain why commodity futures might pay the people who trade them, and our signals are their practical expression.} The first is the theory of storage. When stocks are scarce, holding the physical good is valuable and nearby futures contracts trade above deferred ones; when stocks are ample, the curve slopes upwards and its shape reflects little more than the cost of storing the good\footnote{Kaldor, N. (1939), ``Speculation and Economic Stability'', \emph{Review of Economic Studies} 7(1), 1--27; Working, H. (1949), ``The Theory of Price of Storage'', \emph{American Economic Review} 39(6), 1254--1262; Brennan, M. J. (1958), ``The Supply of Storage'', \emph{American Economic Review} 48(1), 50--72.}. The curve is therefore a window onto inventories. The second is the hedging pressure hypothesis, which starts from the other side of the trade: producers and consumers buy insurance against price moves in the futures market, and the speculators who sell it expect to be paid\footnote{Keynes, J. M. (1930), \emph{A Treatise on Money}, Macmillan; Cootner, P. H. (1960), ``Returns to Speculators: Telser versus Keynes'', \emph{Journal of Political Economy} 68(4), 396--404; Hirshleifer, D. (1988), ``Residual Risk, Trading Costs, and Commodity Futures Risk Premia'', \emph{Review of Financial Studies} 1(2), 173--193; Hirshleifer, D. (1990), ``Hedging Pressure and Futures Price Movements in a General Equilibrium Model'', \emph{Econometrica} 58(2), 411--428.}.
+\emph{Two ideas explain why commodity futures might pay the people who trade them, and our signals are their practical expression.} The first is the theory of storage. When stocks are scarce, holding the physical good is valuable and nearby futures contracts trade above deferred ones; when stocks are ample, the curve slopes upwards and its shape reflects little more than the cost of storing the good (Kaldor, 1939; Working, 1949; Brennan, 1958). The curve is therefore a window onto inventories. The second is the hedging pressure hypothesis, which starts from the other side of the trade: producers and consumers buy insurance against price moves in the futures market, and the speculators who sell it expect to be paid (Keynes, 1930; Cootner, 1960; Hirshleifer, 1988, 1990).
 
-Both ideas imply that returns can be forecast from the shape of the curve and from past prices, and that long and short positions built on such forecasts need not depend on whether prices rise or fall\footnote{Gorton, G. and Rouwenhorst, K. G. (2006), ``Facts and Fantasies about Commodity Futures'', \emph{Financial Analysts Journal} 62(2), 47--68; Erb, C. B. and Harvey, C. R. (2006), ``The Strategic and Tactical Value of Commodity Futures'', \emph{Financial Analysts Journal} 62(2), 69--97; Miffre, J. and Rallis, G. (2007), ``Momentum Strategies in Commodity Futures Markets'', \emph{Journal of Banking \& Finance} 31(6), 1863--1886; Gorton, G. B., Hayashi, F. and Rouwenhorst, K. G. (2013), ``The Fundamentals of Commodity Futures Returns'', \emph{Review of Finance} 17(1), 35--105; Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013), ``Value and Momentum Everywhere'', \emph{Journal of Finance} 68(3), 929--985; Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. and Vrugt, E. B. (2018), ``Carry'', \emph{Journal of Financial Economics} 127(2), 197--225.}. Practitioners turned them into rules. Momentum follows the trend, Carry reads the slope of the curve, Carry-Momentum reads how the slope is changing, and Value bets on a return to a long-run price. A third line of work adds the distribution of returns: if investors overpay for lottery-like payoffs, products with negatively skewed returns earn a premium, which gives a fifth rule, Skewness\footnote{Fernandez-Perez, A., Frijns, B., Fuertes, A.-M. and Miffre, J. (2018), ``The Skewness of Commodity Futures Returns'', \emph{Journal of Banking \& Finance} 86, 143--158.}.
+Both ideas imply that returns can be forecast from the shape of the curve and from past prices, and that long and short positions built on such forecasts need not depend on whether prices rise or fall (Gorton and Rouwenhorst, 2006; Erb and Harvey, 2006; Miffre and Rallis, 2007; Asness et al., 2013; Gorton et al., 2013; Koijen et al., 2018). Practitioners turned them into rules. Momentum follows the trend, Carry reads the slope of the curve, Carry-Momentum reads how the slope is changing, and Value bets on a return to a long-run price. A third line of work adds the distribution of returns: if investors overpay for lottery-like payoffs, products with negatively skewed returns earn a premium, which gives a fifth rule, Skewness (Fernandez-Perez et al., 2018).
 
 \subsection{What the Literature Leaves Open}\label{sec:1.2}
-\emph{The evidence for these premia is strongest in energy, but it leaves two questions open.} Fernandez-Perez, Fuertes and Miffre study energy futures and find premia of roughly 8\% and 12\% a year from hedgers' net positions and roll yield, with the portfolio that weights all signals equally the most effective\footnote{Fernandez-Perez, A., Fuertes, A.-M. and Miffre, J. (2021), ``The Risk Premia of Energy Futures'', \emph{Energy Economics} 102, 105460.}. Bogorad revisits the classical signals on a wider and more recent set of energy contracts and finds that some premia in the traditional benchmark contracts have weakened, while others persist or re-emerge in newly liquid markets\footnote{Bogorad, M. (2025), ``Risk Premia in Diversified Energy Portfolios'', unpublished M.S. paper, New York University, December 2025.}. Fan, Li, Qiao and Zhang forecast commodity returns with 81 variables and find that predictive power is spread across inventory, hedging and liquidity effects whose importance changes over time\footnote{Fan, J. H., Li, X., Qiao, X. and Zhang, T. (2026), ``Call the Zookeeper: A Unified Framework for Commodity Risk Premiums'', working paper, April 2026.}. From the practitioner side, Bouchouev reports that in a diversified commodity risk premia portfolio the largest part of the profit typically comes from energy futures, while the other sectors mainly provide diversification\footnote{Bouchouev, I. (2023), \emph{Virtual Barrels: Quantitative Trading in the Oil Market}, Springer, p. 86.}.
+\emph{The evidence for these premia is strongest in energy, but it leaves two questions open.} Fernandez-Perez et al. (2021) study energy futures and find premia of roughly 8\% and 12\% a year from hedgers' net positions and roll yield, with the portfolio that weights all signals equally the most effective. Bogorad (2025) revisits the classical signals on a wider and more recent set of energy contracts and finds that some premia in the traditional benchmark contracts have weakened, while others persist or re-emerge in newly liquid markets. Fan et al. (2026) forecast commodity returns with 81 variables and find that predictive power is spread across inventory, hedging and liquidity effects whose importance changes over time. From the practitioner side, Bouchouev (2023, p. 86) reports that in a diversified commodity risk premia portfolio the largest part of the profit typically comes from energy futures, while the other sectors mainly provide diversification.
 
-A study of one sector cannot show whether its premia are specific to that sector or general across commodities, and a market-wide forecasting exercise pools sectors whose economics differ. A premium measured before costs, or at a flat cost, does not say how much capital it can carry either. Markets within energy differ in depth by more than three orders of magnitude, so the premium that is largest on paper need not be the one that can be traded.
+A study of one sector cannot show whether its premia are specific to that sector or general across commodities, and a market-wide forecasting exercise pools sectors whose economics differ.
+
+A premium measured before costs, or at a flat cost, does not say how much capital it can carry either. Markets within energy differ in depth by more than three orders of magnitude, so the premium that is largest on paper need not be the one that can be traded.
 
 \subsection{Our Approach}\label{sec:1.3}
-\emph{We hold the method fixed and let the market vary.} The same five signals, with the same rules and equal weights, are applied to 27 futures products in three steps. First, we apply them to four classical asset classes, energy, base metals, precious metals and agriculture, to find where a premium exists, and we ask why it exists there. Second, because only energy earns one, we split energy into three buckets by the way their goods are stored and traded, Petroleum, Gas and Emissions, and natural gas liquids (NGL), and compare their performance and correlations. Third, we introduce a liquidity metric and a square-root market-impact penalty and ask how much of each premium survives at portfolio sizes from USD 100 million to USD 1 billion. We measure performance throughout with the information ratio (IR), the annualised return divided by the annualised volatility.
+\emph{We hold the method fixed and let the market vary.} The same five signals, with the same rules and equal weights, are applied to 27 futures products in three steps. First, we apply them to four classical asset classes, energy, base metals, precious metals and agriculture, to find where a premium exists, and we ask why it exists there. Second, because only energy earns one, we split energy into three buckets by the way their goods are stored and traded, Petroleum, Gas and Emissions, and natural gas liquids (NGL), and compare their performance and correlations. Third, we introduce a liquidity metric and a market-impact penalty and ask how much of each premium survives at portfolio sizes from USD 100 million to USD 1 billion. We measure performance throughout with the information ratio (IR), the annualized return divided by the annualized volatility.
 
-The results come from a historical backtest of fixed rules. No parameter is estimated or optimised on the data, so the sub-periods check the stability of the results but are not an out-of-sample test. The penalty rests on assumptions about the impact coefficient, the participation threshold and market volume that are not calibrated to commodity swap markets; we vary each of them and report only the conclusions that hold across the variants.
+The results come from a historical backtest of fixed rules. No parameter is estimated or optimized on the data, so the sub-periods check the stability of the results but are not an out-of-sample test. The penalty rests on assumptions about the size of market impact and about market volume that are not calibrated to commodity swap markets; we vary each of them and report only the conclusions that hold across the variants.
 
 \subsection{Main Findings}\label{sec:1.4}
-\emph{The premium is concentrated, first in energy and then in the deeper energy markets.} Energy is the only classical asset class that rewards the signals, a pattern consistent with the theory of storage, and inside energy all three buckets earn a premium: Petroleum steadily, Gas and Emissions mostly in the European gas crisis, and NGL the most, and the most evenly over time. Liquidity reverses part of this ranking. NGL is also the thinnest market, and once trading is priced its premium is lost by USD 250 million of capital, almost entirely through Ethane and Natural Gasoline, so that from that size Petroleum combined with Gas and Emissions is the strongest energy portfolio.
+\emph{The premium is concentrated, first in energy and then in the deeper energy markets.} Energy is the only classical asset class that rewards the signals, a pattern consistent with the theory of storage, and inside energy all three buckets earn a premium: Petroleum steadily, Gas and Emissions mostly in the European gas crisis of 2021--2022, and NGL the most, and the most evenly over time. Liquidity reverses part of this ranking. NGL is also the thinnest market, and once trading is priced its premium is lost by USD 250 million of capital, almost entirely through Ethane and Natural Gasoline, so that from that size Petroleum combined with Gas and Emissions is the strongest energy portfolio.
 
 The study makes three contributions. First, the same signals, rules and sample are applied across four classical asset classes and three energy buckets, so that differences in the results come from the markets and not from the method. Second, the premium in each energy bucket is ranked after a liquidity penalty, which shows that the ranking changes with capital and that the limit lies with individual products rather than whole buckets. Third, a portfolio lesson follows: standard petroleum, together with gas and emissions, is the base on which a large portfolio can be built, and NGL is worth holding only at small capital.
 
@@ -78,10 +80,10 @@ The report follows the path of the question. Section~\ref{sec:2} describes the d
 
 \clearpage
 \section{Data and Methodology}\label{sec:2}
-The design of the study rests on one principle: the method is held fixed and only the market varies, so that any difference in the results can be attributed to the market. Five rule-based signals are applied with identical rules to 27 futures products, grouped in two ways: into four classical asset classes, Energy, Base Metals, Precious Metals and Agriculture, and into three energy buckets, Petroleum, Gas and Emissions, and natural gas liquids (NGL). Each signal takes a position of +1 (long), 0 (flat) or $-$1 (short) in each product, and returns are combined from products to signals, from signals to a portfolio and from buckets to multi-bucket portfolios, always with equal weights. No parameter is estimated or optimised on the data. Costs are zero in Sections~\ref{sec:3} to \ref{sec:5} and enter in Section~\ref{sec:6}.
+The design of the study rests on one principle: the method is held fixed and only the market varies, so that any difference in the results can be attributed to the market. Five rule-based signals are applied with identical rules to 27 futures products, grouped in two ways: into four classical asset classes, Energy, Base Metals, Precious Metals and Agriculture, and into three energy buckets, Petroleum, Gas and Emissions, and natural gas liquids (NGL). Each signal takes a position of +1 (long), 0 (flat) or $-$1 (short) in each product, and returns are combined from products to signals, from signals to a portfolio and from buckets to multi-bucket portfolios, always with equal weights. No parameter is estimated or optimized on the data. Costs are zero in Sections~\ref{sec:3} to \ref{sec:5} and enter in Section~\ref{sec:6}.
 
 \subsection{Data and Universe}\label{sec:2.1}
-\emph{The universe covers the four traditional commodity groups and, within energy, three markets with different storage economics.} Daily prices are Bloomberg generic futures series. For each product F1 denotes the nearest contract, F2 the next, and so on up to the longest tenor a signal requires. Table~\ref{tab:2.1} lists the products and their exchanges. Henry Hub belongs both to the classical Energy asset class and to the Gas and Emissions bucket, and the four oil contracts of the classical asset class form the core of Petroleum, which adds Gas Oil. Naphtha is not used, because its market is too thin to trade (Section~\ref{sec:6.7}).
+\emph{The universe covers the four traditional commodity groups and, within energy, three markets with different storage economics.} Daily prices are Bloomberg generic futures series. For each product F1 denotes the nearest contract, F2 the next, and so on up to the longest tenor a signal requires. Table~\ref{tab:2.1} lists the products and their exchanges. Henry Hub belongs both to the classical Energy asset class and to the Gas and Emissions bucket, and the four oil contracts of the classical asset class form the core of Petroleum, which adds Gasoil. Naphtha is not used, because its market is too thin to trade (Section~\ref{sec:6.7}).
 
 \begin{table}[htbp]
 \centering
@@ -96,14 +98,14 @@ Energy (5) & WTI, Brent, RBOB Gasoline, Heating Oil, Henry Hub & NYMEX; ICE (Bre
 Base Metals (4) & Copper, Aluminium, Lead, Zinc & LME \\
 Precious Metals (4) & Gold, Silver, Platinum, Palladium & COMEX (Gold, Silver); NYMEX (Platinum, Palladium) \\
 Agriculture (6) & Corn, Wheat (SRW), Soybean, Live Cattle, Sugar No.11, Coffee C & CBOT (Corn, Wheat, Soybean); CME (Live Cattle); ICE US (Sugar, Coffee) \\
-Petroleum (5) & WTI, Brent, RBOB Gasoline, Heating Oil, Gas Oil (ICE Low Sulphur) & NYMEX; ICE \\
+Petroleum (5) & WTI, Brent, RBOB Gasoline, Heating Oil, Gasoil (ICE Low Sulphur) & NYMEX; ICE \\
 Gas and Emissions (4) & Henry Hub, TTF, UK Gas (NBP), EUA carbon allowances & NYMEX; ICE Endex (TTF, EUA); ICE Futures Europe (UK Gas) \\
 NGL (4) & Ethane, Propane, Butane, Natural Gasoline & CME Mont Belvieu swaps \\
 \bottomrule
 \end{tabular}
 \par\smallskip\begin{minipage}{\linewidth}\scriptsize Notes: all series end on 30 September 2026. The first four rows form the classical portfolio of Section~\ref{sec:3}; the last three rows are the energy buckets of Section~\ref{sec:5}.\end{minipage}
 \end{table}
-Results are reported from 1 January 2012 to 30 September 2026, for the full sample and for three sub-periods, 2012 to 2016, 2017 to 2021 and 2022 to 2026. Earlier history is used only to initialise signals with long look-back windows: each signal is computed on the full history of its product and the resulting returns are then cut to the reporting window.
+Results are reported from 1 January 2012 to 30 September 2026, for the full sample and for three sub-periods, 2012 to 2016, 2017 to 2021 and 2022 to 2026. Earlier history is used only to initialize signals with long look-back windows: each signal is computed on the full history of its product and the resulting returns are then cut to the reporting window.
 
 \subsection{Contract Rolls and the Continuous Price Series}\label{sec:2.2}
 \emph{A position earns the return of the contract it actually holds, so each product needs a continuous price series that follows the held contract through its rolls.} Each contract is rolled on the fifth trading day of the month in which its last trade date falls. Let F1(t) and F2(t) be the settlement prices on day t of the nearest and the second generic contracts, and P(t) the level of the continuous series. Before the roll day the nearest contract is held; from the roll day to the last trade date the second contract is held; and on the first day after the last trade date the position moves to the contract that was second the day before:
@@ -129,9 +131,9 @@ The multiplicative construction keeps the series positive and preserves percenta
 \pi(t) = \operatorname{signal}(t-2),
 \label{eq:4}
 \end{equation}
-with the position flat until the first signal exists. The same delay applies to every signal and product. Momentum, Carry and Carry-Momentum read how prices and the futures curve reflect scarce or ample inventories, the mechanism of the theory of storage\footnote{Kaldor (1939), Working (1949) and Brennan (1958), cited in Section~\ref{sec:1}.}; Value bets on a return to a long-run price; and Skewness collects the premium for bearing crash-prone returns.
+with the position flat until the first signal exists. The same delay applies to every signal and product. Momentum, Carry and Carry-Momentum read how prices and the futures curve reflect scarce or ample inventories, the mechanism of the theory of storage (Kaldor, 1939; Working, 1949; Brennan, 1958); Value bets on a return to a long-run price; and Skewness collects the premium for bearing crash-prone returns.
 
-\emph{Momentum.} Let MA(n) be the n-day simple moving average of the nearest-contract price. A crossover of a fast window m and a slow window n gives the signal sign(MA(m) $-$ MA(n)). Three crossovers, (m, n) = (1, 20), (5, 60) and (20, 250), cover short, medium and long horizons, and the composite signal is the sign of their average, which is a majority vote\footnote{Miffre, J. and Rallis, G. (2007), ``Momentum Strategies in Commodity Futures Markets'', \emph{Journal of Banking \& Finance} 31(6), 1863--1886; Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013), ``Value and Momentum Everywhere'', \emph{Journal of Finance} 68(3), 929--985.}:
+\emph{Momentum.} Let MA(n) be the n-day simple moving average of the nearest-contract price. A crossover of a fast window m and a slow window n gives the signal sign(MA(m) $-$ MA(n)). Three crossovers, (m, n) = (1, 20), (5, 60) and (20, 250), cover short, medium and long horizons, and the composite signal is the sign of their average, which is a majority vote (Miffre and Rallis, 2007; Asness et al., 2013):
 
 \begin{equation}
 \mathrm{Mom}(t) = \operatorname{sign}\Big( \tfrac{1}{3} \sum_{k} \operatorname{sign}\big( \mathrm{MA}(m_k) - \mathrm{MA}(n_k) \big) \Big), \qquad k = 1, 2, 3
@@ -143,15 +145,15 @@ with the position flat until the first signal exists. The same delay applies to 
 s(t) = \frac{F_{\mathrm{near}}(t) - F_{\mathrm{far}}(t)}{F_{\mathrm{near}}(t)}
 \label{eq:6}
 \end{equation}
-For each pair, z(t) is the z-score of s(t) against the pair's own trailing 252 observations. Each product has a short and a long tenor pair (Table~\ref{tab:2.2}), and the Carry signal is the sign of the sum of the two z-scores\footnote{Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. and Vrugt, E. B. (2018), ``Carry'', \emph{Journal of Financial Economics} 127(2), 197--225; Gorton, G. B., Hayashi, F. and Rouwenhorst, K. G. (2013), ``The Fundamentals of Commodity Futures Returns'', \emph{Review of Finance} 17(1), 35--105.}:
+For each pair, z(t) is the z-score of s(t) against the pair's own trailing 252 observations\footnote{The z-score is z(t) = ( s(t) $-$ m(t) ) / v(t), where m(t) and v(t) are the mean and the standard deviation of the slope s over the past 252 observations. The denominator is therefore the volatility of the slope itself, not of prices.}. Each product has a short and a long tenor pair (Table~\ref{tab:2.2}), and the Carry signal is the sign of the sum of the two z-scores (Koijen et al., 2018; Gorton et al., 2013):
 
 \begin{equation}
 \mathrm{Carry}(t) = \operatorname{sign}\big( z_{\mathrm{short}}(t) + z_{\mathrm{long}}(t) \big)
 \label{eq:7}
 \end{equation}
-A long position is therefore held when the curve is more backwardated than is usual for the product, and a short position when it is less backwardated. If a z-score is missing, the last signal is kept.
+A long position is therefore held when the curve is more backwardated than is usual for the product, and a short position when it is less backwardated. On a day when a contract of a pair is not quoted, the previous day's position is kept.
 
-\emph{Carry-Momentum.} Whereas Carry reads the level of the slope, Carry-Momentum reads its direction\footnote{Bouchouev (2023), cited in Section~\ref{sec:1}, pp. 101--102, where momentum is applied to carry.}. With $\Delta$s(t) = s(t) $-$ s(t$-$20) the change of the slope over 20 observations for each pair,
+\emph{Carry-Momentum.} Whereas Carry reads the level of the slope, Carry-Momentum reads its direction (Bouchouev, 2023, pp. 101--102). With $\Delta$s(t) = s(t) $-$ s(t$-$20) the change of the slope over 20 observations for each pair,
 
 \begin{equation}
 \mathrm{CM}(t) = \operatorname{sign}\big( \Delta s_{\mathrm{short}}(t) + \Delta s_{\mathrm{long}}(t) \big)
@@ -159,15 +161,15 @@ A long position is therefore held when the curve is more backwardated than is us
 \end{equation}
 so that a long position is held when the curve is becoming more backwardated.
 
-\emph{Value.} The Value contract is the third generic contract (F3), or the second (F2) for Precious Metals and Agriculture, whose contract cycles are sparse. Let $P_{V}$(t) be its price and $\mathrm{MA}_{1260}$(t) its 1,260-observation, or about five-year, simple average, for which at least 504 observations are required\footnote{Asness, Moskowitz and Pedersen (2013), cited above.}. The deviation is
+\emph{Value.} The Value contract is the third generic contract (F3), or the second (F2) for Precious Metals and Agriculture, whose contract cycles are sparse. Let $P_{V}$(t) be its price and $\mathrm{MA}_{\mathrm{5y}}$(t) its 1,260-observation, or about five-year, simple average, for which at least 504 observations are required (Asness et al., 2013). The deviation is
 
 \begin{equation}
-d(t) = \frac{P_V(t) - \mathrm{MA}_{1260}(t)}{\mathrm{MA}_{1260}(t)},
+d(t) = \frac{P_V(t) - \mathrm{MA}_{5y}(t)}{\mathrm{MA}_{5y}(t)},
 \label{eq:9}
 \end{equation}
 and the signal is +1 if d(t) < $-$10\%, $-$1 if d(t) > +10\%, and 0 otherwise.
 
-\emph{Skewness.} Investors who prefer lottery-like payoffs overpay for positively skewed products, so negatively skewed products earn a premium\footnote{Fernandez-Perez, Frijns, Fuertes and Miffre (2018), cited in Section~\ref{sec:1}.}. We use a time-series version. With SK(t) the skewness of the daily log returns of the continuous series over the past 252 observations,
+\emph{Skewness.} Investors who prefer lottery-like payoffs overpay for positively skewed products, so negatively skewed products earn a premium (Fernandez-Perez et al., 2018). We use a time-series version. With SK(t) the skewness of the daily log returns of the continuous series over the past 252 observations\footnote{SK(t) is the sample skewness: the average cubed deviation of the daily log returns from their mean, divided by the cube of their standard deviation, with the usual small-sample adjustment.},
 
 \begin{equation}
 \mathrm{Skew}(t) = -\operatorname{sign}\big( \mathrm{SK}(t) \big),
@@ -186,7 +188,7 @@ so that a product is held long after crash-prone returns and short after spike-p
 \toprule
 \textbf{Group} & \textbf{Short pair} & \textbf{Long pair} \\
 \midrule
-Energy, Petroleum, Base Metals (incl. Henry Hub, Gas Oil) & F1--F3 & F1--F13 \\
+Energy, Petroleum, Base Metals (incl. Henry Hub, Gasoil) & F1--F3 & F1--F13 \\
 TTF, UK Gas & F1--F3 & F1--F13 \\
 EUA (quarterly contracts) & F1--F2 & F1--F5 \\
 NGL (Ethane, Propane, Butane, Natural Gasoline) & F2--F4 & F2--F14 \\
@@ -203,10 +205,10 @@ Agriculture & F1--F2 & F1--F6 (Corn, Wheat, Sugar, Coffee), F1--F7 (Soybean, Liv
 r(t) = \pi(t) \times \big[ \ln P(t) - \ln P(t-1) \big] - \mathrm{cost}(t)
 \label{eq:11}
 \end{equation}
-Positions are unfunded: no collateral interest, financing cost or leverage is included, and each product carries one unit of notional exposure. The annualised return is (exp(252 $\times$ mean of r) $-$ 1) $\times$ 100, and the annualised volatility is the standard deviation of the simple daily returns, exp(r) $-$ 1, times $\sqrt{252}$. The information ratio (IR) is the annualised return divided by the annualised volatility. No risk-free rate is deducted, because the positions are unfunded and earn no collateral interest. The maximum drawdown is the largest peak-to-trough loss of cumulative value.
+Positions are unfunded: no collateral interest, financing cost or leverage is included, and each product carries one unit of notional exposure. The annualized return is (exp(252 $\times$ mean of r) $-$ 1) $\times$ 100, and the annualized volatility is the standard deviation of the simple daily returns, exp(r) $-$ 1, times $\sqrt{252}$. The information ratio (IR) is the annualized return divided by the annualized volatility. No risk-free rate is deducted, because the positions are unfunded and earn no collateral interest. The maximum drawdown is the largest peak-to-trough loss of cumulative value.
 
 \subsection{Portfolio Construction}\label{sec:2.5}
-\emph{Portfolios are built in stages, always with equal weights, so that no weight is estimated from the data.} Within a bucket, the products are first combined with equal weights into one sleeve for each signal, on the dates common to all products. The five sleeves are then averaged into the bucket portfolio, and multi-bucket portfolios average their buckets on common dates. Equal weighting is the simplest way to combine the signals and has been found to be the most effective in energy futures\footnote{Fernandez-Perez, Fuertes and Miffre (2021), cited in Section~\ref{sec:1}, find that the style-integrated portfolio that weights all signals equally is the most effective; Bogorad (2025), cited in Section~\ref{sec:1}, reaches the same conclusion on simple aggregation.}. As a check we also weight the sleeves by inverse volatility, so that sleeve i has weight
+\emph{Portfolios are built in stages, always with equal weights, so that no weight is estimated from the data.} Within a bucket, the products are first combined with equal weights into one sleeve for each signal, on the dates common to all products. The five sleeves are then averaged into the bucket portfolio, and multi-bucket portfolios average their buckets on common dates. Equal weighting is the simplest way to combine the signals and has been found to be the most effective in energy futures\footnote{Fernandez-Perez et al. (2021) find that the style-integrated portfolio that weights all signals equally is the most effective; Bogorad (2025) reaches the same conclusion on simple aggregation.}. As a check we also weight the sleeves by inverse volatility, so that sleeve i has weight
 
 \begin{equation}
 w(i,t) = \frac{1/\sigma(i,t)}{\sum_{j} 1/\sigma(j,t)}
@@ -237,7 +239,7 @@ s(t) & Carry slope of a tenor pair, relative price difference between near and f
 z(t) & z-score of s(t) over its trailing 252 observations \\
 $\Delta$s(t) & Change of the carry slope over 20 observations, s(t) $-$ s(t$-$20) \\
 $P_{V}$(t), d(t) & Price of the Value contract and its relative deviation from its five-year average \\
-$\mathrm{MA}_{1260}$(t) & 1,260-observation simple moving average of the Value contract \\
+$\mathrm{MA}_{\mathrm{5y}}$(t) & 1,260-observation simple moving average of the Value contract \\
 SK(t) & Skewness of daily log returns over the past 252 observations \\
 r(t) & Daily log return of a position \\
 w(i,t), $\sigma$(i,t) & Weight of sleeve i and its trailing 63-day volatility (appendix) \\
@@ -253,7 +255,7 @@ A conventional commodity allocation spreads money across four groups: energy, ba
 \includegraphics[width=6.20in]{figures/fig_4_1_classes_v3.png}
 \caption{Value of USD 100 invested in each classical asset class, five-signal equal-weight portfolios, before costs}\label{fig:3.1}
 \end{figure}
-The difference is not the product of a single period. Figure~\ref{fig:3.2} reports the information ratio (IR), the annualised return divided by the annualised volatility, of each portfolio over the full sample and the three sub-periods, and energy leads in each of them (Appendix Table~\ref{tab:A.1}).
+The difference is not the product of a single period. Figure~\ref{fig:3.2} reports the information ratio (IR), the annualized return divided by the annualized volatility, of each portfolio over the full sample and the three sub-periods, and energy leads in each of them (Appendix Table~\ref{tab:A.1}).
 
 \begin{figure}[htbp]
 \centering
@@ -264,7 +266,7 @@ The difference is not the product of a single period. Figure~\ref{fig:3.2} repor
 \emph{Energy is the only asset class in which the signals earn a persistent premium.} Its portfolio has an IR of 0.83 from January 2012 to September 2026 and is positive in each of the three sub-periods. The return comes from Momentum, Carry and Carry-Momentum, which are profitable in all five contracts, with Carry-Momentum the strongest of the three (Figure~\ref{fig:3.3}). All three read the same underlying information. Oil supply and demand adjust slowly, so imbalances in inventories persist and appear as trends in prices and in the slope of the futures curve: Carry reads the slope, Carry-Momentum its change, and Momentum the trend in prices. The three signals are therefore positively correlated, and Momentum and Carry behave much like a single position. Value, a bet that prices return to their five-year average, loses in four of the five contracts, since prices in so inelastic a market can stay away from any estimate of fair value for years. Value is, however, negatively correlated with Momentum and Carry, and the five-signal portfolio performs better with it than without it.
 
 \begin{itemize}
-  \item The premium is not confined to one contract. WTI, Brent, Heating Oil and RBOB each contribute between a fifth and a third of the portfolio's return, and each remains profitable when its best calendar year is excluded (Appendix Table~\ref{tab:A.4}).
+  \item The premium is not confined to one contract. WTI, Brent, Heating Oil and RBOB each contribute between 19\% and 32\% of the portfolio's return, and each remains profitable when its best calendar year is excluded (Appendix Table~\ref{tab:A.4}).
   \item Henry Hub is the exception. Its curve was in contango on about 70\% of days, its Carry and Carry-Momentum earn almost entirely on the short side, and the contract adds no premium (Appendix Table~\ref{tab:B.5}).
   \item Skewness is profitable in each of the four oil contracts over the full sample, but only after 2016 (Appendix Table~\ref{tab:A.7}).
 \end{itemize}
@@ -293,13 +295,13 @@ The difference is not the product of a single period. Figure~\ref{fig:3.2} repor
 
 \clearpage
 \section{Why Energy? Storage and the Information in the Curve}\label{sec:4}
-Section~\ref{sec:3} found a persistent premium in the oil contracts and none in Henry Hub, metals or crops, although the signals and their rules were the same everywhere. The explanation must therefore lie in the markets themselves, and the feature that most clearly separates them is the cost of storing the physical good.
+Section~\ref{sec:3} found a persistent premium in the oil contracts and none in Henry Hub natural gas, metals or crops, although the signals and their rules were the same everywhere. The explanation must therefore lie in the markets themselves, and the feature that most clearly separates them is the cost of storing the physical good.
 
 \subsection{Storage and the Futures Curve}\label{sec:4.1}
-\emph{The signals pay where the futures curve carries information about inventories, and how much it carries depends on how costly the good is to store.} Under the theory of storage, scarce stocks make the physical good valuable to hold, so nearby contracts trade above deferred ones, a shape known as backwardation. When stocks are ample, storage and financing costs dominate and the curve slopes upwards, a shape known as contango\footnote{Kaldor (1939), Working (1949) and Brennan (1958), cited in Section~\ref{sec:1}. Gorton, G. B., Hayashi, F. and Rouwenhorst, K. G. (2013), ``The Fundamentals of Commodity Futures Returns'', \emph{Review of Finance} 17(1), 35--105, show that the convenience yield is a decreasing, nonlinear function of inventories and that the futures basis and past returns reflect the state of inventories.}. The theory has names for the two extremes: a stock-out, when inventories run out and the price can rise without limit, and tank tops, when storage is full and the price can collapse\footnote{Bouchouev, I. (2026), ``An Introduction to the Theory of Storage'', CQL Working Paper No. 3, Carnegie Mellon University Commodities Quant Lab, November 2026, pp. 3--4. The terms ``stock-out'' and ``tank tops'' are his.}. Between these boundaries storage absorbs shocks and the curve says little; close to them it becomes informative. Each of our signals reads a different side of this mechanism. Carry reads the state of inventories through the slope of the curve, Carry-Momentum reads how that state is changing, and Momentum reads the price trend that follows when supply and demand are slow to adjust and an imbalance in inventories persists\footnote{Bouchouev (2023), cited in Section~\ref{sec:1}, pp. 87--88 on momentum and pp. 97--98 on carry.}.
+\emph{The signals pay where the futures curve carries information about inventories, and how much it carries depends on how costly the good is to store.} Under the theory of storage, scarce stocks make the physical good valuable to hold, so nearby contracts trade above deferred ones, a shape known as backwardation. When stocks are ample, storage and financing costs dominate and the curve slopes upwards, a shape known as contango (Kaldor, 1939; Working, 1949; Brennan, 1958)\footnote{Gorton et al. (2013) show that the convenience yield is a decreasing, nonlinear function of inventories and that the futures basis and past returns reflect the state of inventories.}. The theory has names for the two extremes: a stock-out, when inventories run out and the price can rise without limit, and tank tops, when storage is full and the price can collapse\footnote{Bouchouev (2026), pp. 3--4. The terms ``stock-out'' and ``tank tops'' are his.}. Between these boundaries storage absorbs shocks and the curve says little; close to them it becomes informative. Each of our signals reads a different side of this mechanism. Carry reads the state of inventories through the slope of the curve, Carry-Momentum reads how that state is changing, and Momentum reads the price trend that follows when supply and demand are slow to adjust and an imbalance in inventories persists (Bouchouev, 2023, pp. 87--88 and 97--98).
 
 \subsection{What the Curves Show}\label{sec:4.2}
-\emph{Storage binds more often in energy than in metals or crops.} Metals and agricultural goods are easier to store than energy products, which is why early research on storage concentrated on stock-outs, whereas in energy limited capacity in tanks, pipelines and caverns also makes inventories hard to carry when supply is excessive\footnote{Bouchouev (2026), pp. 3--4, cited above.}. The curves bear this out (Figure~\ref{fig:4.1}). The oil curves were in backwardation on most days of the sample and in contango on only a fifth to a third of them, the profile of a market whose stocks run short from time to time. Gold, silver and platinum were in contango on essentially every day, as expected of metals held largely as financial assets, whose curves price the cost of financing the stock rather than its scarcity. The industrial metals sit in between, closer to the precious metals than to oil (Appendix Table~\ref{tab:A.11}).
+\emph{Storage binds more often in energy than in metals or crops.} Metals and agricultural goods are easier to store than energy products, which is why early research on storage concentrated on stock-outs, whereas in energy limited capacity in tanks, pipelines and caverns also makes inventories hard to carry when supply is excessive (Bouchouev, 2026, pp. 3--4). The curves bear this out (Figure~\ref{fig:4.1}). The oil curves were in backwardation on most days of the sample and in contango on only a fifth to a third of them, the profile of a market whose stocks run short from time to time. Gold, silver and platinum were in contango on essentially every day, as expected of metals held largely as financial assets, whose curves price the cost of financing the stock rather than its scarcity. The industrial metals sit in between, closer to the precious metals than to oil (Appendix Table~\ref{tab:A.11}).
 
 \begin{figure}[htbp]
 \centering
@@ -313,16 +315,16 @@ Section~\ref{sec:3} found a persistent premium in the oil contracts and none in 
   \item Soybean and Live Cattle switched between contango and backwardation about half the time and still earn nothing. In crops, backwardation is consistent with the harvest cycle, which repairs a shortage within a season, rather than with a lasting imbalance in inventories.
 \end{itemize}
 \subsection{Value and the Practitioners' View}\label{sec:4.3}
-\emph{Practitioners observe the same concentration in energy.} In a diversified commodity risk premia portfolio the largest part of the profit is typically generated by energy futures, and the other sectors mainly provide diversification\footnote{Bouchouev (2023), p. 86; on Value (p. 83) he argues that betting on mean reversion in oil futures is not viable because of the headwind of negative carry.}. The behaviour of Value fits the same explanation. The spot price of oil may revert to a long-run level, but a futures position that bets on it has to bear the carry of the curve, and in energy Value does not perform on its own. In base metals, where the curve seldom signals scarcity and supply responds faster, the same bet on reversion is the one signal that pays.
+\emph{Practitioners observe the same concentration in energy.} In a diversified commodity risk premia portfolio the largest part of the profit is typically generated by energy futures, and the other sectors mainly provide diversification\footnote{Bouchouev (2023), p. 86; on Value (p. 83) he argues that betting on mean reversion in oil futures is not viable because of the headwind of negative carry.}. The behavior of Value fits the same explanation. The spot price of oil may revert to a long-run level, but a futures position that bets on it has to bear the carry of the curve, and in energy Value does not perform on its own. In base metals, where the curve seldom signals scarcity and supply responds faster, the same bet on reversion is the one signal that pays.
 
 \subsection{Summary}\label{sec:4.4}
 \emph{The evidence supports the storage explanation without proving it.} We do not measure inventories, so storage remains an explanation that fits the pattern of results rather than a variable that we estimate. It does, however, make a prediction that can be checked within energy. Crude oil and refined products, natural gas and carbon allowances, and natural gas liquids differ in the cost, capacity and seasonality of storage, and if storage drives the premium, their premia should differ accordingly. Section~\ref{sec:5} tests this prediction by splitting energy into three buckets.
 
 \clearpage
 \section{Three Energy Buckets}\label{sec:5}
-Section~\ref{sec:4} traced the energy premium to storage: the signals pay where inventories are costly to hold and the futures curve reports their state. Energy, however, is not one storage market. Crude oil and refined products are held in tanks and shipped worldwide; natural gas is injected into regional storage in summer and withdrawn in winter; and natural gas liquids are produced with gas and oil but stored and sold much like refined products, as fuel and as petrochemical feedstock\footnote{Bogorad, M. (n.d.), ``Evaluating Trading Real Optionality Between NGLs and Petrochemicals'', unpublished M.S. paper, New York University, which describes NGLs as both energy sources and feedstocks for petrochemical production through fractionation, steam cracking and propane dehydrogenation.}. If the premium originates in storage, it should differ across these markets with their storage economics. We test this by splitting energy into three buckets. Petroleum holds WTI, Brent, RBOB, Heating Oil and Gas Oil; Gas and Emissions holds Henry Hub, the European gas benchmarks TTF and UK Gas, and EUA carbon allowances; and NGL holds Ethane, Propane, Butane and Natural Gasoline. Naphtha is excluded, as it is a refinery and petrochemical feedstock rather than a natural gas liquid and its market is too thin to trade. Each bucket is built as in Section~\ref{sec:3}, and all results in this section are before costs.
+Section~\ref{sec:4} traced the energy premium to storage: the signals pay where inventories are costly to hold and the futures curve reports their state. Energy, however, is not one storage market. Crude oil and refined products are held in tanks and shipped worldwide; natural gas is injected into regional storage in summer and withdrawn in winter; and natural gas liquids are produced with gas and oil but stored and sold much like refined products, as fuel and as petrochemical feedstock\footnote{Bogorad (n.d.) describes NGLs as both energy sources and feedstocks for petrochemical production through fractionation, steam cracking and propane dehydrogenation.}. If the premium originates in storage, it should differ across these markets with their storage economics. We test this by splitting energy into three buckets. Petroleum holds WTI, Brent, RBOB, Heating Oil and Gasoil; Gas and Emissions holds Henry Hub, the European gas benchmarks TTF and UK Gas, and EUA carbon allowances; and NGL holds Ethane, Propane, Butane and Natural Gasoline. Naphtha is excluded, as it is a refinery and petrochemical feedstock rather than a natural gas liquid and its market is too thin to trade. Each bucket is built as in Section~\ref{sec:3}, and all results in this section are before costs.
 
-\emph{The premium is present in all three buckets but differs in size and in reliability} (Figure~\ref{fig:5.1}). NGL earns the largest premium, with an IR of 1.28, Petroleum a slightly smaller one, and Gas and Emissions the smallest, and all three are positive in every sub-period. The same signals carry the premium throughout. Momentum, Carry and Carry-Momentum, the three readings of inventories, are profitable in every bucket, Skewness adds a smaller premium, and Value earns little or nothing (Figure~\ref{fig:5.2} and Appendix Figure~\ref{fig:B.1}). What differs is the storage market beneath the signals.
+\emph{The premium is present in all three buckets but differs in size and in reliability} (Figure~\ref{fig:5.1}). NGL earns the largest premium, with an IR of 1.28, Petroleum the second largest, and Gas and Emissions the smallest, and all three are positive in every sub-period. The same signals carry the premium throughout. Momentum, Carry and Carry-Momentum, the three readings of inventories, are profitable in every bucket, Skewness adds a smaller premium, and Value earns little or nothing (Figure~\ref{fig:5.2} and Appendix Figure~\ref{fig:B.1}). What differs is the storage market beneath the signals.
 
 \begin{figure}[htbp]
 \centering
@@ -342,11 +344,11 @@ Section~\ref{sec:4} traced the energy premium to storage: the signals pay where 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=6.00in]{figures/fig_6_3_curve_state.png}
-\caption{Petroleum: annualised log return of each signal on backwardation and contango days (F1 against F13), mean of the five products, 2012--2026, before costs}\label{fig:5.3}
+\caption{Petroleum: annualized log return of each signal on backwardation and contango days (F1 against F13), mean of the five products, 2012--2026, before costs}\label{fig:5.3}
 \end{figure}
 \begin{itemize}
-  \item Gas Oil has the strongest five-signal portfolio of the bucket, and WTI Carry-Momentum is its strongest single strategy (Appendix Table~\ref{tab:B.15}).
-  \item In the refined products, RBOB, Heating Oil and Gas Oil, the storage signals earn mainly on long positions; in crude oil they earn on both sides of the market (Appendix Table~\ref{tab:B.5}).
+  \item Gasoil has the strongest five-signal portfolio of the bucket, and WTI Carry-Momentum is its strongest single strategy (Appendix Table~\ref{tab:B.15}).
+  \item In the refined products, RBOB, Heating Oil and Gasoil, the storage signals earn mainly on long positions; in crude oil they earn on both sides of the market (Appendix Table~\ref{tab:B.5}).
   \item Seasonality belongs to the refined products: the RBOB curve moves from contango in winter to backwardation in summer, while the crude curves show little seasonal pattern (Appendix Table~\ref{tab:B.7}).
 \end{itemize}
 \subsection{Gas and Emissions}\label{sec:5.2}
@@ -366,7 +368,7 @@ Section~\ref{sec:4} traced the energy premium to storage: the signals pay where 
 \includegraphics[width=5.80in]{figures/fig_6_4_storage_cycle.png}
 \caption{The storage cycle: mean slope of the front of the curve by calendar month, 2012--2026; gas ln(F1/F2), NGL ln(F2/F4), where F2 is the first tradable NGL swap (positive values are backwardation)}\label{fig:5.4}
 \end{figure}
-\emph{Carry earns most where the storage cycle is clearest.} Momentum, Carry and Carry-Momentum are profitable in all four products, and Carry is strongest in Propane and Butane, the two products with the most pronounced seasonal cycle, which is the pattern the theory of storage predicts (Appendix Table~\ref{tab:B.17}). The products also inherit the behaviour of the markets that price them. Ethane's Carry and Carry-Momentum make money only on short positions, as in Henry Hub (Appendix Table~\ref{tab:B.5}); in Natural Gasoline, which follows crude oil, Carry-Momentum is the only strong signal; and Butane earns mainly on long positions.
+\emph{Carry earns most where the storage cycle is clearest.} Momentum, Carry and Carry-Momentum are profitable in all four products, and Carry is strongest in Propane and Butane, the two products with the most pronounced seasonal cycle, which is the pattern the theory of storage predicts (Appendix Table~\ref{tab:B.17}). The products also inherit the behavior of the markets that price them. Ethane's Carry and Carry-Momentum make money only on short positions, as in Henry Hub (Appendix Table~\ref{tab:B.5}); in Natural Gasoline, which follows crude oil, Carry-Momentum is the only strong signal; and Butane earns mainly on long positions.
 
 \begin{itemize}
   \item Butane has the strongest five-signal portfolio of the study, and Propane, close behind, is the most consistent across sub-periods.
@@ -409,7 +411,7 @@ Gas and Emissions + NGL & 1.15 & 12.4 & 10.8 \\
 All three buckets & 1.32 & 12.7 & 9.6 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\begin{minipage}{\linewidth}\scriptsize Notes: equal weight across signals, products and buckets; annualised as in Section~\ref{sec:2}.\end{minipage}
+\par\smallskip\begin{minipage}{\linewidth}\scriptsize Notes: equal weight across signals, products and buckets; annualized as in Section~\ref{sec:2}.\end{minipage}
 \end{table}
 \subsection{Not a Long Position in Energy}\label{sec:5.5}
 \emph{The energy portfolio is not a disguised long position in energy.} We compare it with a passive portfolio that holds the same thirteen contracts long, built from the same continuous series and combined in the same two stages. The two are only weakly related. Their monthly correlation is about 0.2, the sensitivity of the energy portfolio to the passive portfolio is below 0.1, and passive exposure explains about 5\% of its variance; the same holds for each bucket on its own (Appendix Table~\ref{tab:B.11}). Over the sample the passive portfolio lost money, while the energy portfolio earned its premium.
@@ -504,11 +506,11 @@ k, $r_{p}$(t) & Flat cost per unit of value traded (2.5 basis points), net daily
 \end{tabular}
 \end{table}
 \subsection{Why a Square Root and a Threshold}\label{sec:6.3}
-\emph{The price impact of a large order grows roughly with the square root of its size.} Tóth et al. write the impact of an order of value Q as Y $\times$ $\sigma$ $\times$ $\surd$(Q / V), with $\sigma$ the daily volatility and Y a constant of order one, and report from nearly 500,000 trades in futures markets an exponent of about 0.5 for contracts with a small tick and 0.6 for those with a large tick. Sato and Kanazawa find an exponent of one half in a complete record of trading on the Tokyo Stock Exchange, and other studies report exponents between about 0.4 and 0.7\footnote{Loeb, T. F. (1983), ``Trading Cost: The Critical Link Between Investment Information and Results'', \emph{Financial Analysts Journal} 39, 39--44; Grinold, R. C. and Kahn, R. N. (2000), \emph{Active Portfolio Management}, 2nd ed., McGraw-Hill; Tóth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. and Bouchaud, J.-P. (2011), ``Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets'', \emph{Physical Review X} 1(2), 021006; Sato, Y. and Kanazawa, K. (2025), ``Strict Universality of the Square-Root Law in Price Impact across Stocks: A Complete Survey of the Tokyo Stock Exchange'', \emph{Physical Review Letters} 135, 257401; Bouchaud, J.-P., Bonart, J., Donier, J. and Gould, M. (2018), \emph{Trades, Quotes and Prices: Financial Markets Under the Microscope}, Cambridge University Press. Almgren, R., Thum, C., Hauptmann, E. and Li, H. (2005), ``Direct Estimation of Equity Market Impact'', \emph{Risk} 18(7), 57--62, estimate an exponent of 3/5 for equities.}. The square root is therefore a well-supported approximation rather than an exact constant.
+\emph{The price impact of a large order grows roughly with the square root of its size.} Tóth et al. (2011) write the impact of an order of value Q as Y $\times$ $\sigma$ $\times$ $\surd$(Q / V), with $\sigma$ the daily volatility and Y a constant of order one, and report from nearly 500,000 trades in futures markets an exponent of about 0.5 for contracts with a small tick and 0.6 for those with a large tick. Sato and Kanazawa (2025) find an exponent of one half in a complete record of trading on the Tokyo Stock Exchange, and other studies report exponents between about 0.4 and 0.7 (Loeb, 1983; Grinold and Kahn, 2000; Bouchaud et al., 2018)\footnote{Almgren et al. (2005) estimate an exponent of 3/5 for equities.}. The square root is therefore a well-supported approximation rather than an exact constant.
 
-A simple picture explains the shape. Little can be traded close to the current price and more becomes available further from it. If the quantity offered at a distance D from the price rises in proportion to D, at a rate a, the total offered up to D is the area of a triangle, a $\times$ D\textsuperscript{2} / 2. A buyer of Q must move the price until that area equals Q, so that D = $\surd$(2Q / a): an order four times as large moves the price only twice as far\footnote{Tóth et al. (2011), cited above, derive a V-shaped profile of latent supply and demand around the price from a model of order flow in which prices move close to a random walk.}. In cost terms, such an order pays twice as much per dollar and eight times as much in total. Total cost thus rises faster than the size of the trade, and this is what limits the capacity of a strategy.
+A simple picture explains the shape. Little can be traded close to the current price and more becomes available further from it. If the quantity offered at a distance D from the price rises in proportion to D, at a rate a, the total offered up to D is the area of a triangle, a $\times$ D\textsuperscript{2} / 2. A buyer of Q must move the price until that area equals Q, so that D = $\surd$(2Q / a): an order four times as large moves the price only twice as far\footnote{Tóth et al. (2011) derive a V-shaped profile of latent supply and demand around the price from a model of order flow in which prices move close to a random walk.}. In cost terms, such an order pays twice as much per dollar and eight times as much in total. Total cost thus rises faster than the size of the trade, and this is what limits the capacity of a strategy.
 
-\emph{The threshold is a modelling convention, and a lenient one.} The square-root law has no free region and charges impact on every order, whereas our rule charges nothing beyond the flat cost below $\Phi_{0}$, on the assumption that an order of that size can be worked into the day's trading. At a daily volatility of 2\% the law puts the impact of an order equal to 1\% of the day's volume at 20 basis points, eight times the 2.5 basis points we charge (Figure~\ref{fig:6.2}). We set the threshold at 10\% because it sits at the edge of the range in which the law has been measured: for US equity orders the square root describes impact between about 0.1\% and 10\% of daily volume\footnote{Bucci, F., Benzaquen, M., Lillo, F. and Bouchaud, J.-P. (2019), ``Crossover from Linear to Square-Root Market Impact'', \emph{Physical Review Letters} 122, 108302.}, and the futures sample of Tóth et al. reaches only a few per cent. The penalty is therefore applied where the law is least tested, and we use it as one consistent rule for comparing portfolios rather than as a forecast of execution costs. Section~\ref{sec:6.6} shows which conclusions survive other choices.
+\emph{The threshold is a modelling convention, and a lenient one.} The square-root law has no free region and charges impact on every order, whereas our rule charges nothing beyond the flat cost below $\Phi_{0}$, on the assumption that an order of that size can be worked into the day's trading. At a daily volatility of 2\% the law puts the impact of an order equal to 1\% of the day's volume at 20 basis points, eight times the 2.5 basis points we charge (Figure~\ref{fig:6.2}). We set the threshold at 10\% because it sits at the edge of the range in which the law has been measured: for US equity orders the square root describes impact between about 0.1\% and 10\% of daily volume (Bucci et al., 2019), and the futures sample of Tóth et al. (2011) reaches only a few per cent. The penalty is therefore applied where the law is least tested, and we use it as one consistent rule for comparing portfolios rather than as a forecast of execution costs. Section~\ref{sec:6.6} shows which conclusions survive other choices.
 
 \begin{figure}[htbp]
 \centering
@@ -625,16 +627,72 @@ We asked where commodity risk premia pay, why they pay there, and how much capit
 
 \emph{First, commodity risk premia are an energy phenomenon.} Energy is the only one of the four classical asset classes in which the signals earn a persistent premium, and the four-asset-class portfolio earns, in effect, an energy premium diluted by three classes without one. The pattern is consistent with the theory of storage: the signals pay where inventories are costly to hold and the futures curve reports their state, and not where the curve mainly prices the cost of financing a stock.
 
-\emph{Second, the energy premium differs with the storage economics of each market.} It is steady in petroleum, concentrated in European gas during the crisis of 2021 and 2022, and largest and most evenly earned in natural gas liquids, whose seasonal storage cycle is the clearest. The three buckets are only partly correlated, and their combination is not a disguised long position in energy: it is weakly related to a passive portfolio of the same contracts and gained in both large price collapses of the sample.
+\emph{Second, the energy premium differs with the storage economics of each market.} It is steady in petroleum, concentrated in European gas during the crisis of 2021 and 2022, and largest and most evenly earned in natural gas liquids, whose seasonal storage cycle is the clearest. The three buckets are only partly correlated, and their combination is not a disguised long position in energy: it is weakly related to a passive portfolio of the same contracts and gained in all three large price declines of the sample.
 
 \emph{Third, liquidity, not the signals, sets the size of the premium that can be collected.} Under a square-root market-impact penalty, natural gas liquids lose most of their premium at USD 100 million of capital and all of it at USD 250 million, while petroleum is untouched at every size. The best energy portfolio therefore depends on capital: all three buckets at small size, petroleum combined with gas and emissions from USD 250 million. The limit lies with individual products, Ethane and Natural Gasoline, rather than with the bucket as a whole.
 
 These conclusions rest on a historical backtest of fixed rules, on a penalty whose parameters are not calibrated to commodity swap markets, and on a storage explanation that fits the results without measuring inventories. The capital at which natural gas liquids stop paying depends on the penalty's assumptions, but the direction of the result holds under every variant we test. Calibrating the penalty to execution data, allowing liquidity to change through time, sizing positions product by product and testing the storage link with inventory data would sharpen these estimates.
 
 \clearpage
+\section*{References}\addcontentsline{toc}{section}{References}
+\noindent\hangindent=1.5em Almgren, R., Thum, C., Hauptmann, E. and Li, H. (2005). Direct Estimation of Equity Market Impact. \emph{Risk} 18(7), 57--62.
+
+\noindent\hangindent=1.5em Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013). Value and Momentum Everywhere. \emph{Journal of Finance} 68(3), 929--985.
+
+\noindent\hangindent=1.5em Bogorad, M. (2025). Risk Premia in Diversified Energy Portfolios. Unpublished M.S. paper, New York University, December 2025.
+
+\noindent\hangindent=1.5em Bogorad, M. (n.d.). Evaluating Trading Real Optionality Between NGLs and Petrochemicals. Unpublished M.S. paper, New York University.
+
+\noindent\hangindent=1.5em Bouchaud, J.-P., Bonart, J., Donier, J. and Gould, M. (2018). \emph{Trades, Quotes and Prices: Financial Markets Under the Microscope}. Cambridge University Press.
+
+\noindent\hangindent=1.5em Bouchouev, I. (2023). \emph{Virtual Barrels: Quantitative Trading in the Oil Market}. Springer.
+
+\noindent\hangindent=1.5em Bouchouev, I. (2026). An Introduction to the Theory of Storage. CQL Working Paper No. 3, Carnegie Mellon University Commodities Quant Lab, November 2026.
+
+\noindent\hangindent=1.5em Brennan, M. J. (1958). The Supply of Storage. \emph{American Economic Review} 48(1), 50--72.
+
+\noindent\hangindent=1.5em Bucci, F., Benzaquen, M., Lillo, F. and Bouchaud, J.-P. (2019). Crossover from Linear to Square-Root Market Impact. \emph{Physical Review Letters} 122, 108302.
+
+\noindent\hangindent=1.5em Cootner, P. H. (1960). Returns to Speculators: Telser versus Keynes. \emph{Journal of Political Economy} 68(4), 396--404.
+
+\noindent\hangindent=1.5em Erb, C. B. and Harvey, C. R. (2006). The Strategic and Tactical Value of Commodity Futures. \emph{Financial Analysts Journal} 62(2), 69--97.
+
+\noindent\hangindent=1.5em Fan, J. H., Li, X., Qiao, X. and Zhang, T. (2026). Call the Zookeeper: A Unified Framework for Commodity Risk Premiums. Working paper, April 2026.
+
+\noindent\hangindent=1.5em Fernandez-Perez, A., Frijns, B., Fuertes, A.-M. and Miffre, J. (2018). The Skewness of Commodity Futures Returns. \emph{Journal of Banking \& Finance} 86, 143--158.
+
+\noindent\hangindent=1.5em Fernandez-Perez, A., Fuertes, A.-M. and Miffre, J. (2021). The Risk Premia of Energy Futures. \emph{Energy Economics} 102, 105460.
+
+\noindent\hangindent=1.5em Gorton, G. and Rouwenhorst, K. G. (2006). Facts and Fantasies about Commodity Futures. \emph{Financial Analysts Journal} 62(2), 47--68.
+
+\noindent\hangindent=1.5em Gorton, G. B., Hayashi, F. and Rouwenhorst, K. G. (2013). The Fundamentals of Commodity Futures Returns. \emph{Review of Finance} 17(1), 35--105.
+
+\noindent\hangindent=1.5em Grinold, R. C. and Kahn, R. N. (2000). \emph{Active Portfolio Management}. 2nd ed., McGraw-Hill.
+
+\noindent\hangindent=1.5em Hirshleifer, D. (1988). Residual Risk, Trading Costs, and Commodity Futures Risk Premia. \emph{Review of Financial Studies} 1(2), 173--193.
+
+\noindent\hangindent=1.5em Hirshleifer, D. (1990). Hedging Pressure and Futures Price Movements in a General Equilibrium Model. \emph{Econometrica} 58(2), 411--428.
+
+\noindent\hangindent=1.5em Kaldor, N. (1939). Speculation and Economic Stability. \emph{Review of Economic Studies} 7(1), 1--27.
+
+\noindent\hangindent=1.5em Keynes, J. M. (1930). \emph{A Treatise on Money}. Macmillan.
+
+\noindent\hangindent=1.5em Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. and Vrugt, E. B. (2018). Carry. \emph{Journal of Financial Economics} 127(2), 197--225.
+
+\noindent\hangindent=1.5em Loeb, T. F. (1983). Trading Cost: The Critical Link Between Investment Information and Results. \emph{Financial Analysts Journal} 39, 39--44.
+
+\noindent\hangindent=1.5em Miffre, J. and Rallis, G. (2007). Momentum Strategies in Commodity Futures Markets. \emph{Journal of Banking \& Finance} 31(6), 1863--1886.
+
+\noindent\hangindent=1.5em Sato, Y. and Kanazawa, K. (2025). Strict Universality of the Square-Root Law in Price Impact across Stocks: A Complete Survey of the Tokyo Stock Exchange. \emph{Physical Review Letters} 135, 257401.
+
+\noindent\hangindent=1.5em Tóth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. and Bouchaud, J.-P. (2011). Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets. \emph{Physical Review X} 1(2), 021006.
+
+\noindent\hangindent=1.5em Working, H. (1949). The Theory of Price of Storage. \emph{American Economic Review} 39(6), 1254--1262.
+
+\clearpage
 \appendix
 \section*{Appendix}\addcontentsline{toc}{section}{Appendix}
-The appendix gives the detail behind Sections~\ref{sec:3} to \ref{sec:6} and the results for US Power, which is not part of any portfolio in the report. All results cover 1 January 2012 to 30 September 2026 (US Power from 2017) and are before transaction costs unless stated. IR is the information ratio, the annualised return divided by the annualised volatility (Section~\ref{sec:2.4}); the sub-periods are 2012--2016, 2017--2021 and 2022 to 30 September 2026. Unlike the body of the report, the appendix shows negative values as they are.
+The appendix gives the detail behind Sections~\ref{sec:3} to \ref{sec:6} and the results for US Power, which is not part of any portfolio in the report. All results cover 1 January 2012 to 30 September 2026 (US Power from 2017) and are before transaction costs unless stated. IR is the information ratio, the annualized return divided by the annualized volatility (Section~\ref{sec:2.4}); the sub-periods are 2012--2016, 2017--2021 and 2022 to 30 September 2026. Unlike the body of the report, the appendix shows negative values as they are.
 
 \appsection{A}{Classical Asset Classes (Sections~\ref{sec:3} and \ref{sec:4})}
 {\scriptsize
@@ -892,7 +950,7 @@ Henry Hub & Five-signal portfolio & 0.03 & 0.20 & -0.24 & 0.12 & 0.8 & 22.8 & 41
 Henry Hub & Inverse-vol portfolio & 0.01 & 0.16 & -0.26 & 0.10 & 0.2 & 21.9 & 43.8 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -940,7 +998,7 @@ Zinc & Five-signal portfolio & 0.10 & 0.35 & 0.46 & -0.53 & 1.0 & 10.4 & 35.6 \\
 Zinc & Inverse-vol portfolio & 0.02 & 0.08 & 0.35 & -0.43 & 0.2 & 9.7 & 29.4 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -988,7 +1046,7 @@ Palladium & Five-signal portfolio & -0.44 & -0.17 & -0.11 & -0.86 & -6.7 & 15.2 
 Palladium & Inverse-vol portfolio & -0.46 & -0.16 & -0.10 & -0.93 & -6.9 & 14.9 & 76.1 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -1050,7 +1108,7 @@ Sugar & Five-signal portfolio & -0.06 & 0.11 & 0.20 & -0.51 & -0.8 & 12.7 & 39.4
 Sugar & Inverse-vol portfolio & -0.19 & 0.10 & -0.02 & -0.67 & -2.3 & 12.1 & 43.2 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -1183,7 +1241,7 @@ Petroleum & WTI & 0.51 & 0.17 & 0.89 & -0.06 & 0.33 & 0.87 & 0.92 \\
 Petroleum & Brent & 0.45 & 0.30 & 0.53 & 0.04 & 0.40 & 0.73 & 0.73 \\
 Petroleum & RBOB & 0.31 & 0.35 & 0.39 & -0.11 & 0.34 & 0.60 & 0.61 \\
 Petroleum & Heating Oil & 0.68 & 0.61 & 0.36 & -0.22 & 0.26 & 0.73 & 0.75 \\
-Petroleum & Gas Oil & 0.66 & 0.63 & 0.72 & -0.14 & 0.43 & 0.96 & 0.96 \\
+Petroleum & Gasoil & 0.66 & 0.63 & 0.72 & -0.14 & 0.43 & 0.96 & 0.96 \\
 Gas and Emissions & Henry Hub & 0.04 & 0.28 & 0.32 & -0.10 & -0.39 & 0.03 & 0.01 \\
 Gas and Emissions & TTF & 0.53 & 0.60 & 0.50 & -0.07 & 0.65 & 0.84 & 0.81 \\
 Gas and Emissions & UK Gas & 0.34 & 0.27 & 0.22 & 0.03 & 0.40 & 0.55 & 0.48 \\
@@ -1214,7 +1272,7 @@ WTI & 0.74 & 1.23 & 0.64 & 10 of 15 & 2020 & 0.68 & 72\% & 24\% \\
 Brent & 0.66 & 1.52 & 0.12 & 11 of 15 & 2020 & 0.55 & 79\% & 19\% \\
 RBOB & -0.16 & 1.21 & 0.72 & 9 of 15 & 2020 & 0.38 & 96\% & 14\% \\
 Heating Oil & 0.27 & 1.11 & 0.78 & 10 of 15 & 2020 & 0.48 & 90\% & 17\% \\
-Gas Oil & 0.31 & 1.21 & 1.29 & 11 of 15 & 2020 & 0.78 & 68\% & 25\% \\
+Gasoil & 0.31 & 1.21 & 1.29 & 11 of 15 & 2020 & 0.78 & 68\% & 25\% \\
 Henry Hub & 0.20 & -0.24 & 0.12 & 7 of 15 & 2022 & -0.09 & 793\% & 2\% \\
 TTF & 0.71 & 1.76 & 0.56 & 13 of 15 & 2021 & 0.62 & 68\% & 63\% \\
 UK Gas & 0.79 & 1.35 & 0.10 & 11 of 15 & 2021 & 0.37 & 81\% & 41\% \\
@@ -1252,7 +1310,7 @@ WTI & 1.47 / 1.64 & 0.49 / 0.66 & 2.46 / 2.63 & -0.58 / 0.24 & 0.89 / 1.06 \\
 Brent & 1.39 / 0.87 & 1.03 / 0.51 & 1.57 / 1.05 & -0.18 / 0.36 & 1.27 / 0.74 \\
 RBOB & 1.40 / 0.20 & 1.49 / 0.30 & 1.60 / 0.40 & 0.09 / -0.63 & 1.44 / 0.25 \\
 Heating Oil & 2.18 / 0.94 & 2.03 / 0.79 & 1.49 / 0.25 & -0.15 / -0.88 & 1.24 / 0.00 \\
-Gas Oil & 2.35 / 0.95 & 2.28 / 0.89 & 2.47 / 1.07 & 0.06 / -0.80 & 1.82 / 0.42 \\
+Gasoil & 2.35 / 0.95 & 2.28 / 0.89 & 2.47 / 1.07 & 0.06 / -0.80 & 1.82 / 0.42 \\
 Henry Hub & -1.84 / 2.13 & -1.00 / 2.96 & -0.87 / 3.10 & -1.41 / 0.75 & -3.61 / 0.35 \\
 TTF & 1.23 / 2.86 & 1.35 / 3.27 & 0.99 / 2.91 & -0.65 / 0.01 & 1.54 / 3.45 \\
 UK Gas & -0.49 / 3.44 & -0.76 / 3.13 & -0.97 / 2.92 & -1.49 / 1.73 & -0.21 / 3.68 \\
@@ -1269,7 +1327,7 @@ Natural Gasoline & 0.41 / 0.00 & 0.85 / 0.44 & 2.39 / 1.98 & 0.09 / 0.25 & 0.95 
 {\scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.96in}>{\centering\arraybackslash}p{0.57in}>{\centering\arraybackslash}p{0.82in}>{\centering\arraybackslash}p{0.82in}>{\centering\arraybackslash}p{0.82in}>{\centering\arraybackslash}p{0.82in}>{\centering\arraybackslash}p{0.82in}}
-\caption{Return by state of the futures curve: annualised log return on backwardation and on contango days (\%), before costs}\label{tab:B.6}\\
+\caption{Return by state of the futures curve: annualized log return on backwardation and on contango days (\%), before costs}\label{tab:B.6}\\
 \toprule
 \textbf{Product} & \textbf{Days in contango} & \textbf{Momentum} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skewness} \\
 \midrule
@@ -1285,7 +1343,7 @@ WTI & 35\% & 10.8 / 40.5 & -0.3 / 22.7 & 24.0 / 54.0 & 9.1 / -23.4 & 22.4 / -3.9
 Brent & 28\% & 2.8 / 46.4 & 3.3 / 28.1 & 6.1 / 46.3 & 11.7 / -25.9 & 18.9 / -1.2 \\
 RBOB & 21\% & 5.0 / 32.6 & 10.0 / 20.1 & 9.5 / 28.5 & 2.8 / -27.7 & 17.1 / -9.2 \\
 Heating Oil & 37\% & 14.9 / 31.5 & 9.6 / 34.7 & 5.3 / 22.4 & -9.2 / -3.4 & 16.5 / -4.7 \\
-Gas Oil & 35\% & 15.2 / 33.0 & 18.3 / 27.6 & 17.1 / 36.7 & -1.6 / -11.5 & 22.7 / 3.4 \\
+Gasoil & 35\% & 15.2 / 33.0 & 18.3 / 27.6 & 17.1 / 36.7 & -1.6 / -11.5 & 22.7 / 3.4 \\
 Henry Hub & 70\% & 22.4 / -7.2 & 34.0 / 4.4 & 51.3 / -0.7 & 15.5 / -12.8 & 4.2 / -33.4 \\
 TTF & 57\% & 10.1 / 52.2 & 50.2 / 22.5 & 38.8 / 22.0 & -14.8 / 2.5 & 8.5 / 60.5 \\
 UK Gas & 67\% & 15.7 / 21.5 & 17.5 / 14.9 & 8.6 / 14.9 & -25.7 / 15.0 & 64.6 / 3.5 \\
@@ -1318,7 +1376,7 @@ WTI & F1/F3 & -0.6 & -0.9 & -0.7 & -1.9 & 0.3 & 0.7 & 1.2 & 0.5 & 0.8 & 0.2 & -0
 Brent & F1/F3 & 0.2 & 0.5 & 0.5 & 0.1 & 0.8 & 0.8 & 1.0 & 0.7 & 1.1 & 0.6 & 0.2 & 0.0 \\
 RBOB & F1/F3 & -10.3 & -9.8 & 0.5 & 0.9 & 2.4 & 3.0 & 9.9 & 9.7 & 4.6 & 2.7 & 1.1 & -1.2 \\
 Heating Oil & F1/F3 & 2.0 & 1.9 & 2.1 & 0.8 & 0.2 & -0.1 & 0.0 & 0.1 & 0.9 & 1.0 & 0.7 & 0.6 \\
-Gas Oil & F1/F3 & 0.6 & 1.1 & 2.6 & 0.8 & 0.3 & 0.6 & 0.9 & 0.7 & 1.7 & 1.7 & 0.9 & -0.0 \\
+Gasoil & F1/F3 & 0.6 & 1.1 & 2.6 & 0.8 & 0.3 & 0.6 & 0.9 & 0.7 & 1.7 & 1.7 & 0.9 & -0.0 \\
 Henry Hub & F1/F2 & 5.2 & -0.6 & -2.4 & -4.2 & -4.0 & -1.3 & -0.1 & -2.1 & -5.4 & -8.0 & -3.5 & 1.8 \\
 TTF & F1/F2 & 0.9 & 1.2 & 0.5 & -0.5 & -0.9 & -1.4 & -2.8 & -5.8 & -7.2 & -3.5 & -1.5 & -0.5 \\
 UK Gas & F1/F2 & 2.7 & 2.4 & 2.0 & 0.2 & -1.8 & -3.5 & -5.3 & -6.0 & -11.6 & -7.4 & -3.0 & -0.7 \\
@@ -1351,7 +1409,7 @@ WTI & 24.7 & 20.6 & 44.6 & 10.3 & 4.1 \\
 Brent & 25.8 & 23.6 & 51.0 & 9.8 & 2.1 \\
 RBOB & 29.3 & 23.1 & 47.6 & 9.4 & 2.7 \\
 Heating Oil & 28.4 & 25.5 & 44.5 & 9.9 & 6.5 \\
-Gas Oil & 26.6 & 31.2 & 48.4 & 11.4 & 5.0 \\
+Gasoil & 26.6 & 31.2 & 48.4 & 11.4 & 5.0 \\
 Henry Hub & 31.3 & 23.3 & 53.3 & 16.3 & 3.0 \\
 TTF & 25.9 & 14.6 & 53.2 & 9.1 & 6.1 \\
 UK Gas & 29.7 & 17.0 & 50.4 & 8.4 & 5.1 \\
@@ -1384,7 +1442,7 @@ WTI & 1.00 & 0.78 & 0.47 & 0.52 & 0.48 & 0.03 & 0.09 & 0.08 & 0.06 & 0.07 & 0.20
 Brent & 0.78 & 1.00 & 0.47 & 0.60 & 0.51 & 0.04 & 0.10 & 0.09 & 0.03 & 0.07 & 0.22 & 0.26 & 0.55 \\
 RBOB & 0.47 & 0.47 & 1.00 & 0.42 & 0.35 & 0.01 & 0.06 & 0.07 & 0.06 & 0.07 & 0.21 & 0.23 & 0.46 \\
 Heating Oil & 0.52 & 0.60 & 0.42 & 1.00 & 0.65 & 0.04 & 0.09 & 0.07 & 0.04 & 0.07 & 0.19 & 0.24 & 0.44 \\
-Gas Oil & 0.48 & 0.51 & 0.35 & 0.65 & 1.00 & 0.03 & 0.08 & 0.06 & 0.01 & 0.05 & 0.18 & 0.20 & 0.38 \\
+Gasoil & 0.48 & 0.51 & 0.35 & 0.65 & 1.00 & 0.03 & 0.08 & 0.06 & 0.01 & 0.05 & 0.18 & 0.20 & 0.38 \\
 Henry Hub & 0.03 & 0.04 & 0.01 & 0.04 & 0.03 & 1.00 & 0.05 & 0.06 & 0.03 & 0.26 & 0.05 & 0.02 & 0.02 \\
 TTF & 0.09 & 0.10 & 0.06 & 0.09 & 0.08 & 0.05 & 1.00 & 0.78 & 0.02 & 0.06 & 0.06 & 0.05 & 0.07 \\
 UK Gas & 0.08 & 0.09 & 0.07 & 0.07 & 0.06 & 0.06 & 0.78 & 1.00 & 0.02 & 0.05 & 0.07 & 0.03 & 0.06 \\
@@ -1395,7 +1453,7 @@ Butane & 0.30 & 0.26 & 0.23 & 0.24 & 0.20 & 0.02 & 0.05 & 0.03 & 0.06 & 0.11 & 0
 Natural Gasoline & 0.57 & 0.55 & 0.46 & 0.44 & 0.38 & 0.02 & 0.07 & 0.06 & 0.05 & 0.09 & 0.30 & 0.36 & 1.00 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: HO Heating Oil, GO Gas Oil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: HO Heating Oil, GO Gasoil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -1567,16 +1625,16 @@ Heating Oil & Value & -0.22 & -0.31 & 0.22 & -0.47 & -6.8 & 31.4 & 70.8 \\
 Heating Oil & Skewness & 0.26 & -0.47 & 0.45 & 0.75 & 8.8 & 34.4 & 67.1 \\
 Heating Oil & Five-signal portfolio & 0.73 & 0.27 & 1.11 & 0.78 & 11.3 & 15.5 & 27.2 \\
 Heating Oil & Inverse-vol portfolio & 0.75 & 0.19 & 1.26 & 0.84 & 11.2 & 14.8 & 29.3 \\
-Gas Oil & Momentum & 0.66 & 0.36 & 0.65 & 0.95 & 24.4 & 36.8 & 43.8 \\
-Gas Oil & Carry & 0.63 & 0.33 & 0.39 & 1.15 & 23.3 & 36.8 & 59.9 \\
-Gas Oil & Carry-Momentum & 0.72 & 0.55 & 0.92 & 0.72 & 26.4 & 36.8 & 49.7 \\
-Gas Oil & Value & -0.14 & -0.36 & 0.33 & -0.33 & -4.8 & 33.5 & 71.4 \\
-Gas Oil & Skewness & 0.43 & -0.10 & 0.52 & 0.78 & 15.9 & 36.8 & 55.6 \\
-Gas Oil & Five-signal portfolio & 0.96 & 0.31 & 1.21 & 1.29 & 16.5 & 17.1 & 26.3 \\
-Gas Oil & Inverse-vol portfolio & 0.96 & 0.23 & 1.16 & 1.42 & 15.9 & 16.6 & 26.2 \\
+Gasoil & Momentum & 0.66 & 0.36 & 0.65 & 0.95 & 24.4 & 36.8 & 43.8 \\
+Gasoil & Carry & 0.63 & 0.33 & 0.39 & 1.15 & 23.3 & 36.8 & 59.9 \\
+Gasoil & Carry-Momentum & 0.72 & 0.55 & 0.92 & 0.72 & 26.4 & 36.8 & 49.7 \\
+Gasoil & Value & -0.14 & -0.36 & 0.33 & -0.33 & -4.8 & 33.5 & 71.4 \\
+Gasoil & Skewness & 0.43 & -0.10 & 0.52 & 0.78 & 15.9 & 36.8 & 55.6 \\
+Gasoil & Five-signal portfolio & 0.96 & 0.31 & 1.21 & 1.29 & 16.5 & 17.1 & 26.3 \\
+Gasoil & Inverse-vol portfolio & 0.96 & 0.23 & 1.16 & 1.42 & 15.9 & 16.6 & 26.2 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -1624,7 +1682,7 @@ EUA & Five-signal portfolio & -0.11 & -0.22 & 0.15 & -0.24 & -2.3 & 21.6 & 62.6 
 EUA & Inverse-vol portfolio & -0.11 & -0.23 & 0.15 & -0.24 & -2.3 & 21.7 & 62.8 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -1672,7 +1730,7 @@ Natural Gasoline & Five-signal portfolio & 0.67 & -0.11 & 1.35 & 0.66 & 11.3 & 1
 Natural Gasoline & Inverse-vol portfolio & 0.79 & -0.07 & 1.28 & 0.87 & 13.3 & 16.9 & 34.9 \\
 \end{longtable}
 \vspace{-0.6\baselineskip}
-\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualised compound return and volatility the annualised volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\noindent\begin{minipage}{\linewidth}\scriptsize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
 }
 \medskip
 {\scriptsize
@@ -1694,7 +1752,7 @@ Petroleum & WTI & F1/F13 & 35\% & 62\% & 39\% & 2\% \\
 Petroleum & Brent & F1/F13 & 28\% & 48\% & 33\% & 1\% \\
 Petroleum & RBOB & F1/F13 & 21\% & 32\% & 31\% & 0\% \\
 Petroleum & Heating Oil & F1/F13 & 37\% & 56\% & 48\% & 7\% \\
-Petroleum & Gas Oil & F1/F13 & 35\% & 55\% & 45\% & 3\% \\
+Petroleum & Gasoil & F1/F13 & 35\% & 55\% & 45\% & 3\% \\
 Gas and Emissions & Henry Hub & F1/F13 & 70\% & 83\% & 49\% & 78\% \\
 Gas and Emissions & TTF & F1/F13 & 57\% & 82\% & 53\% & 43\% \\
 Gas and Emissions & UK Gas & F1/F13 & 67\% & 82\% & 57\% & 62\% \\
@@ -1728,7 +1786,7 @@ WTI & 1,000 & 64.462 & 1.93\% & 837,025 & 274,754 & 100\% & 53,956.2 & 17,711.1 
 Brent & 1,000 & 67.652 & 1.75\% & 1,116,127 & 332,388 & 100\% & 75,507.9 & 22,486.7 & 0.000755 \\
 RBOB & 42,000 & 2.024 & 1.60\% & 188,064 & 67,175 & 100\% & 15,983.3 & 5,709.1 & 0.00391 \\
 Heating Oil & 42,000 & 2.276 & 1.88\% & 195,204 & 65,391 & 100\% & 18,658.6 & 6,250.4 & 0.00284 \\
-Gas Oil & 100 & 676.379 & 2.10\% & 351,370 & 79,944 & 100\% & 23,765.9 & 5,407.3 & 0.00201 \\
+Gasoil & 100 & 676.379 & 2.10\% & 351,370 & 79,944 & 100\% & 23,765.9 & 5,407.3 & 0.00201 \\
 Henry Hub & 10,000 & 3.683 & 3.52\% & 515,680 & 143,514 & 100\% & 18,992.9 & 5,285.8 & 0.0015 \\
 TTF & 730.5 & 41.197 & 2.61\% & 270,092 & 57,693 & 99\% & 8,128.3 & 1,736.2 & 0.00472 \\
 UK Gas & 30,416.7 & 1.188 & 2.72\% & 31,979 & 9,179 & 100\% & 1,155.9 & 331.8 & 0.0318 \\
@@ -1762,7 +1820,7 @@ WTI & Petroleum & 53,956 & 404,672 & 134,891 \\
 Brent & Petroleum & 75,508 & 566,310 & 188,770 \\
 RBOB & Petroleum & 15,983 & 119,875 & 39,958 \\
 Heating Oil & Petroleum & 18,659 & 139,940 & 46,647 \\
-Gas Oil & Petroleum & 23,766 & 178,244 & 59,415 \\
+Gasoil & Petroleum & 23,766 & 178,244 & 59,415 \\
 Henry Hub & Gas and Emissions & 18,993 & 113,958 & 37,986 \\
 TTF & Gas and Emissions & 8,128 & 48,770 & 16,257 \\
 UK Gas & Gas and Emissions & 1,156 & 6,936 & 2,312 \\
@@ -1955,7 +2013,7 @@ WTI & 0.00 & 0.00 & 0.00 & 0.00 \\
 Brent & 0.00 & 0.00 & 0.00 & 0.00 \\
 RBOB & 0.00 & 0.00 & 0.00 & 0.00 \\
 Heating Oil & 0.00 & 0.00 & 0.00 & 0.00 \\
-Gas Oil & 0.00 & 0.00 & 0.00 & 0.00 \\
+Gasoil & 0.00 & 0.00 & 0.00 & 0.00 \\
 Henry Hub & 0.00 & 0.00 & 0.00 & 0.00 \\
 TTF & 0.00 & 0.00 & 0.00 & 0.00 \\
 UK Gas & 0.00 & 0.00 & 0.00 & 0.00 \\

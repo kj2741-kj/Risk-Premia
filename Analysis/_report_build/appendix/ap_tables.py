@@ -20,7 +20,7 @@ cshare = {p: v for _, p, v in json.load(open("Analysis/_report_build/draft/conta
 SIG = ["Momentum", "Carry", "CarryMom", "Value", "Skewness"]
 SIGL = {"Momentum": "Momentum", "Carry": "Carry", "CarryMom": "Carry-Momentum", "Value": "Value", "Skewness": "Skewness", "EW PORT": "Five-signal portfolio", "Inverse Vol": "Inverse-vol portfolio"}
 W = ["Full 2012-", "P1 2012-16", "P2 2017-21", "P3 2022-"]
-lab = lambda m: R.LABEL.get(m[1], m[1]).replace("UKGas", "UK Gas")
+lab = lambda m: R.LABEL.get(m[1], m[1]).replace("UKGas", "UK Gas").replace("Gas Oil", "Gasoil")   # display only (2026-12-10: Gasoil)
 f2 = lambda x: "" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.2f}"
 f1 = lambda x: "" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.1f}"
 T = {}           # table id -> dict(title, header, rows, note, widths)
@@ -202,10 +202,10 @@ T["B8"] = dict(title="Position changes per year by product and signal, 2012–20
 names = [lab(m) for _, _, m in EMEM]
 al, _ = R.align_intersection([res["products"][m]["ew"] for _, _, m in EMEM])
 C = pd.concat(al, axis=1, keys=names).loc[S:].dropna().corr()
-short = {"Heating Oil": "HO", "Gas Oil": "GO", "Henry Hub": "HH", "UK Gas": "UKG", "Natural Gasoline": "NG", "Propane": "C3", "Butane": "C4", "Ethane": "C2", "Brent": "Brent", "WTI": "WTI", "RBOB": "RBOB", "TTF": "TTF", "EUA": "EUA"}
+short = {"Heating Oil": "HO", "Gasoil": "GO", "Henry Hub": "HH", "UK Gas": "UKG", "Natural Gasoline": "NG", "Propane": "C3", "Butane": "C4", "Ethane": "C2", "Brent": "Brent", "WTI": "WTI", "RBOB": "RBOB", "TTF": "TTF", "EUA": "EUA"}
 T["B9"] = dict(title="Correlation of the daily returns of the product five-signal portfolios, energy, 2012–2026", header=[""] + [short[n] for n in names],
                rows=[[n] + [f2(C.loc[n, j]) for j in names] for n in names], widths=[1.05] + [0.42] * 13, size=7,
-               note="HO Heating Oil, GO Gas Oil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline.")
+               note="HO Heating Oil, GO Gasoil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline.")
 # calendar years
 ys = {n: years(res["buckets"][k]["ew"]) for k, n in EB}
 ys["All three buckets"] = years(res["books"]["energy3: EW signals / EW buckets"])
@@ -242,7 +242,7 @@ T["B13"] = dict(title="Product and signal pairs profitable in all three sub-peri
 
 # ======================================================== C. Section 7: liquidity and costs
 LP = [("Petroleum", ["WTI", "Brent", "RBOB", "HeatingOil", "SingaporeGasoil"]), ("Gas and Emissions", ["NatGas", "TTF", "UKGas", "EUA"]), ("NGL", ["Ethane", "Propane", "Butane", "NatGasoline"]), ("NGL, excluded", ["Naphtha"])]
-LN = {"HeatingOil": "Heating Oil", "SingaporeGasoil": "Gas Oil", "NatGas": "Henry Hub", "UKGas": "UK Gas", "NatGasoline": "Natural Gasoline"}
+LN = {"HeatingOil": "Heating Oil", "SingaporeGasoil": "Gasoil", "NatGas": "Henry Hub", "UKGas": "UK Gas", "NatGasoline": "Natural Gasoline"}
 rows = []
 for b, ps in LP:
     for p in ps:

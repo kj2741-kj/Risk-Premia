@@ -1184,7 +1184,7 @@
 ],
 [
 "Petroleum",
-"Gas Oil",
+"Gasoil",
 "0.66",
 "0.63",
 "0.72",
@@ -1353,7 +1353,7 @@
 "17%"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "0.31",
 "1.21",
 "1.29",
@@ -1509,7 +1509,7 @@
 "1.24 / 0.00"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "2.35 / 0.95",
 "2.28 / 0.89",
 "2.47 / 1.07",
@@ -1640,7 +1640,7 @@
 "16.5 / -4.7"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "35%",
 "15.2 / 33.0",
 "18.3 / 27.6",
@@ -1816,7 +1816,7 @@
 "0.6"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "F1/F3",
 "0.6",
 "1.1",
@@ -2023,7 +2023,7 @@
 "6.5"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "26.6",
 "31.2",
 "48.4",
@@ -2189,7 +2189,7 @@
 "0.44"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "0.48",
 "0.51",
 "0.35",
@@ -2350,7 +2350,7 @@
 0.42
 ],
 "size": 7,
-"note": "HO Heating Oil, GO Gas Oil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline."
+"note": "HO Heating Oil, GO Gasoil, HH Henry Hub, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline."
 },
 "B10": {
 "title": "Calendar-year log return of the energy bucket portfolios (%), before costs",
@@ -2700,7 +2700,7 @@
 "0.00284"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "100",
 "676.379",
 "2.10%",
@@ -2874,7 +2874,7 @@
 "46,647"
 ],
 [
-"Gas Oil",
+"Gasoil",
 "Petroleum",
 "23,766",
 "178,244",

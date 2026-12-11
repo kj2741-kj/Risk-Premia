@@ -28,7 +28,7 @@ EQS = {
     "s(t) = ( F_{near}(t) − F_{far}(t) ) / F_{near}(t)": r"s(t) = \frac{F_{\mathrm{near}}(t) - F_{\mathrm{far}}(t)}{F_{\mathrm{near}}(t)}",
     "Carry(t) = sign( z_{short}(t) + z_{long}(t) )": r"\mathrm{Carry}(t) = \operatorname{sign}\big( z_{\mathrm{short}}(t) + z_{\mathrm{long}}(t) \big)",
     "CM(t) = sign( Δs_{short}(t) + Δs_{long}(t) )": r"\mathrm{CM}(t) = \operatorname{sign}\big( \Delta s_{\mathrm{short}}(t) + \Delta s_{\mathrm{long}}(t) \big)",
-    "d(t) = ( P_{V}(t) − MA_{1260}(t) ) / MA_{1260}(t),": r"d(t) = \frac{P_V(t) - \mathrm{MA}_{1260}(t)}{\mathrm{MA}_{1260}(t)},",
+    "d(t) = ( P_{V}(t) − MA_{5y}(t) ) / MA_{5y}(t),": r"d(t) = \frac{P_V(t) - \mathrm{MA}_{5y}(t)}{\mathrm{MA}_{5y}(t)},",
     "Skew(t) = − sign( SK(t) ),": r"\mathrm{Skew}(t) = -\operatorname{sign}\big( \mathrm{SK}(t) \big),",
     "r(t) = π(t) × [ ln P(t) − ln P(t−1) ] − cost(t)": r"r(t) = \pi(t) \times \big[ \ln P(t) - \ln P(t-1) \big] - \mathrm{cost}(t)",
     "w(i,t) = [ 1 / σ(i,t) ] / Σⱼ [ 1 / σ(j,t) ]": r"w(i,t) = \frac{1/\sigma(i,t)}{\sum_{j} 1/\sigma(j,t)}",
@@ -72,6 +72,9 @@ def plain(t):
     for ch in "&%#":
         t = t.replace(ch, "\\" + ch)
     t = refs_to_latex(t)
+    # subscript markup (before the Greek and Unicode rules, which make their own math) X_{..}: P_{V}(t), F_{near}(t), MA_{5y}(t)
+    t = re.sub(r"\b([A-Za-z]+)_\{([^}]+)\}", lambda m: "$" + (m.group(1) if len(m.group(1)) == 1 else r"\mathrm{" + m.group(1) + "}")
+               + "_{" + (m.group(2) if len(m.group(2)) == 1 else r"\mathrm{" + m.group(2) + "}") + "}$", t)
     t = t.replace("“", "``").replace("”", "''").replace("‘", "`").replace("’", "'")
     t = t.replace("—", "---").replace("–", "--").replace("−", "$-$").replace("×", r"$\times$")
     t = t.replace("²", r"\textsuperscript{2}").replace("⅓", r"$\tfrac{1}{3}$")
@@ -173,6 +176,7 @@ body, cnt = [], dict(sec=0, sub=0, app=None, fig=0, tab=0)
 FIGS = {}
 LABELS = set()
 in_app = False
+in_refs = False
 i = 0
 first_h1 = True
 
@@ -207,6 +211,7 @@ while i < len(CALLS):
             assert int(m.group(1)) == cnt["sec"], t
             body.append(r"\section{" + tex(m.group(2)) + "}" + lab(f"sec:{cnt['sec']}"))
         else:
+            in_refs = t == "References"
             if t == "Appendix":
                 in_app = True
                 body.append(r"\appendix")
@@ -225,7 +230,7 @@ while i < len(CALLS):
         else:
             raise ValueError(t)
     elif k == "P":
-        body.append(tex(c["text"]) + "\n")
+        body.append((r"\noindent\hangindent=1.5em " if in_refs else "") + tex(c["text"]) + "\n")
     elif k == "BUL":
         items = []
         while CALLS[i]["kind"] == "BUL":

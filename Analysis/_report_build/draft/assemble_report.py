@@ -242,13 +242,16 @@ def TOC_PAGE():
 
 
 def H1(t):
-    if not FIRST[0]:
-        doc.add_page_break()
-    if t.startswith("2. Introduction"):        # 2026-12-11: the abstract sits under the title; the contents page follows it
-        TOC_PAGE()
-        doc.add_page_break()
+    # 2026-12-11: a new page is started by the heading itself (page break before), not by an empty paragraph holding a break,
+    # which leaves a blank page whenever the previous page is exactly full
+    if t.startswith("2. Introduction"):        # the abstract sits under the title; the contents page follows it
+        n = len(doc.paragraphs); TOC_PAGE(); doc.paragraphs[n].paragraph_format.page_break_before = True
+    n = len(doc.paragraphs)
+    out = _orig_H1(RN_HEAD(t))
+    if not FIRST[0] or t.startswith("2. Introduction"):
+        doc.paragraphs[n].paragraph_format.page_break_before = True
     FIRST[0] = False
-    return _orig_H1(RN_HEAD(t))
+    return out
 
 
 G["H1"] = H1
@@ -349,7 +352,7 @@ CONTANGO_P = ('\nP("*A curve in contango does not by itself rule out a premium, 
               'would have lost ([[ap:AppTabA12|Appendix Table A.12]]).", "j")')
 EDITS = {
     "build_docx_12v5.py": [
-        ("metals, whose curves sit in contango on most days, or in crops, whose shortages are repaired by the next harvest.", "metals, whose curves stay in a steady contango that says little about scarcity, or in agriculture, where crop shortages are repaired by the next harvest."),   # mentor comment 1
+        ("metals, whose curves sit in contango on most days, or in crops, whose shortages are repaired by the next harvest.", "metals, whose curve spreads barely move and whose stocks are held mainly by investors rather than by storers who hedge, or in agriculture, where crop shortages are repaired by the next harvest."),   # mentor comment 1
         ("natural gas liquids, which have the clearest seasonal storage cycle;", "natural gas liquids (NGL: Ethane, Propane, Butane and Natural Gasoline), which have a clear seasonal storage cycle;"),
         ("The curve is therefore a window onto inventories.", "The curve therefore reveals the state of inventories."),
         ("provide diversification{fn:fnbook}.", "provide diversification{fn:fnbook}. Section 4 tests this claim by applying the same signals and rules to all four asset classes."),
@@ -422,5 +425,44 @@ for fn in ORDER:
 G["FN"][:] = [CITE(RN(t)) for t in G["FN"]]
 missing = {r[0] for r in REFLIST} - CITE_USED - CITED
 assert not missing, ("in the reference list but never cited", missing)
+
+
+def KEEP_TABLES(doc):
+    """2026-12-11: no caption or header row left alone at the foot of a page. The caption stays with its table, a table of up to
+    25 rows is never split, a longer one keeps its header with its first three rows and repeats the header on each page."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    def kwn(par):
+        par.paragraph_format.keep_with_next = True
+    def no_split(row):
+        trPr = row._tr.get_or_add_trPr()
+        if trPr.find(qn("w:cantSplit")) is None:
+            trPr.append(OxmlElement("w:cantSplit"))
+    body = doc.element.body
+    for t in doc.tables:
+        prev = t._tbl.getprevious()
+        while prev is not None and prev.tag == qn("w:p") and not "".join(prev.itertext()).strip():
+            prev = prev.getprevious()
+        if prev is not None and prev.tag == qn("w:p") and re.match(r"(Table|Figure) [0-9A-D]+\.\d+", "".join(prev.itertext())):
+            pPr = prev.find(qn("w:pPr"))
+            if pPr is None:
+                pPr = OxmlElement("w:pPr"); prev.insert(0, pPr)
+            if pPr.find(qn("w:keepNext")) is None:
+                pPr.append(OxmlElement("w:keepNext"))
+        rows = t.rows
+        keep = len(rows) - 1 if len(rows) <= 25 else 3
+        for i, row in enumerate(rows):
+            no_split(row)
+            if i < keep:
+                for c in row.cells:
+                    for par in c.paragraphs:
+                        kwn(par)
+        trPr = rows[0]._tr.get_or_add_trPr()
+        if trPr.find(qn("w:tblHeader")) is None:
+            trPr.append(OxmlElement("w:tblHeader"))
+
+
+G["KEEP_TABLES"] = KEEP_TABLES
+tail = tail.replace("doc.save(OUTFILE)", "KEEP_TABLES(doc)\ndoc.save(OUTFILE)", 1)
 exec(compile(tail, "tail", "exec"), G)
 print("links:", len(LINKS), sorted(set(LINKS)))

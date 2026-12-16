@@ -1,0 +1,2204 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,adjustbox}
+\usepackage{caption}
+\captionsetup{font=small,justification=justified,singlelinecheck=false,skip=4pt}
+\usepackage[section]{placeins}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=4pt}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{5pt}
+\setcounter{tocdepth}{2}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\renewcommand{\cftsecfont}{\bfseries}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{16pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\hypersetup{pdftitle={Risk Premia in Commodity Futures: Where They Work and How Much Capital They Can Carry},pdfauthor={Dimilkumar Patel and Kartavya Joshi}}
+\begin{document}
+\begin{center}
+\vspace*{0.8cm}
+{\LARGE\bfseries Risk Premia in Commodity Futures\par}
+\vspace{0.4cm}
+{\Large Where They Work and How Much Capital They Can Carry\par}
+\vspace{1.0cm}
+{\large Dimilkumar Patel and Kartavya Joshi\par}
+\vspace{0.15cm}
+{\large M.S. in Financial Engineering, New York University\par}
+\vspace{0.15cm}
+{\large Guided by Prof.~Ilia Bouchouev\par}
+\vspace{0.8cm}
+\end{center}
+\begin{abstract}
+The theory of storage implies that futures curves carry information about returns where inventories are costly to hold. We examine whether commodity risk premia follow this pattern by applying five rule-based signals with the same rules to 27 futures products from 2012 to 2026. The signals earn a persistent premium in energy, whose stocks are expensive to carry and periodically run short, and little or none in metals, whose curve spreads barely move and whose stocks are held mainly by investors rather than by storers who hedge, or in agriculture, where crop shortages are repaired by the next harvest. Inside energy, the premium is largest and most evenly earned in Natural Gas Liquids (NGL: Ethane, Propane, Butane and Natural Gasoline); it is steady in petroleum and concentrated in the European gas crisis of 2021–2022. Storage explains where the premium arises, but liquidity decides how much of it can be collected. Under a square-root market-impact penalty, Natural Gas Liquids retain little of their premium at a portfolio size of USD 100 million and none at USD 250 million, and the premium that survives at scale is that of petroleum combined with gas and emissions.
+\end{abstract}
+\vfill
+\begin{center}
+{\large December 2026\par}
+\end{center}
+\vspace{0.6cm}
+{\footnotesize\noindent This paper was prepared in partial fulfillment of the requirements for the Master of Science in Financial Engineering degree at New York University and was completed as part of graduate coursework under the guidance of Prof.~Ilia Bouchouev. The views expressed herein are those of the authors. This material is provided for academic purposes only and does not constitute investment advice, an offer, or a solicitation to buy or sell any securities or financial instruments.\par}
+\thispagestyle{empty}
+\newpage
+\tableofcontents
+\newpage
+
+\section*{1.\quad Introduction}
+\addcontentsline{toc}{section}{\protect\numberline{1.}Introduction}
+
+An investor who follows rules rather than forecasts in commodity futures faces two questions. The first is where the premia that such rules collect actually exist: in every commodity, or only in some. The second is how much of a premium measured on paper survives once the portfolio has to trade in markets of finite depth. This study answers both with one set of signals, applied in the same way across the commodity complex and then inside energy.
+
+
+\subsection*{1.1\quad Background and Literature}
+\addcontentsline{toc}{subsection}{\protect\numberline{1.1}Background and Literature}
+
+\textit{Two ideas explain why commodity futures can earn a risk premium, and our signals are their practical expression.} The first is the theory of storage. When stocks are scarce, holding the physical good is valuable and nearby futures contracts trade above deferred ones, a shape known as backwardation; when stocks are ample, the curve slopes upwards, a shape known as contango, and its shape predominantly reflects the cost of storing the good (Kaldor, 1939; Working, 1949; Brennan, 1958). The curve therefore reveals the state of inventories. The second is the hedging pressure hypothesis, which starts from the demand for hedging: producers and consumers buy insurance against price moves in the futures market, and the speculators who sell it expect to be paid (Keynes, 1930; Cootner, 1960; Hirshleifer, 1988, 1990).
+
+
+Both ideas imply that returns can be forecast from the shape of the curve and from past prices, and that long and short positions built on such forecasts need not depend on whether prices rise or fall (Gorton and Rouwenhorst, 2006; Erb and Harvey, 2006; Miffre and Rallis, 2007; Asness et al., 2013; Gorton et al., 2013; Koijen et al., 2018). Practitioners turned them into rules. Momentum follows the trend, Carry reads the slope of the curve, Carry-Momentum reads how the slope is changing, and Value bets on a return to a long-run price. A third line of work adds the distribution of returns: if investors overpay for lottery-like payoffs, products with negatively skewed returns earn a premium, which gives a fifth rule, Skewness (Fernandez-Perez et al., 2018).
+
+
+\textit{The evidence for these premia is strongest in energy, but it leaves two questions open.} Fernandez-Perez et al. (2021) study energy futures and find premia of roughly 8\% and 12\% a year from hedgers' net positions and roll yield, with the portfolio that weights all signals equally the most effective. Bogorad (2025) revisits the classical signals on a wider and more recent set of energy contracts and finds that some premia in the traditional benchmark contracts have weakened, while others persist or re-emerge in newly liquid markets. From the practitioner side, Bouchouev (2023, p. 86) reports that in a diversified commodity risk premia portfolio the largest part of the profit typically comes from energy futures, while the other sectors mainly provide diversification. One objective of this paper is to quantify this statement, which Section 3 does by applying the same signals and rules to all four asset classes.
+
+
+A study of one sector cannot show whether its premia are specific to that sector or general across commodities, and a market-wide forecasting exercise pools sectors whose economics differ.
+
+
+The second question concerns liquidity, the depth of the market that must absorb the trades when trying to liquidate and its impact on the P\&L. A premium measured before costs, or at a flat cost, does not say how much capital it can carry. Markets within energy differ in depth by more than three orders of magnitude, so the premium that is largest on paper need not be the one that can be traded.
+
+
+\subsection*{1.2\quad Approach, Findings and Structure}
+\addcontentsline{toc}{subsection}{\protect\numberline{1.2}Approach, Findings and Structure}
+
+\textit{We hold the method fixed and let the market vary.} The same five signals, with the same rules and equal weights, are applied to 27 futures products in three steps. First, we apply them to four classical asset classes, energy, base metals, precious metals and agriculture, to find where a premium exists, and we ask why it exists there. Second, because only energy earns one, we split energy into three sub-sectors by the way their goods are stored and traded, Petroleum, Gas and Emissions, and Natural Gas Liquids (NGL), and compare their performance and correlations. Natural Gas Liquids are hydrocarbons produced together with natural gas and oil and used as fuel and as petrochemical feedstock; we use four of them: Ethane, Propane, Butane and Natural Gasoline.\footnote{Ethane, Propane, Butane and Natural Gasoline correspond to hydrocarbons with two, three, four and five carbon atoms (C2, C3, C4 and C5), respectively.} Third, we introduce a liquidity metric and a market-impact penalty and ask how much of each premium survives at portfolio sizes from USD 100 million to USD 1 billion. We measure performance throughout with the information ratio (IR), the annualized return divided by the annualized volatility.
+
+
+The results come from a historical backtest of fixed rules. The signal parameters, such as window lengths, tenor pairs and thresholds, are fixed in advance from economic reasoning and convention and are not optimized on the sample. Inputs such as moving averages and z-scores are computed from the data over trailing windows. The sub-periods therefore check the stability of the results but are not an out-of-sample test. The penalty rests on assumptions about the size of market impact and about market volume that are not calibrated to commodity swap markets; we vary each of them and report only the conclusions that hold across the variants.
+
+
+\textit{The premium is concentrated, first in energy and then in the deeper energy markets.} Energy is the only classical asset class that rewards the signals, a pattern consistent with the theory of storage, and inside energy all three sub-sectors earn a premium: Petroleum steadily, Gas and Emissions mostly in the European gas crisis of 2021–2022, and NGL the most, and the most evenly over time. Liquidity reverses part of this ranking. NGL is also the thinnest market, and once trading costs are priced its premium disappears at a portfolio size of USD 250 million, almost entirely through Ethane and Natural Gasoline, so that from that size Petroleum combined with Gas and Emissions is the strongest energy portfolio.
+
+
+The study makes three contributions. First, it determines that commodity risk premia are concentrated in the energy sector. Second, it splits energy into three sub-sectors, adding Natural Gas Liquids (NGL), Petroleum and Gas and Emissions, and shows that the premium is largest and most evenly earned in NGL. Third, it ranks the premium in each energy sub-sector after a liquidity penalty, which shows that the ranking changes with portfolio size and that the limit lies with individual products rather than whole sub-sectors. Petroleum combined with Gas and Emissions is therefore the base on which a large portfolio can be built, while NGL is worth holding only at small capital.
+
+
+Section 2 describes the data and the methodology. Section 3 asks where the premium is, across the four classical asset classes, and Section 4 asks why it is in energy. Section 5 tests the storage explanation inside energy by comparing the three energy sub-sectors, and Section 6 asks how much capital each premium can carry. Section 7 concludes.
+
+
+\section*{2.\quad Data and Methodology}
+\addcontentsline{toc}{section}{\protect\numberline{2.}Data and Methodology}
+
+Five rule-based signals are applied with identical rules to 27 futures products. The products are grouped in two ways: into four classical asset classes, Energy, Base Metals, Precious Metals and Agriculture, and into three energy sub-sectors, Petroleum, Gas and Emissions, and Natural Gas Liquids (NGL). Each signal takes a position of +1 (long), 0 (flat) or \ensuremath{-}1 (short) in each product, and returns are combined from products to signals, from signals to a portfolio and from sub-sectors to portfolios of several sub-sectors, always with equal weights. Signal parameters are fixed in advance from economic reasoning and convention and are not optimized on the sample. Costs are zero in Sections 3 to 5 and enter in Section 6.
+
+
+\subsection*{2.1\quad Data and Universe}
+\addcontentsline{toc}{subsection}{\protect\numberline{2.1}Data and Universe}
+
+\textit{The universe covers the four traditional commodity groups and, within energy, three markets with different storage economics.} Daily prices are Bloomberg generic futures series. For each product F1 denotes the nearest contract, F2 the next, and so on up to the longest tenor a signal requires. \hyperref[tab:2.1]{Table 2.1} lists the products and their exchanges. The NGL sub-sector holds four products, Ethane, Propane, Butane and Natural Gasoline, traded as CME Mont Belvieu swaps. US Natural Gas belongs both to the classical Energy asset class and to the Gas and Emissions sub-sector, and the four oil contracts of the classical asset class form the core of Petroleum, which adds Gasoil.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:2.1}
+\caption*{\textbf{Table 2.1.} Asset classes, energy sub-sectors and products}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Group} & \textbf{Products} & \textbf{Exchange} \\
+\midrule
+Energy (5) & WTI, Brent, RBOB Gasoline, Heating Oil, US Natural Gas & NYMEX; ICE (Brent) \\
+Base Metals (4) & Copper, Aluminum, Lead, Zinc & LME \\
+Precious Metals (4) & Gold, Silver, Platinum, Palladium & COMEX (Gold, Silver); NYMEX (Platinum, Palladium) \\
+Agriculture (6) & Corn, Wheat, Soybean, Live Cattle, Sugar, Coffee & CBOT (Corn, Wheat, Soybean); CME (Live Cattle); ICE US (Sugar, Coffee) \\
+Petroleum (5) & WTI, Brent, RBOB Gasoline, Heating Oil, Gasoil (ICE Low Sulphur) & NYMEX; ICE \\
+Gas and Emissions (4) & US Natural Gas, TTF, UK Gas (NBP), EUA carbon allowances & NYMEX; ICE Endex (TTF, EUA); ICE Futures Europe (UK Gas) \\
+NGL (4) & Ethane, Propane, Butane, Natural Gasoline & CME Mont Belvieu swaps \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: all series end on 30 September 2026. The first four rows form the classical portfolio of Section 3; the last three rows are the energy sub-sectors of Section 5. WTI, Brent, RBOB Gasoline, Heating Oil and US Natural Gas appear in both a classical row and an energy sub-sector, so the 32 entries in the table are 27 distinct products.\end{minipage}
+\end{table}
+
+We report results for 1 January 2012 to 30 September 2026, both for the full sample and for three sub-periods: 2012 to 2016, 2017 to 2021 and 2022 to 2026. Data before 2012 serve only as a warm-up for signals with long look-back windows, such as the five-year average used by Value. Each signal is computed on the full history available for its product, and the resulting returns are then restricted to the reporting window.
+
+
+\subsection*{2.2\quad Contract Rolls, Continuous Prices and Returns}
+\addcontentsline{toc}{subsection}{\protect\numberline{2.2}Contract Rolls, Continuous Prices and Returns}
+
+\textit{A position earns the return of the contract it actually holds, so each product needs a continuous price series that follows the held contract through its rolls.} Each contract is rolled on the fifth trading day of the month in which its last trade date falls. Let F1(t) and F2(t) be the settlement prices on day t of the nearest and the second generic contracts, and P(t) the level of the continuous series. Before the roll day the nearest contract is held; from the roll day to the last trade date the second contract is held; and on the first day after the last trade date the position moves to the contract that was second the day before:
+\begin{equation}
+P(t) = P(t-1) \times \frac{F_1(t)}{F_1(t-1)} \qquad \text{before the roll day} \tag{1}
+\end{equation}
+\begin{equation}
+P(t) = P(t-1) \times \frac{F_2(t)}{F_2(t-1)} \qquad \text{from the roll day to the last trade date} \tag{2}
+\end{equation}
+\begin{equation}
+P(t) = P(t-1) \times \frac{F_1(t)}{F_2(t-1)} \qquad \text{on the first day after the last trade date} \tag{3}
+\end{equation}
+
+The multiplicative construction keeps the series positive and preserves percentage moves across rolls. For the NGL swaps the first generic series is an average-price contract that does not reflect where a position would be traded, so the second and third generic contracts take the roles of the nearest and the second contract.
+
+
+\textit{Performance is measured by the information ratio.} The daily log return of a position is its position \ensuremath{\pi}(t), defined in Section 2.3, times the change in the log of the continuous price, less the cost of trading (Section 2.5):
+\begin{equation}
+r(t) = \pi(t) \times \bigl[\ln P(t) - \ln P(t-1)\bigr] - \mathrm{cost}(t) \tag{4}
+\end{equation}
+
+Positions are unfunded: no collateral interest, financing cost or leverage is included, and each product carries one unit of notional exposure. The annualized return is (exp(252 \ensuremath{\times} mean of r) \ensuremath{-} 1) \ensuremath{\times} 100, and the annualized volatility is the standard deviation of the simple daily returns, exp(r) \ensuremath{-} 1, times \ensuremath{\surd}252. The information ratio (IR) is the annualized return divided by the annualized volatility. No risk-free rate is deducted, because the positions are unfunded and earn no collateral interest. The maximum drawdown is the largest peak-to-trough loss of cumulative value.
+
+
+\subsection*{2.3\quad Signals}
+\addcontentsline{toc}{subsection}{\protect\numberline{2.3}Signals}
+
+\textit{Each signal is the practical expression of one source of commodity risk premia, and each is implemented with a delay that rules out look-ahead.} A signal computed from data to the close of day t is traded at the close of day t+1 and earns the return of day t+2. Writing \ensuremath{\pi}(t) for the position held over day t,
+\begin{equation}
+\pi(t) = \mathrm{signal}(t-2), \tag{5}
+\end{equation}
+\noindent with the position flat until the first signal exists. The same delay applies to every signal and product. Momentum, Carry and Carry-Momentum read how prices and the futures curve reflect scarce or ample inventories, the mechanism of the theory of storage (Kaldor, 1939; Working, 1949; Brennan, 1958); Value bets on a return to a long-run price; and Skewness collects the premium for bearing crash-prone returns.
+
+
+\textit{Momentum.} Let MA(n) be the n-day simple moving average of the nearest-contract price. A crossover k of a fast window m\ensuremath{_{k}} and a slow window n\ensuremath{_{k}} gives the signal sign(MA(m\ensuremath{_{k}}) \ensuremath{-} MA(n\ensuremath{_{k}})). Three crossovers, (m\ensuremath{_{1}}, n\ensuremath{_{1}}) = (1, 20), (m\ensuremath{_{2}}, n\ensuremath{_{2}}) = (5, 60) and (m\ensuremath{_{3}}, n\ensuremath{_{3}}) = (20, 250), labeled MOM(1,20), MOM(5,60) and MOM(20,250), cover short, medium and long horizons, and the composite signal is the sign of their average, which is a majority vote (Miffre and Rallis, 2007; Asness et al., 2013):
+\begin{equation}
+\mathrm{Mom}(t) = \operatorname{sign}\Bigl(\tfrac{1}{3} \sum_{k=1}^{3} \operatorname{sign}\bigl(\mathrm{MA}(m_k) - \mathrm{MA}(n_k)\bigr)\Bigr) \tag{6}
+\end{equation}
+
+\textit{Carry.} For a pair of tenors the carry slope is the relative difference between the near and the far price, positive when the curve is backwardated and negative when it is in contango:
+\begin{equation}
+s(t) = \frac{F_{\mathrm{near}}(t) - F_{\mathrm{far}}(t)}{F_{\mathrm{near}}(t)} \tag{7}
+\end{equation}
+
+For each pair, z(t) is the z-score of s(t) against the pair's own trailing 252 observations\footnote{The z-score is $z(t) = \bigl(s(t) - m(t)\bigr) / v(t)$, where $m(t)$ and $v(t)$ are the mean and the standard deviation of the slope $s$ over the past 252 observations. The denominator is therefore the volatility of the slope itself, not of prices.}. Each product has a short and a long tenor pair (\hyperref[tab:2.2]{Table 2.2}), and the Carry signal is the sign of the sum of the two z-scores (Koijen et al., 2018; Gorton et al., 2013):
+\begin{equation}
+\mathrm{Carry}(t) = \operatorname{sign}\bigl(z_{\mathrm{short}}(t) + z_{\mathrm{long}}(t)\bigr) \tag{8}
+\end{equation}
+
+A long position is therefore held when the curve is more backwardated than is usual for the product, and a short position when it is less backwardated. On a day when a contract of a pair is not quoted, the previous day's position is kept.
+
+
+\textit{The tenor pairs follow one rule: a short pair about two months apart where the contract cycle allows it, and a long pair about a year apart} (\hyperref[tab:2.2]{Table 2.2}). The two pairs read different things. The short pair, F1–F3, reads near-term scarcity at the front of the curve, where inventories bind first. The long pair, F1–F13, compares the same calendar month a year apart for monthly contracts, so that seasonal shape largely cancels and the slope reflects the persistent state of inventories. Each slope is z-scored against its own trailing 252 observations, so that every product is judged against its own normal curve. Carry sums the two z-scores, so that both horizons vote, and Carry-Momentum takes the sign of the summed 20-observation changes of the two slopes, asking whether the curve is becoming more backwardated.
+
+
+Where contracts are listed less often, the nearest available contracts keep the two horizons. Natural Gas Liquids use F2–F4 and F2–F14, because the first NGL contract is a monthly average-price swap that is partly priced (Section 2.2). EUA, whose contracts are quarterly, uses F1–F2 and F1–F5. Precious Metals and Agriculture use F1–F2 with a long pair between F1–F5 and F1–F7, according to the contract cycle. The long pair of TTF joins the signal once its far contract is quoted and its z-score exists, from September 2014; before then TTF Carry uses the short pair alone.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:2.2}
+\caption*{\textbf{Table 2.2.} Tenor pairs used by Carry and Carry-Momentum}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{XcX}
+\toprule
+\textbf{Group} & \textbf{Short pair} & \textbf{Long pair} \\
+\midrule
+Energy and Petroleum (including US Natural Gas and Gasoil); Base Metals & F1–F3 & F1–F13 \\
+TTF, UK Gas & F1–F3 & F1–F13 \\
+EUA (quarterly contracts) & F1–F2 & F1–F5 \\
+NGL (Ethane, Propane, Butane, Natural Gasoline) & F2–F4 & F2–F14 \\
+Precious Metals & F1–F2 & F1–F7 (Gold), F1–F6 (Silver), F1–F5 (Platinum, Palladium) \\
+Agriculture & F1–F2 & F1–F6 (Corn, Wheat, Sugar, Coffee), F1–F7 (Soybean, Live Cattle) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: EUA contracts are quarterly, so F1–F2 spans about three months and F1–F5 about a year. For the NGL swaps F2 is the first tradable contract (Section 2.2).\end{minipage}
+\end{table}
+
+\textit{Carry-Momentum.} Whereas Carry reads the level of the slope, Carry-Momentum reads its direction (Bouchouev, 2023, pp. 101–102). With \ensuremath{\Delta}s(t) = s(t) \ensuremath{-} s(t\ensuremath{-}20) the change of the slope over 20 observations for each pair,
+\begin{equation}
+\mathrm{CM}(t) = \operatorname{sign}\bigl(\Delta s_{\mathrm{short}}(t) + \Delta s_{\mathrm{long}}(t)\bigr) \tag{9}
+\end{equation}
+\noindent so that a long position is held when the curve is becoming more backwardated. We label this signal CM(1,20), in parallel with the Momentum crossover MOM(1,20): it compares the slope today with its value 20 observations earlier.
+
+
+\textit{Value.} The Value contract is the third generic contract (F3), or the second (F2) for Precious Metals and Agriculture, whose contract cycles are sparse. Let P\textsubscript{V}(t) be its price and MA\textsubscript{5y}(t) its 1,260-observation, or about five-year, simple average, for which at least 504 observations are required (Asness et al., 2013). The deviation is
+\begin{equation}
+d(t) = \frac{P_V(t) - \mathrm{MA}_{5y}(t)}{\mathrm{MA}_{5y}(t)}, \tag{10}
+\end{equation}
+\noindent and the signal is +1 if d(t) < \ensuremath{-}10\%, \ensuremath{-}1 if d(t) > +10\%, and 0 otherwise.
+
+
+\textit{Skewness.} Investors who prefer lottery-like payoffs overpay for positively skewed products, so negatively skewed products earn a premium (Fernandez-Perez et al., 2018). We use a time-series version. With SK(t) the skewness of the daily log returns of the continuous series over the past 252 observations,\footnote{$SK(t) = \dfrac{\frac{1}{252}\sum_s \bigl(r(s) - \bar{r}\bigr)^3}{\Bigl[\frac{1}{252}\sum_s \bigl(r(s) - \bar{r}\bigr)^2\Bigr]^{3/2}}$, where the sums run over the 252 daily log returns $r(s)$ of the continuous series ending on day $t$ and $\bar{r}$ is their mean.}
+\begin{equation}
+\mathrm{Skew}(t) = -\operatorname{sign}\bigl(SK(t)\bigr), \tag{11}
+\end{equation}
+\noindent so that a product is held long after crash-prone returns and short after spike-prone returns.
+
+
+\subsection*{2.4\quad Portfolio Construction}
+\addcontentsline{toc}{subsection}{\protect\numberline{2.4}Portfolio Construction}
+
+\textit{Portfolios are built in stages, always with equal weights, so that no weight is fitted to the sample.} Within a sub-sector, the products are first combined with equal weights into one sleeve for each signal, on the dates common to all products. The five sleeves are then averaged into the sub-sector portfolio, and portfolios of several sub-sectors average their sub-sectors on common dates. Equal weighting is the simplest way to combine the signals and has been found to be the most effective in energy futures. As a check we also weight the sleeves by inverse volatility, so that sleeve i has weight
+\begin{equation}
+w(i,t) = \frac{1/\sigma(i,t)}{\sum_j 1/\sigma(j,t)} \tag{12}
+\end{equation}
+\noindent with \ensuremath{\sigma}(i,t) the standard deviation of the sleeve's daily returns over the 63 observations ending on day t\ensuremath{-}1. These results are reported in \hyperref[tab:3.1]{Table 3.1} and \hyperref[tab:B.1]{Appendix Table B.1} and do not change the conclusions.
+
+
+\subsection*{2.5\quad Transaction Costs and Liquidity}
+\addcontentsline{toc}{subsection}{\protect\numberline{2.5}Transaction Costs and Liquidity}
+
+\textit{Costs are introduced only once the premia have been measured.} Section 6 adds a flat cost of 5 basis points per round trip and a market-impact penalty that depends on the size of each trade relative to the market's daily volume. Both are charged on each product's net trade across its five signals, so that signals trading in opposite directions offset each other. \hyperref[tab:2.3]{Table 2.3} lists the symbols.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:2.3}
+\caption*{\textbf{Table 2.3.} Symbols used in Section 2}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+t & Trading day \\
+F1(t), F2(t) & Settlement price of the nearest and second generic futures contract on day t \\
+F\textsubscript{near}(t), F\textsubscript{far}(t) & Prices of the near and far contract of a tenor pair \\
+P(t) & Level of the continuous (roll-adjusted) price series \\
+\ensuremath{\pi}(t) & Position held over day t: +1 long, 0 flat, \ensuremath{-}1 short \\
+MA(n) & n-day simple moving average of the nearest-contract price \\
+(m\ensuremath{_{k}}, n\ensuremath{_{k}}) & Fast and slow window of crossover k: (1, 20), (5, 60), (20, 250) \\
+s(t) & Carry slope of a tenor pair, relative price difference between near and far contract \\
+z(t) & z-score of s(t) over its trailing 252 observations \\
+\ensuremath{\Delta}s(t) & Change of the carry slope over 20 observations, s(t) \ensuremath{-} s(t\ensuremath{-}20) \\
+P\textsubscript{V}(t), d(t) & Price of the Value contract and its relative deviation from its five-year average \\
+MA\textsubscript{5y}(t) & 1,260-observation simple moving average of the Value contract \\
+SK(t) & Skewness of daily log returns over the past 252 observations \\
+r(t) & Daily log return of a position \\
+w(i,t), \ensuremath{\sigma}(i,t) & Weight of sleeve i and its trailing 63-day volatility (appendix) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{3.\quad The Classical Portfolio: Four Asset Classes}
+\addcontentsline{toc}{section}{\protect\numberline{3.}The Classical Portfolio: Four Asset Classes}
+
+A conventional commodity allocation spreads money across four groups: energy, base metals, precious metals and agriculture. If risk premia were a general feature of commodity futures, a rules-based investor should find them in all four. \hyperref[fig:3.1]{Figure 3.1} gives the first answer. It compares them at equal risk. Each portfolio’s daily return is divided by its own volatility over the sample and multiplied by 10\%, so all four run at 10\% a year. On that basis USD 100 invested in energy in 2012 grows to about USD 320, while the same amount ends at about USD 117 in base metals, USD 82 in precious metals and USD 65 in agriculture. \hyperref[fig:A.3]{Appendix Figure A.3} repeats the comparison with each portfolio scaled every day by its volatility over the previous 63 days, which uses only past data; the order of the four is the same, with energy ending at about USD 415.
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:3.1}
+\includegraphics[width=0.84\textwidth]{figs/fig_3_1.png}
+\caption*{\textbf{Figure 3.1.} Value of USD 100 invested in each classical asset class, five-signal equal-weight portfolios, each scaled by its own volatility to 10\% a year, before costs}
+\end{figure}
+
+The difference is not the product of a single period. \hyperref[fig:3.2]{Figure 3.2} reports the information ratio (IR), the annualized return divided by the annualized volatility, of each portfolio over the full sample and the three sub-periods, and energy leads in each of them (\hyperref[tab:3.1]{Table 3.1}).
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:3.2}
+\includegraphics[width=0.84\textwidth]{figs/fig_3_2.png}
+\caption*{\textbf{Figure 3.2.} Information ratio of the four asset-class portfolios, full sample and sub-periods, before costs}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:3.1}
+\caption*{\textbf{Table 3.1.} Classical asset-class portfolios and the four-class portfolio, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Portfolio} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Energy, equal weight & 0.83 & 0.57 & 1.30 & 0.64 & 9.8 & 11.8 & 20.7 \\
+Energy, inverse volatility & 0.85 & 0.60 & 1.35 & 0.64 & 10.0 & 11.7 & 18.7 \\
+Base Metals, equal weight & 0.11 & 0.44 & 0.13 & \ensuremath{-}0.21 & 0.6 & 5.7 & 23.4 \\
+Base Metals, inverse volatility & 0.24 & 0.66 & 0.15 & \ensuremath{-}0.04 & 1.2 & 5.1 & 19.2 \\
+Precious Metals, equal weight & \ensuremath{-}0.13 & \ensuremath{-}0.09 & 0.07 & \ensuremath{-}0.31 & \ensuremath{-}1.1 & 7.8 & 31.5 \\
+Precious Metals, inverse volatility & \ensuremath{-}0.19 & \ensuremath{-}0.26 & 0.00 & \ensuremath{-}0.29 & \ensuremath{-}1.5 & 7.7 & 32.7 \\
+Agriculture, equal weight & \ensuremath{-}0.29 & 0.07 & \ensuremath{-}0.27 & \ensuremath{-}0.64 & \ensuremath{-}1.5 & 5.2 & 31.2 \\
+Agriculture, inverse volatility & \ensuremath{-}0.31 & \ensuremath{-}0.03 & \ensuremath{-}0.29 & \ensuremath{-}0.57 & \ensuremath{-}1.6 & 5.1 & 28.8 \\
+Four-class portfolio, equal weight & 0.44 & 0.54 & 0.92 & 0.01 & 1.9 & 4.3 & 16.7 \\
+Four-class portfolio, inverse volatility & 0.24 & 0.57 & 0.67 & \ensuremath{-}0.31 & 0.8 & 3.3 & 14.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Equal weight: the five signals are combined with equal weights; inverse volatility: with weights proportional to the inverse of each signal sleeve's trailing 63-day volatility. The four-class portfolio combines the four asset classes with the same weighting. Maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\subsection*{3.1\quad Energy}
+\addcontentsline{toc}{subsection}{\protect\numberline{3.1}Energy}
+
+\textit{Energy is the only asset class in which the signals earn a persistent premium.} Its portfolio has an IR of 0.83 from January 2012 to September 2026 and is positive in each of the three sub-periods. The return comes from Momentum, Carry and Carry-Momentum, which are profitable in all five contracts, with Carry-Momentum the strongest of the three (\hyperref[fig:3.3]{Figure 3.3}). All three read the same underlying information. Oil supply and demand adjust slowly, so imbalances in inventories persist and appear as trends in prices and in the slope of the futures curve. The three signals are therefore positively correlated, and Momentum and Carry behave much like a single position (\hyperref[tab:3.2]{Table 3.2}). Value, a bet that prices return to their five-year average, loses in four of the five contracts, since prices in so inelastic a market can stay away from any estimate of fair value for years. Value is, however, negatively correlated with Momentum and Carry, and the five-signal portfolio performs better with it than without it.
+
+
+\begin{itemize}
+
+\item The premium is not confined to one contract. WTI, Brent, Heating Oil and RBOB each contribute between 19\% and 32\% of the portfolio's return, and each remains profitable when its best calendar year is excluded (\hyperref[tab:A.3]{Appendix Table A.3}).
+
+\item US Natural Gas is the exception. Section 4.2 explains why (\hyperref[tab:A.5]{Appendix Table A.5}).
+
+\item Skewness is profitable in each of the four oil contracts over the full sample, but only after 2016 (\hyperref[tab:A.5]{Appendix Table A.5}).
+
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:3.3}
+\includegraphics[width=0.84\textwidth]{figs/fig_3_3.png}
+\caption*{\textbf{Figure 3.3.} Information ratio by signal and asset class, 2012–2026, before costs}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:3.2}
+\caption*{\textbf{Table 3.2.} Correlation of the daily returns of the five signals, Energy, 2012–2026, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+ & \textbf{Momentum} & \textbf{Carry} & \textbf{Carry-Momentum} & \textbf{Value} & \textbf{Skewness} \\
+\midrule
+Momentum & 1.00 & 0.67 & 0.58 & \ensuremath{-}0.50 & \ensuremath{-}0.15 \\
+Carry & 0.67 & 1.00 & 0.49 & \ensuremath{-}0.51 & \ensuremath{-}0.03 \\
+Carry-Momentum & 0.58 & 0.49 & 1.00 & \ensuremath{-}0.31 & \ensuremath{-}0.13 \\
+Value & \ensuremath{-}0.50 & \ensuremath{-}0.51 & \ensuremath{-}0.31 & 1.00 & \ensuremath{-}0.15 \\
+Skewness & \ensuremath{-}0.15 & \ensuremath{-}0.03 & \ensuremath{-}0.13 & \ensuremath{-}0.15 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Each signal is the equal-weight combination of its five products (WTI, Brent, RBOB, Heating Oil, US Natural Gas).\end{minipage}
+\end{table}
+
+\subsection*{3.2\quad Base Metals}
+\addcontentsline{toc}{subsection}{\protect\numberline{3.2}Base Metals}
+
+\textit{Base metals carry a single premium, and it belongs to Value, the signal that fails in energy.} Like oil, the industrial metals are traded on deep exchange curves, yet the signals behave in the opposite way. Value is profitable in all four metals (\hyperref[tab:A.6]{Appendix Table A.6}). This is consistent with a faster supply response in industrial metals than in oil: high prices may bring idle smelting capacity and scrap back to the market and low prices may push high-cost producers to curtail output, which would explain why prices that move far from their five-year average have tended to revert. We do not test this explanation. The same mean reversion works against Momentum, which loses in three of the four metals. Carry and Carry-Momentum add little, because the LME curves sat in contango on most days and seldom signaled scarcity. With one signal in five earning a premium, equal weighting dilutes Value, and the portfolio ends close to zero.
+
+
+\begin{itemize}
+
+\item Aluminum is the strongest metal at the portfolio level, and Lead offsets most of its contribution (\hyperref[tab:A.3]{Appendix Table A.3}).
+
+\item Lead has the most consistent Value result of the four metals, yet its five-signal portfolio loses because Momentum, Carry and Carry-Momentum all lose.
+
+\end{itemize}
+
+\subsection*{3.3\quad Precious Metals}
+\addcontentsline{toc}{subsection}{\protect\numberline{3.3}Precious Metals}
+
+\textit{Precious metals show no premium.} Their prices move mainly for reasons other than a shortage of stored metal. Gold is held mainly as a financial asset, and its price responds to interest rates, the dollar and central-bank buying (World Gold Council, 2026). The curves show the same: gold and silver were in contango on essentially every day of the sample (\hyperref[tab:A.3]{Appendix Table A.3}). The portfolio of the four metals loses over the full sample and in two of the three sub-periods (\hyperref[tab:3.1]{Table 3.1}). Momentum, Carry, Carry-Momentum and Value all lose, and only Skewness earns a small return (\hyperref[tab:A.1]{Appendix Table A.1}), which disappears once each metal's best year is excluded.
+
+
+\begin{itemize}
+
+\item Gold's signals lost in 2017 to 2021 and earned in 2022 to 2026, when its price rose about 2.3 times, a result that reflects a single rally rather than a premium (\hyperref[fig:A.2]{Appendix Figure A.2}).
+
+\item Palladium is the weakest metal. Its curve was in contango on only 19\% of days in 2017 to 2021, and its signals still lost (\hyperref[tab:A.3]{Appendix Table A.3} and \hyperref[tab:A.9]{Table A.9}).
+
+\end{itemize}
+
+\subsection*{3.4\quad Agriculture}
+\addcontentsline{toc}{subsection}{\protect\numberline{3.4}Agriculture}
+
+\textit{Agriculture shows no premium either.} Crop prices are governed by weather and the annual harvest, and a supply shock is often absorbed by the next harvest, which denies Momentum, Carry and Carry-Momentum the persistence they need. Live Cattle is livestock and follows feedlot placements and a herd cycle of about ten years (Williams et al., 2025), yet its signals also lose, so a long cycle does not by itself produce a premium. The portfolio of the six products loses over the full sample and in two of the three sub-periods (\hyperref[tab:3.1]{Table 3.1}). Every signal except Skewness loses (\hyperref[tab:A.1]{Appendix Table A.1}), and Coffee is the only product whose five-signal portfolio is positive, and only just (\hyperref[tab:A.2]{Appendix Table A.2}).
+
+
+\begin{itemize}
+
+\item Live Cattle is the weakest of the 19 products, with negative performance in every sub-period (\hyperref[tab:A.8]{Appendix Table A.8}).
+
+\item Coffee is the only agricultural product in which Momentum, Carry and Carry-Momentum are all profitable (\hyperref[tab:A.8]{Appendix Table A.8}). One possible reason is that coffee is a tree crop: frost or drought in Brazil, its largest producer, damages the trees and not only one harvest, so a shortage can last several seasons. The evidence does not support this, however. The gains came in 2012 to 2021. After the Brazilian drought and frost of 2021 (International Coffee Organization, 2021) the curve moved into backwardation and the front-month price reached USD 4.39 per pound in February 2025, the highest in our sample, yet Carry and Carry-Momentum lost in 2022 to 2026, exactly when the shortage persisted (\hyperref[tab:A.8]{Appendix Table A.8} and \hyperref[tab:A.9]{Table A.9}). Without its best year, 2012, the five-signal portfolio is negative (\hyperref[tab:A.3]{Appendix Table A.3}).
+
+\end{itemize}
+
+\subsection*{3.5\quad The Four-Class Portfolio}
+\addcontentsline{toc}{subsection}{\protect\numberline{3.5}The Four-Class Portfolio}
+
+\textit{Diversification across the four asset classes reduces risk but not the dependence on energy.} Because the four portfolios are nearly uncorrelated (\hyperref[tab:3.3]{Table 3.3}), the combined portfolio runs at a volatility of 4.3\% a year against 11.8\% for energy alone, yet its IR is also lower, 0.44 against 0.83. Energy accounts for about 127\% of the combined portfolio's cumulative return (\hyperref[tab:A.4]{Appendix Table A.4}), while precious metals and agriculture subtract from it. What the four-asset-class portfolio earns is, in effect, an energy premium. Section 4 asks why.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:3.3}
+\caption*{\textbf{Table 3.3.} Correlation of the daily returns of the four asset-class portfolios, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+ & \textbf{Energy} & \textbf{Base Metals} & \textbf{Precious Metals} & \textbf{Agriculture} \\
+\midrule
+Energy & 1.00 & 0.06 & 0.03 & 0.04 \\
+Base Metals & 0.06 & 1.00 & 0.12 & 0.03 \\
+Precious Metals & 0.03 & 0.12 & 1.00 & 0.04 \\
+Agriculture & 0.04 & 0.03 & 0.04 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section*{4.\quad Why Energy? Storage and the Information in the Curve}
+\addcontentsline{toc}{section}{\protect\numberline{4.}Why Energy? Storage and the Information in the Curve}
+
+The difference between energy and the other classes must lie in the markets themselves, and the feature that most clearly separates them is the cost of storing the physical good.
+
+
+\subsection*{4.1\quad Storage and the Futures Curve}
+\addcontentsline{toc}{subsection}{\protect\numberline{4.1}Storage and the Futures Curve}
+
+\textit{The signals pay where the futures curve carries information about inventories, and how much it carries depends on how costly the good is to store.}\footnote{Gorton et al. (2013) show that the convenience yield is a decreasing, nonlinear function of inventories and that the futures basis and past returns reflect the state of inventories.} The theory of storage (Section 1.1) has two extremes, known as a stock-out, when inventories run out and the price can rise without limit, and tank tops, when storage is full and the price can collapse (Bouchouev, 2026, pp. 3–4). Between these boundaries storage absorbs shocks and the curve says little; close to them it becomes informative. Carry, Carry-Momentum and Momentum are built to read the market close to these limits, where an imbalance in inventories persists and the price trends (Bouchouev, 2023, pp. 87–88 and 97–98).
+
+
+\subsection*{4.2\quad What the Curves Show}
+\addcontentsline{toc}{subsection}{\protect\numberline{4.2}What the Curves Show}
+
+\textit{Storage binds more often in energy than in metals or agriculture.} Metals and agricultural goods are easier to store than energy products, which is why early research on storage concentrated on stock-outs, whereas in energy limited capacity in tanks, pipelines and caverns also makes inventories hard to carry when supply is excessive (Bouchouev, 2026, pp. 3–4). The curves bear this out (\hyperref[fig:4.1]{Figure 4.1}). The oil curves were in backwardation on most days of the sample, the profile of a market whose stocks run short from time to time. Gold, silver and platinum were in contango on essentially every day, as expected of metals held largely as financial assets, whose curves price the cost of financing the stock rather than its scarcity. The industrial metals sit in between, closer to the precious metals than to oil (\hyperref[tab:A.9]{Appendix Table A.9}).
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:4.1}
+\includegraphics[width=0.73\textwidth]{figs/fig_4_1.png}
+\caption*{\textbf{Figure 4.1.} Share of days in contango (nearest contract below the contract about a year out) by product, 2012–2026}
+\end{figure}
+
+Our argument is that the signals earn in markets whose inventories often reach one of the two limits of Section 4.1, because only near those limits does the curve carry information. Scarcity shows on the curve as backwardation, so \hyperref[fig:4.2]{Figure 4.2} tests the argument on that side. It plots the information ratio of each product’s five-signal portfolio against the share of days on which its curve was in backwardation, the complement of \hyperref[fig:4.1]{Figure 4.1}. The oil contracts, Propane, Butane and Natural Gasoline were backwardated on 60\% to 82\% of days and have ratios between 0.6 and 1.2, while gold, silver and platinum, backwardated on almost no days, have ratios close to zero. Among metals and agriculture alone there is no such pattern: none was backwardated on more than 60\% of days, and their ratios show no relation to the share. The relation therefore separates energy from the other classes. The other limit, a glut that fills storage, shows in time rather than across products (Section 5.1).
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:4.2}
+\includegraphics[width=0.76\textwidth]{figs/fig_4_2.png}
+\caption*{\textbf{Figure 4.2.} Information ratio of the five-signal portfolio against the share of days in backwardation, 27 products, 2012–2026, before costs}
+\end{figure}
+
+\textit{The share of backwardation days does not explain every product.}
+
+
+\begin{itemize}
+
+\item US Natural Gas was in contango on about 70\% of days, far more often than the oil contracts, and it is the only energy contract in Section 3 that earns no premium. TTF and UK Gas were in contango on 57\% and 67\% of days and still earn ratios of 0.84 and 0.55 (\hyperref[tab:B.3]{Appendix Table B.3}), mostly on short positions (\hyperref[tab:B.18]{Appendix Table B.18}).
+
+\item Soybean and Live Cattle were in contango on 44\% and 50\% of days and still earn nothing. For Soybean and the other crops, backwardation is consistent with the harvest cycle, which repairs a shortage within a season. Live Cattle, which is livestock, is discussed in Section 3.4.
+
+\end{itemize}
+
+\textit{A curve in contango does not by itself rule out a premium, since a short position collects the roll as a deferred contract converges on the nearer one.} Three facts qualify this. First, Carry is relative: it compares each curve with its own past year, so it was long on 39\% to 60\% of days in every classical product, including gold, where the curve was in contango on all but one day. Second, where the short side pays, the signals show it: US Natural Gas’s Carry and Carry-Momentum earn 2.96 and 3.10 in summed log return on short positions and lose 1.00 and 0.87 on long ones (\hyperref[tab:B.5]{Appendix Table B.5}), yet the contract’s five-signal IR is only 0.03. Third, gold and silver offer little to collect: the slope of the long pair has a standard deviation of 1.8\% and 1.7\%, against 9.7\% to 12.4\% for the oil contracts, and a passive long position in gold earned 4.7\% a year despite the contango, so a short position collecting the roll would have lost (\hyperref[tab:A.10]{Appendix Table A.10}).
+
+
+\subsection*{4.3\quad Value and the Practitioners' View}
+\addcontentsline{toc}{subsection}{\protect\numberline{4.3}Value and the Practitioners' View}
+
+\textit{Practitioners observe the same concentration in energy.} This is the statement of Bouchouev (2023, p. 86) that Section 3 quantifies. Value fits the same explanation: in energy a futures position that bets on reversion has to bear the carry of the curve, whereas in base metals (Section 3.2) it is the one signal that pays.
+
+
+\subsection*{4.4\quad Summary}
+\addcontentsline{toc}{subsection}{\protect\numberline{4.4}Summary}
+
+\textit{The oil curves were backwardated on 60\% to 80\% of the days in the sample, the gold, silver and platinum curves were in contango almost every day, and base metals and agriculture fell in between (\hyperref[fig:4.1]{Figure 4.1}).} The premium follows the same order, and \hyperref[fig:4.2]{Figure 4.2} shows the link product by product, most clearly within energy. If storage drives the premium, energy markets that store their product in different ways, at different costs and in different seasons, should also earn different premia. Section 5 tests this on three energy sub-sectors.
+
+
+\section*{5.\quad Three Energy Sub-sectors}
+\addcontentsline{toc}{section}{\protect\numberline{5.}Three Energy Sub-sectors}
+
+Energy is not one storage market. We therefore split it into three sub-sectors. Petroleum holds WTI, Brent, RBOB, Heating Oil and Gasoil; Gas and Emissions holds US Natural Gas, the European gas benchmarks TTF and UK Gas, and EUA carbon allowances; and NGL holds Ethane, Propane, Butane and Natural Gasoline. Each sub-sector is built as in Section 3.
+
+
+\textit{The premium is present in all three sub-sectors but differs in size and in reliability} (\hyperref[fig:5.1]{Figure 5.1}). NGL earns the largest premium, with an IR of 1.28, Petroleum the second largest, and Gas and Emissions the smallest, and all three are positive in every sub-period. The same signals carry the premium throughout. Momentum, Carry and Carry-Momentum, the three readings of inventories, are profitable in every sub-sector, Skewness adds a smaller premium, and Value earns little or nothing (\hyperref[fig:5.2]{Figure 5.2} and \hyperref[fig:B.1]{Appendix Figure B.1}). What differs is the storage market beneath the signals.
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:5.1}
+\includegraphics[width=0.81\textwidth]{figs/fig_5_1.png}
+\caption*{\textbf{Figure 5.1.} Information ratio of the three energy sub-sectors, full sample and sub-periods, before costs}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:5.2}
+\includegraphics[width=0.84\textwidth]{figs/fig_5_2.png}
+\caption*{\textbf{Figure 5.2.} Information ratio by signal and energy sub-sector, 2012–2026, before costs}
+\end{figure}
+
+\subsection*{5.1\quad Petroleum}
+\addcontentsline{toc}{subsection}{\protect\numberline{5.1}Petroleum}
+
+\textit{Petroleum earns a steady premium, and its storage signals earn most when the market is oversupplied.} Crude oil and its products are stored in tanks and traded worldwide, so a surplus in one region can be absorbed by storage, at a cost that the futures curve displays as contango. The Petroleum portfolio has an IR of 1.00, is positive in 12 of the 15 calendar years and remains profitable without its best year, 2020 (\hyperref[tab:B.10]{Appendix Table B.10}). Every product contributes, each supplying between about 14\% and 25\% of the sub-sector's return (\hyperref[tab:B.4]{Appendix Table B.4}), yet the premium is earned unevenly over time: the three best years account for about 75\% of the cumulative return.
+
+
+\textit{The storage signals earn several times more on contango days than on backwardation days} (\hyperref[fig:5.3]{Figure 5.3}), although the petroleum curves were in contango on only 20\% to 40\% of the days in the sample. Contango typically indicates a market in which inventories are building and their holders sell futures to hedge them. On those days the three storage signals are more often short than long, which is consistent with a premium paid by inventory hedgers to the traders who take the other side. Value earns little in backwardation and loses heavily in contango, but it moves against Momentum and Carry and so still improves the portfolio. Skewness, which reads the shape of the return distribution rather than the curve, earns its premium in backwardation instead (\hyperref[tab:B.6]{Appendix Table B.6}). Two oversupplied periods, 2014 to 2016 and 2020, account for about 66\% of the contango days and for almost 90\% of what Momentum, Carry and Carry-Momentum earned on them; in both, storage approached the tank-top limit of Section 4.1. For the five-signal portfolio, backwardation days still contribute more in total, a summed log return of 1.06 against 0.76.
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:5.3}
+\includegraphics[width=0.81\textwidth]{figs/fig_5_3.png}
+\caption*{\textbf{Figure 5.3.} Petroleum: annualized log return of each signal on backwardation and contango days (F1 against F13), mean of the five products, 2012–2026, before costs}
+\end{figure}
+
+\begin{itemize}
+
+\item Gasoil has the strongest five-signal portfolio of the sub-sector, and WTI Carry-Momentum is its strongest single strategy (\hyperref[tab:B.14]{Appendix Table B.14}).
+
+\item In the refined products, RBOB, Heating Oil and Gasoil, the storage signals earn mainly on long positions; in crude oil they earn on both sides of the market (\hyperref[tab:B.5]{Appendix Table B.5}). The same holds for the five-signal portfolio of each product (\hyperref[tab:B.18]{Appendix Table B.18}). In RBOB, Heating Oil and Gasoil the long side earns 1.20 to 1.80 in summed log return and the short side 0.10 to 0.51, while WTI earns 0.95 long and 1.24 short and Brent 1.02 and 0.71. Across the five Petroleum products long positions earn 1.26 on average and short positions 0.56.
+
+\item Seasonality belongs to the refined products: the RBOB curve moves from contango in winter to backwardation in summer, while the crude curves show little seasonal pattern (\hyperref[tab:B.7]{Appendix Table B.7}).
+
+\end{itemize}
+
+\subsection*{5.2\quad Gas and Emissions}
+\addcontentsline{toc}{subsection}{\protect\numberline{5.2}Gas and Emissions}
+
+\textit{Gas and Emissions earns the smallest premium, and earns it in Europe and mostly in one period.} Natural gas is injected into regional storage in summer and withdrawn in winter, and the gas curves follow that cycle (\hyperref[fig:5.4]{Figure 5.4}, upper left panel). The front spread is backwardated in winter and reaches its deepest contango in September and October, at the end of the injection season, most of all in UK Gas. The sub-sector has an IR of 0.59, the lowest of the three, and TTF and UK Gas generate nearly all of its return; TTF was profitable in 13 of the 15 calendar years, while UK Gas tracked it until 2022 and has faded since (\hyperref[fig:B.2]{Appendix Figure B.2} and \hyperref[tab:B.4]{Table B.4}). The years of the European gas crisis, 2021 and 2022, account for 59\% of the cumulative return (\hyperref[tab:B.10]{Appendix Table B.10}), and without 2021 the IR falls to 0.36, against 0.76 for Petroleum and 1.18 for NGL without their best years.
+
+
+\textit{A seasonal storage cycle does not by itself imply a premium.} US Natural Gas has one of the strongest seasonal cycles in the data and earns nothing. The European advantage rests on the curve signals in TTF and on Momentum and Skewness in both European markets; TTF and UK Gas are the only products of the study in which Skewness is profitable in every sub-period (\hyperref[tab:B.15]{Appendix Table B.15}). EUA, a carbon allowance with no physical storage cycle, sits in a small and almost constant contango throughout the year and earns no premium. Value loses here as well and, unlike in Petroleum and NGL, lowers the performance of the portfolio. The split by long and short days points the same way. The four Gas and Emissions products earn 1.51 on average on short days and lose 0.17 on long days, with TTF at 2.50 against 0.89, while UK Gas earned 2.98 on short days and lost on long days (\hyperref[tab:B.18]{Appendix Table B.18}).
+
+
+\subsection*{5.3\quad Natural Gas Liquids}
+\addcontentsline{toc}{subsection}{\protect\numberline{5.3}Natural Gas Liquids}
+
+\textit{NGL earns the largest and most evenly spread premium, and two of its products follow a clear seasonal storage cycle.} Natural Gas Liquids are priced between gas and oil. Ethane is priced with natural gas and Natural Gasoline with crude oil, while Propane and Butane, used for heating and as petrochemical feedstock, are built up in summer and drawn from storage in winter. Their curves follow that cycle closely, backwardated in winter and in contango in summer; Ethane follows a weaker version of it, and Natural Gasoline hardly moves with the season (\hyperref[fig:5.4]{Figure 5.4}, lower left panel). Returns do not follow this cycle, however. NGL earned 48\% of its return from November to March, close to the 42\% share of those five months in the year (\hyperref[fig:5.4]{Figure 5.4}, right panels), so the seasonal pattern of the curves does not explain the premium. The NGL portfolio depends least on any single year: its three best years account for only about 52\% of the cumulative return (\hyperref[tab:B.10]{Appendix Table B.10}).
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:5.4}
+\includegraphics[width=0.79\textwidth]{figs/fig_5_4.png}
+\caption*{\textbf{Figure 5.4.} The storage cycle and the returns, 2012–2026. Upper panels: Gas and Emissions; lower panels: NGL. Left: mean slope of the front of the curve by calendar month, gas ln(F1/F2), NGL ln(F2/F4), where F2 is the first tradable NGL swap (positive values are backwardation). Right: summed log return of the sub-sector’s five-signal portfolio earned in each calendar month over the sample; November to March is shaded}
+\end{figure}
+
+\textit{The curve signals carry the NGL premium.} Momentum, Carry and Carry-Momentum are profitable in all four products, and Carry is strongest in Propane and Butane (\hyperref[tab:B.16]{Appendix Table B.16}). Ethane's Carry and Carry-Momentum make money only on short positions (\hyperref[tab:B.5]{Appendix Table B.5}); in Natural Gasoline, which follows crude oil, Carry-Momentum is the only strong signal.
+
+
+\begin{itemize}
+
+\item Butane has the strongest five-signal portfolio of the study, and Propane, close behind, is the most consistent across sub-periods.
+
+\item After 2016 the Propane and Butane curves were mostly in backwardation, in contango on only 19\% and 10\% of days in 2017 to 2021, whereas the Ethane curve stayed in contango on about 60\% of days (\hyperref[tab:B.17]{Appendix Table B.17}).
+
+\end{itemize}
+
+\subsection*{5.4\quad The Energy Portfolio}
+\addcontentsline{toc}{subsection}{\protect\numberline{5.4}The Energy Portfolio}
+
+\textit{The three sub-sectors respond to different storage cycles, and their returns are only partly related} (\hyperref[fig:5.5]{Figure 5.5}). Petroleum and NGL are moderately correlated, as Propane, Butane and Natural Gasoline are priced partly off crude oil, while Gas and Emissions is close to independent of both. The pattern repeats within the sub-sectors. Petroleum is in effect one position held through five contracts, with WTI and Brent the closest pair; Gas and Emissions is European gas, where TTF and UK Gas move together, plus two markets almost unrelated to anything else, US Natural Gas and EUA; and in NGL, Propane and Butane move together while Ethane is almost independent of oil (\hyperref[tab:B.9]{Appendix Table B.9}).
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:5.5}
+\includegraphics[width=0.46\textwidth]{figs/fig_5_5.png}
+\caption*{\textbf{Figure 5.5.} Correlation of the daily returns of the three energy sub-sector portfolios, 2012–2026, before costs}
+\end{figure}
+
+\textit{Combining the sub-sectors increases the information ratio and lowers volatility} (\hyperref[fig:5.6]{Figure 5.6} and \hyperref[tab:5.1]{Table 5.1}). The portfolio of all three sub-sectors has an IR of 1.32 at a volatility of 9.6\%, the lowest in \hyperref[tab:5.1]{Table 5.1}, and it remains profitable, with an IR of 1.10, without its best year. Each sub-sector supplies a comparable share of the return, 35\% from Petroleum, 26\% from Gas and Emissions and 40\% from NGL (\hyperref[tab:B.13]{Appendix Table B.13}), so that even the weakest sub-sector adds value through its low correlation with the other two. Petroleum combined with Gas and Emissions, the portfolio that leads at large sizes in Section 6, has an IR of 1.03.
+
+
+\begin{itemize}
+
+\item Weighting the sub-sectors by inverse volatility instead of equally gives almost the same result (\hyperref[tab:B.1]{Appendix Table B.1}).
+
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:5.6}
+\includegraphics[width=0.81\textwidth]{figs/fig_5_6.png}
+\caption*{\textbf{Figure 5.6.} Value of USD 100 invested in each energy sub-sector and in the portfolio of all three, before costs (log scale)}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:5.1}
+\caption*{\textbf{Table 5.1.} Energy sub-sectors and their combinations, before costs, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Portfolio} & \textbf{Information ratio} & \textbf{Return, \% a year} & \textbf{Volatility, \% a year} \\
+\midrule
+Petroleum & 1.00 & 13.2 & 13.1 \\
+Gas and Emissions & 0.59 & 9.6 & 16.4 \\
+NGL & 1.28 & 15.1 & 11.8 \\
+Petroleum + Gas and Emissions & 1.03 & 11.5 & 11.1 \\
+All three sub-sectors & 1.32 & 12.7 & 9.6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: equal weight across signals, products and sub-sectors; annualized as in Section 2. Volatility is well below that of an outright oil position mainly because the five signals are almost uncorrelated with one another. A single Petroleum contract held long had a volatility of 34\% to 43\% a year over 2012 to 2026 (30\% to 33\% in the median calendar year). Averaging the five signals brings the volatility of one product’s portfolio down to 15\% to 18\%. Averaging over the five products lowers it further, to 13\%, because their portfolios have an average correlation of 0.52, against 0.78 for the passive contracts.\end{minipage}
+\end{table}
+
+\subsection*{5.5\quad Not a Long Position in Energy}
+\addcontentsline{toc}{subsection}{\protect\numberline{5.5}Not a Long Position in Energy}
+
+\textit{The energy portfolio is not a disguised long position in energy.} We compare it with a passive portfolio that holds the same thirteen contracts long, built from the same continuous series and combined in the same two stages. The two are only weakly related. Their monthly correlation is about 0.2, the sensitivity of the energy portfolio to the passive portfolio is below 0.1, and passive exposure explains about 5\% of its variance; the same holds for each sub-sector on its own (\hyperref[tab:B.11]{Appendix Table B.11}). Over the sample the passive portfolio lost money, while the energy portfolio earned its premium.
+
+
+\textit{The relation looks convex: the portfolio gains in large moves in either direction.} In the passive portfolio's worst tenth of months the energy portfolio gained on average, in its best tenth it gained more, and in the months between it earned little. Signals that follow persistent trends in inventories and prices should have this profile. The energy portfolio gained about 11\% in the oil collapse of 2014–2016, when the passive portfolio lost about 63\% of its value, and about 25\% in the COVID crash of early 2020, when the passive portfolio lost about 49\%. It also gained in the decline of 2022–2023, and it captured about 32\% of the rally of 2021–2022 (\hyperref[tab:B.12]{Appendix Table B.12}).
+
+
+\subsection*{5.6\quad Summary}
+\addcontentsline{toc}{subsection}{\protect\numberline{5.6}Summary}
+
+\textit{The energy premium is broad but not uniform.} NGL, which earns the largest premium, is nonetheless the thinnest of the three markets. Its four swaps trade a small fraction of the volume of the oil contracts, and Carry-Momentum, among its strongest signals, is also the signal that trades most, changing position about one and a half to two times as often as Momentum or Carry (\hyperref[tab:B.8]{Appendix Table B.8}). Section 6 measures what this costs.
+
+
+\section*{6.\quad Liquidity, Transaction Costs and Portfolio Capacity}
+\addcontentsline{toc}{section}{\protect\numberline{6.}Liquidity, Transaction Costs and Portfolio Capacity}
+
+\textit{The energy premium is largest where the market is thinnest, so the question that matters to an investor is not whether the premium exists but how much capital it can carry.} \hyperref[fig:6.1]{Figure 6.1} sets the information ratio of each energy product before costs against the liquidity of its market. The relation runs against the investor. The two highest ratios belong to Butane and Propane, and both trade in markets thinner than any petroleum or gas contract. Sections 3 to 5 treated every contract as if it could be traded in any size at no cost, an assumption that flatters exactly these markets. We therefore measure liquidity, add costs in two layers, a flat cost charged on every trade and a market-impact penalty charged only on trades that are large relative to the market, and ask how much of each premium survives at a given amount of capital.
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:6.1}
+\includegraphics[width=0.81\textwidth]{figs/fig_6_1.png}
+\caption*{\textbf{Figure 6.1.} Information ratio before costs against market liquidity, energy products, 2012–2026 (liquidity of Calendar 2025)}
+\end{figure}
+
+\subsection*{6.1\quad The Liquidity Metric}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.1}The Liquidity Metric}
+
+\textit{We measure liquidity as the time a market needs to absorb a fixed amount of risk.} Contract volumes cannot be compared across commodities, since contracts differ in size, price and volatility, so we convert each market's volume into the risk it turns over in a day. For every product we use the 12-month strip in Calendar 2025. With m the contract multiplier in units per contract, p the average 2025 price per unit and \ensuremath{\sigma_{25}} the standard deviation of daily log returns in 2025, the value the market trades in a day, the risk it trades in a day and the liquidity metric are
+\begin{equation}
+V = \mathrm{ADV} \times m \times p \tag{13}
+\end{equation}
+\begin{equation}
+x = V \times \sigma_{25} \tag{14}
+\end{equation}
+\begin{equation}
+L = K / x \tag{15}
+\end{equation}
+\noindent where ADV is the average number of contracts traded per day across the strip and K = USD 1 million is a fixed amount of daily risk, that is, a position whose one-standard-deviation daily move is USD 1 million, the same for every product. L is the number of days of the market's whole risk turnover needed to trade that position, so a lower value means a deeper market; because K scales every product alike, the ranking does not depend on it. The two measures serve different purposes. L ranks markets by the risk they turn over, so that calm and volatile markets are compared on the same basis, and it is the measure shown in \hyperref[fig:6.1]{Figure 6.1}. The penalty compares the value of each trade with V, and volatility enters it separately, through \ensuremath{\sigma_{i}}(t) in equation (20). In terms of the inputs, the metric is
+\begin{equation}
+L = \frac{K}{\mathrm{ADV} \times m \times p \times \sigma_{25}} \tag{16}
+\end{equation}
+
+\textit{The energy markets differ in depth by more than three orders of magnitude.} WTI and Brent trade tens of billions of dollars a day and need about a thousandth of a day to absorb USD 1 million of risk, and the other petroleum contracts and US Natural Gas are close behind. European gas and EUA sit in the middle. The four NGL swaps are the thinnest markets in the energy portfolio even with CME and ICE volume combined: Propane trades about USD 600 million a day, Butane about USD 200 million, and Ethane and Natural Gasoline about USD 50 million each. The inputs for every product are in \hyperref[tab:C.1]{Appendix Table C.1}.
+
+
+\subsection*{6.2\quad Transaction Costs and the Market-Impact Penalty}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.2}Transaction Costs and the Market-Impact Penalty}
+
+\textit{Every trade pays a flat cost; only a large trade also pays for its impact.} The flat cost is 5 basis points per round trip, so that a flat cost k of 2.5 basis points (half the round trip) of the value traded is charged each time a position changes, and a position held through a roll is charged once more. The penalty depends on the size of the trade relative to the market. Both costs are charged on a product's net trade: if one signal buys a unit while another sells a unit of the same contract, nothing reaches the market.
+
+
+A portfolio of capital C allocates a share w\ensuremath{_{i}} of its capital to product i, with equal shares across sub-sectors and across the products of a sub-sector, and splits each allocation equally across the five signals. One unit of a signal's position therefore corresponds to a notional of
+\begin{equation}
+N_i = C \times w_i / 5 \tag{17}
+\end{equation}
+
+On day t the five signals of a product hold a net position S\ensuremath{_{i}}(t), the sum of their positions in units. With u\ensuremath{_{i}}(t) = |S\ensuremath{_{i}}(t) \ensuremath{-} S\ensuremath{_{i}}(t\ensuremath{-}1)| units traded, plus the net position rolled on a roll day, the traded value and its share of the day's market, the participation, are
+\begin{equation}
+Q_i(t) = u_i(t) \times N_i \tag{18}
+\end{equation}
+\begin{equation}
+\Phi_i(t) = \min\bigl(Q_i(t) / V_i,\ 1\bigr) \tag{19}
+\end{equation}
+
+A trade below a threshold \ensuremath{\Phi_{0}} = 10\% of a day's volume pays the flat cost alone. Above the threshold an extra cost is charged on the excess participation E\ensuremath{_{i}}(t) = max(\ensuremath{\Phi_{i}}(t) \ensuremath{-} \ensuremath{\Phi_{0}}, 0):
+\begin{equation}
+I_i(t) = Q_i(t) \times Y \times \sigma_i(t) \times \sqrt{E_i(t)} \tag{20}
+\end{equation}
+
+Here \ensuremath{\sigma_{i}}(t) is the standard deviation of the product's daily log returns over the 63 days ending on day t\ensuremath{-}1 and Y is the impact coefficient, set to 1 in the main specification and lowered to 0.5 in Section 6.6 to test how much the results depend on it. The net daily return of a portfolio is then
+\begin{equation}
+r_p(t) = r_{p,\mathrm{gross}}(t) - \frac{1}{C} \sum_i \bigl[k \times Q_i(t) + I_i(t)\bigr] \tag{21}
+\end{equation}
+
+The penalty is zero up to the threshold and starts from zero there without a jump, because only the excess is charged. It rises with the capital of the portfolio and falls with the volume of the market. One assumption matters throughout: each day's trade is completed within that day, against the volume of the 12-month strip. \hyperref[tab:6.1]{Table 6.1} lists the symbols.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:6.1}
+\caption*{\textbf{Table 6.1.} Symbols used in Section 6}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+x, L, K & Daily risk traded by the market, liquidity metric (days), USD 1 million of daily risk \\
+V; ADV, m, p, \ensuremath{\sigma_{25}} & Daily traded value of the 12-month strip (USD); average daily contracts, multiplier, price per unit, 2025 daily volatility \\
+C, w\ensuremath{_{i}}, N\ensuremath{_{i}} & Capital of the portfolio, share of capital in product i, notional of one unit of one signal's position (C \ensuremath{\times} w\ensuremath{_{i}} / 5) \\
+S\ensuremath{_{i}}(t), u\ensuremath{_{i}}(t), Q\ensuremath{_{i}}(t) & Net position of the five signals (units), units traded on day t, value traded on day t (USD) \\
+\ensuremath{\Phi_{i}}(t), \ensuremath{\Phi_{0}}, E\ensuremath{_{i}}(t) & Participation (capped at 1), threshold (10\%), excess participation max(\ensuremath{\Phi_{i}}(t) \ensuremath{-} \ensuremath{\Phi_{0}}, 0) \\
+\ensuremath{\sigma_{i}}(t), Y, I\ensuremath{_{i}}(t) & Daily volatility over the 63 days to t\ensuremath{-}1, impact coefficient (1), market-impact penalty (USD) \\
+k, r\ensuremath{_{p}}(t) & Flat cost per unit of value traded (2.5 basis points), net daily log return of portfolio p \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{6.3\quad Why a Square Root and a Threshold}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.3}Why a Square Root and a Threshold}
+
+\textit{The price impact of a large order grows roughly with the square root of its size.} Tóth et al. (2011) write the impact of an order of value Q as Y \ensuremath{\times} \ensuremath{\sigma} \ensuremath{\times} \ensuremath{\surd}(Q / V), with \ensuremath{\sigma} the daily volatility and Y a constant of order one, and report from nearly 500,000 trades in futures markets an exponent of about 0.5 for contracts with a small tick and 0.6 for those with a large tick. Sato and Kanazawa (2025) find an exponent of one half in a complete record of trading on the Tokyo Stock Exchange, and other studies report exponents between about 0.4 and 0.7 (Loeb, 1983; Grinold and Kahn, 2000; Bouchaud et al., 2018)\footnote{Almgren et al. (2005) estimate an exponent of 3/5 for equities.}. The square root is therefore a well-supported approximation rather than an exact constant.
+
+
+A simple picture explains the shape. Little can be traded close to the current price and more becomes available further from it. If the quantity offered at a distance D from the price rises in proportion to D, at a rate a, the total offered up to D is the area of a triangle, a \ensuremath{\times} D\ensuremath{^{2}} / 2. A buyer of Q must move the price until that area equals Q, so that D = \ensuremath{\surd}(2Q / a): an order four times as large moves the price only twice as far\footnote{Tóth et al. (2011) derive a V-shaped profile of latent supply and demand around the price from a model of order flow in which prices move close to a random walk.}. In cost terms, such an order pays twice as much per dollar and eight times as much in total. Total cost thus rises faster than the size of the trade, and this is what limits the capacity of a strategy.
+
+
+\textit{The threshold is a modeling convention, and a lenient one.} The square-root law has no free region and charges impact on every order, whereas our rule charges nothing beyond the flat cost below \ensuremath{\Phi_{0}}, on the assumption that an order of that size can be worked into the day's trading. At a daily volatility of 2\% the law puts the impact of an order equal to 1\% of the day's volume at 20 basis points, eight times the 2.5 basis points we charge (\hyperref[fig:6.2]{Figure 6.2}). We set the threshold at 10\% because it sits at the edge of the range in which the law has been measured: for US equity orders the square root describes impact between about 0.1\% and 10\% of daily volume (Bucci et al., 2019), and the futures sample of Tóth et al. (2011) reaches only a few percent. The penalty is therefore applied where the law is least tested, and we use it as one consistent rule for comparing portfolios rather than as a forecast of execution costs. Section 6.6 shows which conclusions survive other choices.
+
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:6.2}
+\includegraphics[width=0.79\textwidth]{figs/fig_6_2.png}
+\caption*{\textbf{Figure 6.2.} Cost per dollar traded as participation rises, daily volatility of 2\% and Y = 1 (the flat cost is paid in every case)}
+\end{figure}
+
+\subsection*{6.4\quad A Worked Example: Propane}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.4}A Worked Example: Propane}
+
+\textit{A trade that pays only the flat cost at one size can pay many times more at twice that size.} In an illustrative market that trades USD 100 million a day with a daily volatility of 2\%, a purchase of USD 10 million is 10\% of the day's volume and pays only the flat cost, USD 2,500. A purchase of USD 20 million is 10 percentage points above the threshold and pays an extra 2\% \ensuremath{\times} \ensuremath{\surd}0.10 = 0.63\% on the whole amount, about USD 126,000.
+
+
+Propane works the same way at a larger scale. On 8 November 2024, a day without a roll, Carry and Carry-Momentum both moved from short to long while the other three signals kept their positions, so the net position of the five signals rose from zero to four units. Propane's strip trades about USD 597 million a day. \hyperref[tab:6.2]{Table 6.2} follows these four units through each step in an NGL portfolio of four products in equal shares, at four sizes of portfolio. At USD 100 million and USD 250 million the trade stays below the threshold and pays only the flat cost. At USD 500 million it takes 16.8\% of the day's volume and the penalty is more than twenty times the flat cost. At USD 1 billion the participation doubles and the penalty rises almost fourfold, because the trade is larger and each dollar of it also costs more. The penalty therefore separates portfolios by size rather than by signal, and it falls on the days on which several signals change together.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:6.2}
+\caption*{\textbf{Table 6.2.} Propane, 8 November 2024: the same trade at four portfolio sizes}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Step} & \textbf{USD 100M} & \textbf{USD 250M} & \textbf{USD 500M} & \textbf{USD 1B} \\
+\midrule
+N = C \ensuremath{\times} w / 5 (USD m) & 5.00 & 12.50 & 25.00 & 50.00 \\
+Q = u \ensuremath{\times} N, with u = 4 (USD m) & 20 & 50 & 100 & 200 \\
+\ensuremath{\Phi} = Q / V & 3.4\% & 8.4\% & 16.8\% & 33.5\% \\
+E = max(\ensuremath{\Phi} \ensuremath{-} 10\%, 0) & 0.0\% & 0.0\% & 6.8\% & 23.5\% \\
+Extra rate \ensuremath{\sigma} \ensuremath{\times} \ensuremath{\surd}E, with \ensuremath{\sigma} = 2.16\% & 0.00\% & 0.00\% & 0.56\% & 1.05\% \\
+Penalty I (USD thousand) & 0 & 0 & 561 & 2,094 \\
+Flat cost, 2.5 bps of Q (USD thousand) & 5.0 & 12.5 & 25.0 & 50.0 \\
+Penalty, bps of the portfolio's capital & 0.0 & 0.0 & 11.2 & 20.9 \\
+Flat cost, bps of the portfolio's capital & 0.5 & 0.5 & 0.5 & 0.5 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: NGL portfolio of four products in equal shares (w = 25\%). V uses 2025 values: 19,181 contracts a day \ensuremath{\times} 42,000 gallons \ensuremath{\times} USD 0.740 a gallon. \ensuremath{\sigma} is measured over the 63 days to 7 November 2024.\end{minipage}
+\end{table}
+
+\subsection*{6.5\quad Results}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.5}Results}
+
+\textit{The flat cost trims every premium; the penalty reorders the portfolios} (\hyperref[tab:6.3]{Table 6.3} and \hyperref[fig:6.3]{Figure 6.3}). A flat cost of 5 basis points lowers the IR of each portfolio by less than 0.1 and leaves the ranking of Section 5 unchanged. The penalty does not touch Petroleum at any size tested and affects Gas and Emissions only at USD 1 billion, almost entirely through UK Gas, its thinnest market (\hyperref[tab:C.4]{Appendix Table C.4}). NGL, by contrast, retains little of its premium at a portfolio size of USD 100 million and none at USD 250 million. The best portfolio therefore depends on capital. At USD 100 million the portfolio of all three sub-sectors leads with an IR of 1.19; from USD 250 million Petroleum combined with Gas and Emissions leads with 0.97, ahead of the portfolio of all three sub-sectors at 0.90 and slightly ahead of Petroleum alone at 0.95.
+
+
+The ratios below zero in \hyperref[tab:6.3]{Table 6.3} come from the backtest's assumption that every change of position is completed within one day, whatever the size. They do not mean that the NGL premium disappears; a manager would trade more slowly or hold less. Flat costs of 10 and 20 basis points leave every energy portfolio with a premium and do not change the ranking (\hyperref[tab:C.3]{Appendix Table C.3}).
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:6.3}
+\caption*{\textbf{Table 6.3.} Information ratio of the energy portfolios by cost layer, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Portfolio} & \textbf{No cost} & \textbf{5 bps} & \textbf{Penalty, USD 100M} & \textbf{Penalty, USD 250M} & \textbf{Penalty, USD 500M} & \textbf{Penalty, USD 1B} \\
+\midrule
+Petroleum & 1.00 & 0.95 & 0.95 & 0.95 & 0.95 & 0.95 \\
+Gas and Emissions & 0.59 & 0.54 & 0.54 & 0.54 & 0.54 & 0.45 \\
+NGL & 1.28 & 1.22 & 0.22 & neg. & neg. & neg. \\
+Petroleum + Gas and Emissions & 1.03 & 0.97 & 0.97 & 0.97 & 0.97 & 0.96 \\
+All three sub-sectors & 1.32 & 1.25 & 1.19 & 0.90 & 0.60 & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: equal weight across signals, products and sub-sectors. The penalty columns include the flat cost of 5 basis points and use a participation threshold of 10\% and Y = 1; capital is that of the portfolio itself. “neg.”: information ratio below zero.\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:6.3}
+\includegraphics[width=0.81\textwidth]{figs/fig_6_3.png}
+\caption*{\textbf{Figure 6.3.} Information ratio against portfolio capital, flat cost of 5 basis points plus the market-impact penalty}
+\end{figure}
+
+\subsection*{6.6\quad How Robust Is the Ranking?}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.6}How Robust Is the Ranking?}
+
+\textit{Two conclusions hold under every variant of the penalty; the rest depend on its assumptions} (\hyperref[tab:6.4]{Table 6.4}). Of the three sub-sectors, Petroleum loses the least and NGL the most at every size, and from USD 500 million Petroleum combined with Gas and Emissions stays ahead of the portfolio of all three sub-sectors. Which of the two leads at USD 100 or 250 million changes with the threshold and the impact coefficient. A threshold of 20\% or an impact coefficient of one half keeps the portfolio of all three sub-sectors ahead up to USD 250 million, whereas a threshold of 5\% moves the lead to Petroleum with Gas and Emissions from USD 250 million, and the law without a threshold moves it there already at USD 100 million. We therefore read no single capital figure as an estimate of capacity, and rely on the conclusions that hold across the variants.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:6.4}
+\caption*{\textbf{Table 6.4.} All three sub-sectors against Petroleum + Gas and Emissions under each variant of the penalty (information ratios)}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Variant of the penalty} & \textbf{USD 100M} & \textbf{USD 250M} & \textbf{USD 500M} & \textbf{USD 1B} \\
+\midrule
+Headline: threshold 10\%, Y = 1, strip volume & 1.19 / 0.97 & 0.90 / 0.97 & 0.60 / 0.97 & 0.24 / 0.96 \\
+Threshold 5\% & 1.05 / 0.97 & 0.79 / 0.97 & 0.49 / 0.96 & 0.13 / 0.92 \\
+Threshold 20\% & 1.24 / 0.97 & 1.13 / 0.97 & 0.75 / 0.97 & 0.40 / 0.97 \\
+No threshold (square-root law as written) & 0.71 / 0.77 & 0.41 / 0.66 & 0.08 / 0.53 & neg. / 0.36 \\
+Y = 0.5 & 1.22 / 0.97 & 1.07 / 0.97 & 0.92 / 0.97 & 0.73 / 0.96 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: each cell shows all three sub-sectors first and Petroleum + Gas and Emissions second; flat cost of 5 basis points plus the penalty. “neg.”: information ratio below zero. Results of every variant for all portfolios are in \hyperref[tab:C.5]{Appendix Table C.5}.\end{minipage}
+\end{table}
+
+\subsection*{6.7\quad Where the Penalty Falls}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.7}Where the Penalty Falls}
+
+\textit{Within NGL the penalty falls almost entirely on two products} (\hyperref[tab:6.5]{Table 6.5}). At USD 250 million, Ethane and Natural Gasoline, the two markets that trade about USD 50 million a day, cost an NGL portfolio about 21 percentage points of capital a year between them, more than the 14\% a year that NGL earns before the penalty. Butane costs about 2 points and Propane, the deepest NGL market, almost nothing. No petroleum or gas product trades more than 10\% of its daily volume in the energy portfolio at any size we test (\hyperref[tab:C.6]{Appendix Table C.6}). The capacity limit therefore belongs to individual products rather than to a whole sub-sector.
+
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:6.5}
+\caption*{\textbf{Table 6.5.} Annual cost of the penalty by NGL product, percent of the portfolio's capital, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Product} & \textbf{USD 100M} & \textbf{USD 250M} & \textbf{USD 500M} \\
+\midrule
+Ethane & 5.9 & 11.3 & 14.9 \\
+Natural Gasoline & 4.9 & 9.3 & 12.2 \\
+Butane & 0.1 & 2.0 & 4.5 \\
+Propane & 0.0 & 0.1 & 0.7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: NGL portfolio of four products in equal shares, penalty above 10\% of a day's volume; the costs add up, approximately, to the fall in the portfolio's return between the 5 bps and penalty cases of \hyperref[tab:6.3]{Table 6.3}.\end{minipage}
+\end{table}
+
+\subsection*{6.8\quad Summary}
+\addcontentsline{toc}{subsection}{\protect\numberline{6.8}Summary}
+
+\textit{Liquidity and the volume traded in each product are central to the result, because they limit how much of the energy premium is retained in the portfolio’s P\&L.} Under the market-impact penalty, the premium that remains at scale is mainly that of Petroleum combined with Gas and Emissions, while the NGL premium can be collected only in a small portfolio (\hyperref[tab:6.3]{Table 6.3}). Section 7 draws these results together.
+
+
+\section*{7.\quad Conclusion}
+\addcontentsline{toc}{section}{\protect\numberline{7.}Conclusion}
+
+We asked where commodity risk premia pay, why they pay there, and how much capital they can carry. The five signals and their rules were held fixed across 27 futures products from 2012 to 2026, so that differences in the results come from the markets rather than from the method. Three findings stand out.
+
+
+\textit{First, commodity risk premia are an energy phenomenon.} Energy is the only one of the four classical asset classes in which the signals earn a persistent premium, and the four-asset-class portfolio earns, in effect, an energy premium diluted by three classes without one. The pattern is consistent with the theory of storage: the signals pay where inventories are costly to hold and the futures curve reports their state, and not where the curve mainly prices the cost of financing a stock.
+
+
+\textit{Second, the energy premium differs with the storage economics of each market.} It is steady in petroleum, concentrated in European gas during the crisis of 2021 and 2022, and largest and most evenly earned in Natural Gas Liquids. The three sub-sectors are only partly correlated, and their combination is not a disguised long position in energy: it is weakly related to a passive portfolio of the same contracts and gained in all three large price declines of the sample.
+
+
+\textit{Third, liquidity, not the signals, sets the size of the premium that can be collected.} Under a square-root market-impact penalty, Natural Gas Liquids retain little of their premium at a portfolio size of USD 100 million and none at USD 250 million, while under the main specification of the penalty petroleum is untouched at every size. The best energy portfolio therefore depends on capital: all three sub-sectors at small size, petroleum combined with gas and emissions from USD 250 million. The limit lies with individual products, Ethane and Natural Gasoline, rather than with the sub-sector as a whole.
+
+
+These conclusions rest on a historical backtest of fixed rules, on a penalty whose parameters are not calibrated to commodity swap markets, and on a storage explanation that fits the results without measuring inventories. The capital at which Natural Gas Liquids stop paying depends on the penalty's assumptions, but the direction of the result holds under every variant we test. Calibrating the penalty to execution data, allowing liquidity to change through time, sizing positions product by product and testing the storage link with inventory data would sharpen these estimates.
+
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+
+Almgren, R., Thum, C., Hauptmann, E. and Li, H. (2005). Direct Estimation of Equity Market Impact. \textit{Risk} 18(7), 57–62.
+
+
+Asness, C. S., Moskowitz, T. J. and Pedersen, L. H. (2013). Value and Momentum Everywhere. \textit{Journal of Finance} 68(3), 929–985.
+
+
+Bogorad, M. (2025). Risk Premia in Diversified Energy Portfolios. Unpublished M.S. paper, New York University, December 2025.
+
+
+Bouchaud, J.-P., Bonart, J., Donier, J. and Gould, M. (2018). \textit{Trades, Quotes and Prices: Financial Markets Under the Microscope}. Cambridge University Press.
+
+
+Bouchouev, I. (2023). \textit{Virtual Barrels: Quantitative Trading in the Oil Market}. Springer.
+
+
+Bouchouev, I. (2026). An Introduction to the Theory of Storage. CQL Working Paper No. 3, Carnegie Mellon University Commodities Quant Lab, November 2026.
+
+
+Brennan, M. J. (1958). The Supply of Storage. \textit{American Economic Review} 48(1), 50–72.
+
+
+Bucci, F., Benzaquen, M., Lillo, F. and Bouchaud, J.-P. (2019). Crossover from Linear to Square-Root Market Impact. \textit{Physical Review Letters} 122, 108302.
+
+
+Cootner, P. H. (1960). Returns to Speculators: Telser versus Keynes. \textit{Journal of Political Economy} 68(4), 396–404.
+
+
+Erb, C. B. and Harvey, C. R. (2006). The Strategic and Tactical Value of Commodity Futures. \textit{Financial Analysts Journal} 62(2), 69–97.
+
+
+Fernandez-Perez, A., Frijns, B., Fuertes, A.-M. and Miffre, J. (2018). The Skewness of Commodity Futures Returns. \textit{Journal of Banking \& Finance} 86, 143–158.
+
+
+Fernandez-Perez, A., Fuertes, A.-M. and Miffre, J. (2021). The Risk Premia of Energy Futures. \textit{Energy Economics} 102, 105460.
+
+
+Gorton, G. and Rouwenhorst, K. G. (2006). Facts and Fantasies about Commodity Futures. \textit{Financial Analysts Journal} 62(2), 47–68.
+
+
+Gorton, G. B., Hayashi, F. and Rouwenhorst, K. G. (2013). The Fundamentals of Commodity Futures Returns. \textit{Review of Finance} 17(1), 35–105.
+
+
+Grinold, R. C. and Kahn, R. N. (2000). \textit{Active Portfolio Management}. 2nd ed., McGraw-Hill.
+
+
+Hirshleifer, D. (1988). Residual Risk, Trading Costs, and Commodity Futures Risk Premia. \textit{Review of Financial Studies} 1(2), 173–193.
+
+
+Hirshleifer, D. (1990). Hedging Pressure and Futures Price Movements in a General Equilibrium Model. \textit{Econometrica} 58(2), 411–428.
+
+
+International Coffee Organization (2021). \textit{Coffee Market Report, July 2021}. London: International Coffee Organization.
+
+
+Kaldor, N. (1939). Speculation and Economic Stability. \textit{Review of Economic Studies} 7(1), 1–27.
+
+
+Keynes, J. M. (1930). \textit{A Treatise on Money}. Macmillan.
+
+
+Koijen, R. S. J., Moskowitz, T. J., Pedersen, L. H. and Vrugt, E. B. (2018). Carry. \textit{Journal of Financial Economics} 127(2), 197–225.
+
+
+Loeb, T. F. (1983). Trading Cost: The Critical Link Between Investment Information and Results. \textit{Financial Analysts Journal} 39, 39–44.
+
+
+Miffre, J. and Rallis, G. (2007). Momentum Strategies in Commodity Futures Markets. \textit{Journal of Banking \& Finance} 31(6), 1863–1886.
+
+
+Sato, Y. and Kanazawa, K. (2025). Strict Universality of the Square-Root Law in Price Impact across Stocks: A Complete Survey of the Tokyo Stock Exchange. \textit{Physical Review Letters} 135, 257401.
+
+
+Tóth, B., Lempérière, Y., Deremble, C., de Lataillade, J., Kockelkoren, J. and Bouchaud, J.-P. (2011). Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets. \textit{Physical Review X} 1(2), 021006.
+
+
+Williams, B., Miller, M., Dohlman, E., Grossen, G. and Haley, M. (2025). Livestock Production Cycles Affect Long-Term Price Outlook for Cattle, Hogs, and Chickens. \textit{Amber Waves}, USDA Economic Research Service, 17 March 2025.
+
+
+Working, H. (1949). The Theory of Price of Storage. \textit{American Economic Review} 39(6), 1254–1262.
+
+
+World Gold Council (2026). \textit{Gold Demand Trends: Q3 2026}. London: World Gold Council.
+
+
+\clearpage
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+
+The appendix gives the detail behind Sections 3 to 6 and the results for US Power, which is not part of any portfolio in the report. All results cover 1 January 2012 to 30 September 2026 (US Power from 2017) and are before transaction costs unless stated. IR is the information ratio, the annualized return divided by the annualized volatility (Section 2.2); the sub-periods are 2012–2016, 2017–2021 and 2022 to 30 September 2026.
+
+
+\FloatBarrier
+
+\subsection*{Appendix A. Classical Asset Classes (Sections 3 and 4)}
+\addcontentsline{toc}{subsection}{Appendix A. Classical Asset Classes (Sections 3 and 4)}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.1}
+\caption*{\textbf{Table A.1.} Information ratio by signal and asset class, full sample and sub-periods, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Asset class} & \textbf{Signal} & \textbf{Full} & \textbf{2012–16} & \textbf{2017–21} & \textbf{2022–26} \\
+\midrule
+Energy & Momentum & 0.53 & 0.69 & 0.67 & 0.26 \\
+Energy & Carry & 0.49 & 0.73 & 0.60 & 0.21 \\
+Energy & Carry-Momentum & 0.84 & 0.91 & 0.96 & 0.72 \\
+Energy & Value & \ensuremath{-}0.12 & \ensuremath{-}0.38 & 0.10 & \ensuremath{-}0.10 \\
+Energy & Skewness & 0.18 & \ensuremath{-}0.44 & 0.35 & 0.52 \\
+Base Metals & Momentum & \ensuremath{-}0.26 & \ensuremath{-}0.38 & 0.12 & \ensuremath{-}0.51 \\
+Base Metals & Carry & 0.20 & 0.51 & 0.10 & 0.00 \\
+Base Metals & Carry-Momentum & 0.06 & 0.92 & \ensuremath{-}0.42 & \ensuremath{-}0.32 \\
+Base Metals & Value & 0.42 & 0.37 & 0.11 & 0.84 \\
+Base Metals & Skewness & \ensuremath{-}0.05 & \ensuremath{-}0.20 & 0.40 & \ensuremath{-}0.30 \\
+Precious Metals & Momentum & \ensuremath{-}0.18 & 0.11 & \ensuremath{-}0.41 & \ensuremath{-}0.22 \\
+Precious Metals & Carry & \ensuremath{-}0.02 & \ensuremath{-}0.07 & \ensuremath{-}0.05 & 0.04 \\
+Precious Metals & Carry-Momentum & \ensuremath{-}0.15 & 0.04 & 0.40 & \ensuremath{-}0.69 \\
+Precious Metals & Value & \ensuremath{-}0.03 & 0.03 & \ensuremath{-}0.04 & \ensuremath{-}0.07 \\
+Precious Metals & Skewness & 0.10 & \ensuremath{-}0.25 & 0.26 & 0.23 \\
+Agriculture & Momentum & \ensuremath{-}0.12 & \ensuremath{-}0.06 & 0.00 & \ensuremath{-}0.30 \\
+Agriculture & Carry & \ensuremath{-}0.16 & 0.15 & \ensuremath{-}0.17 & \ensuremath{-}0.48 \\
+Agriculture & Carry-Momentum & \ensuremath{-}0.38 & 0.02 & 0.09 & \ensuremath{-}1.22 \\
+Agriculture & Value & \ensuremath{-}0.16 & \ensuremath{-}0.16 & \ensuremath{-}0.10 & \ensuremath{-}0.21 \\
+Agriculture & Skewness & 0.15 & 0.21 & \ensuremath{-}0.51 & 0.69 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Each signal is equally weighted across the products of the asset class.\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:A.1}
+\includegraphics[width=0.97\textwidth]{figs/fig_A_1.png}
+\caption*{\textbf{Figure A.1.} Value of USD 100 invested in each signal and in the five-signal portfolio, by classical asset class, before costs (log scale)}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.2}
+\caption*{\textbf{Table A.2.} Information ratio by product and signal, classical asset classes, 2012–2026, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Asset class} & \textbf{Product} & \textbf{Mom.} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skew.} & \textbf{Five-signal} & \textbf{Inverse vol} \\
+\midrule
+Energy & WTI & 0.51 & 0.17 & 0.89 & \ensuremath{-}0.06 & 0.33 & 0.87 & 0.92 \\
+Energy & Brent & 0.45 & 0.30 & 0.53 & 0.04 & 0.40 & 0.73 & 0.73 \\
+Energy & RBOB & 0.31 & 0.35 & 0.39 & \ensuremath{-}0.11 & 0.34 & 0.60 & 0.61 \\
+Energy & Heating Oil & 0.68 & 0.61 & 0.36 & \ensuremath{-}0.22 & 0.26 & 0.73 & 0.75 \\
+Energy & US Natural Gas & 0.04 & 0.28 & 0.32 & \ensuremath{-}0.10 & \ensuremath{-}0.39 & 0.03 & 0.01 \\
+Base Metals & Copper & \ensuremath{-}0.27 & 0.18 & 0.15 & 0.13 & 0.02 & 0.08 & 0.02 \\
+Base Metals & Aluminum & 0.26 & 0.30 & 0.12 & 0.18 & \ensuremath{-}0.01 & 0.36 & 0.45 \\
+Base Metals & Lead & \ensuremath{-}0.52 & \ensuremath{-}0.14 & \ensuremath{-}0.16 & 0.45 & 0.05 & \ensuremath{-}0.24 & 0.01 \\
+Base Metals & Zinc & \ensuremath{-}0.13 & 0.15 & 0.05 & 0.41 & \ensuremath{-}0.15 & 0.10 & 0.02 \\
+Precious Metals & Gold & 0.10 & 0.06 & \ensuremath{-}0.06 & \ensuremath{-}0.20 & 0.02 & \ensuremath{-}0.03 & \ensuremath{-}0.11 \\
+Precious Metals & Silver & \ensuremath{-}0.01 & 0.20 & \ensuremath{-}0.02 & \ensuremath{-}0.02 & 0.14 & 0.13 & 0.13 \\
+Precious Metals & Platinum & \ensuremath{-}0.11 & 0.10 & 0.05 & 0.09 & 0.08 & 0.07 & 0.16 \\
+Precious Metals & Palladium & \ensuremath{-}0.34 & \ensuremath{-}0.29 & \ensuremath{-}0.25 & \ensuremath{-}0.02 & 0.02 & \ensuremath{-}0.44 & \ensuremath{-}0.46 \\
+Agriculture & Corn & \ensuremath{-}0.23 & \ensuremath{-}0.09 & \ensuremath{-}0.14 & \ensuremath{-}0.35 & 0.27 & \ensuremath{-}0.23 & \ensuremath{-}0.22 \\
+Agriculture & Wheat & \ensuremath{-}0.21 & \ensuremath{-}0.04 & \ensuremath{-}0.48 & 0.18 & 0.22 & \ensuremath{-}0.16 & \ensuremath{-}0.14 \\
+Agriculture & Soybean & \ensuremath{-}0.05 & \ensuremath{-}0.09 & \ensuremath{-}0.20 & \ensuremath{-}0.16 & 0.37 & \ensuremath{-}0.06 & \ensuremath{-}0.08 \\
+Agriculture & Coffee & 0.13 & 0.13 & 0.13 & 0.01 & \ensuremath{-}0.28 & 0.05 & \ensuremath{-}0.03 \\
+Agriculture & Live Cattle & 0.05 & \ensuremath{-}0.55 & \ensuremath{-}0.55 & \ensuremath{-}0.28 & 0.11 & \ensuremath{-}0.57 & \ensuremath{-}0.55 \\
+Agriculture & Sugar & \ensuremath{-}0.04 & \ensuremath{-}0.04 & 0.04 & \ensuremath{-}0.06 & \ensuremath{-}0.07 & \ensuremath{-}0.06 & \ensuremath{-}0.19 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.3}
+\caption*{\textbf{Table A.3.} Product five-signal portfolios, classical asset classes: stability and curve shape, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccclcccc}
+\toprule
+\textbf{Product} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Years positive} & \textbf{Best year} & \textbf{IR without best year} & \textbf{Share of class return} & \textbf{Days in contango} \\
+\midrule
+WTI & 0.74 & 1.23 & 0.64 & 10 of 15 & 2020 & 0.68 & 32\% & 35\% \\
+Brent & 0.66 & 1.52 & 0.12 & 11 of 15 & 2020 & 0.55 & 25\% & 28\% \\
+RBOB & \ensuremath{-}0.16 & 1.21 & 0.72 & 9 of 15 & 2020 & 0.38 & 19\% & 21\% \\
+Heating Oil & 0.27 & 1.11 & 0.78 & 10 of 15 & 2020 & 0.48 & 23\% & 37\% \\
+US Natural Gas & 0.20 & \ensuremath{-}0.24 & 0.12 & 7 of 15 & 2022 & \ensuremath{-}0.09 & 2\% & 70\% \\
+Copper & \ensuremath{-}0.21 & 0.61 & \ensuremath{-}0.13 & 7 of 15 & 2020 & \ensuremath{-}0.11 & 27\% & 62\% \\
+Aluminum & 0.82 & \ensuremath{-}0.47 & 0.81 & 9 of 15 & 2022 & 0.21 & 131\% & 88\% \\
+Lead & 0.22 & \ensuremath{-}0.30 & \ensuremath{-}0.59 & 4 of 15 & 2015 & \ensuremath{-}0.37 & \ensuremath{-}100\% & 85\% \\
+Zinc & 0.35 & 0.46 & \ensuremath{-}0.53 & 10 of 15 & 2015 & 0.02 & 41\% & 61\% \\
+Gold & 0.36 & \ensuremath{-}0.96 & 0.29 & 6 of 15 & 2016 & \ensuremath{-}0.14 &  & 100\% \\
+Silver & 0.07 & 0.35 & 0.03 & 9 of 15 & 2019 & 0.07 &  & 100\% \\
+Platinum & \ensuremath{-}0.36 & 0.36 & 0.09 & 11 of 15 & 2020 & 0.01 &  & 99\% \\
+Palladium & \ensuremath{-}0.17 & \ensuremath{-}0.11 & \ensuremath{-}0.86 & 6 of 15 & 2018 & \ensuremath{-}0.54 &  & 72\% \\
+Corn & \ensuremath{-}0.14 & \ensuremath{-}0.62 & 0.12 & 6 of 15 & 2023 & \ensuremath{-}0.32 &  & 69\% \\
+Wheat & \ensuremath{-}0.10 & \ensuremath{-}0.54 & 0.04 & 7 of 15 & 2014 & \ensuremath{-}0.29 &  & 94\% \\
+Soybean & \ensuremath{-}0.27 & 0.46 & \ensuremath{-}0.32 & 7 of 15 & 2020 & \ensuremath{-}0.17 &  & 44\% \\
+Coffee & 0.63 & 0.36 & \ensuremath{-}0.69 & 8 of 15 & 2012 & \ensuremath{-}0.11 &  & 71\% \\
+Live Cattle & \ensuremath{-}0.56 & \ensuremath{-}0.67 & \ensuremath{-}0.44 & 4 of 15 & 2017 & \ensuremath{-}0.75 &  & 50\% \\
+Sugar & 0.11 & 0.20 & \ensuremath{-}0.51 & 6 of 15 & 2020 & \ensuremath{-}0.16 &  & 56\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Years positive counts calendar years 2012–2025 and 2026 to 30 September with a positive log return. IR without best year removes the calendar year with the largest log return. Share of class return: the product's summed log return as a share of the sum over the products of its asset class (negative when the product lost). Days in contango: share of days on which the nearest contract traded below the contract about a year out (\hyperref[fig:4.1]{Figure 4.1}).\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:A.2}
+\includegraphics[width=0.97\textwidth]{figs/fig_A_2.png}
+\caption*{\textbf{Figure A.2.} Value of USD 100 invested in each product's five-signal portfolio, classical asset classes, before costs (log scale)}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:A.3}
+\includegraphics[width=0.92\textwidth]{figs/fig_A_3.png}
+\caption*{\textbf{Figure A.3.} Value of USD 100 invested in each classical asset class, five-signal equal-weight portfolios, each scaled every day to 10\% a year by its own volatility over the previous 63 trading days, before costs}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.4}
+\caption*{\textbf{Table A.4.} Contribution of each asset class to the four-class portfolio, 2012–2026, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Asset class} & \textbf{Summed log return of the class (\%)} & \textbf{Share of the portfolio's return} \\
+\midrule
+Energy & 138.2 & 127\% \\
+Base Metals & 9.0 & 8\% \\
+Precious Metals & \ensuremath{-}15.6 & \ensuremath{-}14\% \\
+Agriculture & \ensuremath{-}22.8 & \ensuremath{-}21\% \\
+Portfolio & 27.2 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: The four asset classes are combined with equal weights on common dates, so each contributes a quarter of its own summed log return. Shares above 100\% and below zero mean that the other classes together lost money.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.5}
+\caption*{\textbf{Table A.5.} Energy: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+WTI & Momentum & 0.51 & 0.74 & 0.55 & 0.32 & 23.5 & 46.2 & 61.3 \\
+WTI & Carry & 0.17 & 0.27 & 0.48 & \ensuremath{-}0.28 & 8.1 & 46.2 & 74.4 \\
+WTI & Carry-Momentum & 0.89 & 1.45 & 0.84 & 0.61 & 41.2 & 46.3 & 53.4 \\
+WTI & Value & \ensuremath{-}0.06 & \ensuremath{-}0.35 & \ensuremath{-}0.12 & 0.37 & \ensuremath{-}2.2 & 39.2 & 88.6 \\
+WTI & Skewness & 0.33 & \ensuremath{-}0.24 & 0.47 & 0.74 & 14.1 & 43.3 & 73.7 \\
+WTI & Five-signal portfolio & 0.87 & 0.74 & 1.23 & 0.64 & 16.0 & 18.3 & 29.1 \\
+WTI & Inverse-vol portfolio & 0.92 & 0.71 & 1.18 & 0.86 & 16.1 & 17.5 & 28.3 \\
+Brent & Momentum & 0.45 & 0.56 & 0.68 & 0.12 & 16.1 & 35.8 & 56.7 \\
+Brent & Carry & 0.30 & 0.59 & 0.76 & \ensuremath{-}0.35 & 10.8 & 35.8 & 74.3 \\
+Brent & Carry-Momentum & 0.53 & 0.94 & 1.06 & \ensuremath{-}0.26 & 18.9 & 35.9 & 80.3 \\
+Brent & Value & 0.04 & \ensuremath{-}0.42 & 0.16 & 0.44 & 1.2 & 32.0 & 75.1 \\
+Brent & Skewness & 0.40 & \ensuremath{-}0.04 & 0.70 & 0.53 & 14.3 & 35.7 & 55.6 \\
+Brent & Five-signal portfolio & 0.73 & 0.66 & 1.52 & 0.12 & 12.1 & 16.5 & 47.6 \\
+Brent & Inverse-vol portfolio & 0.73 & 0.53 & 1.54 & 0.20 & 11.4 & 15.7 & 42.6 \\
+RBOB & Momentum & 0.31 & 0.32 & 0.39 & 0.21 & 11.5 & 37.0 & 61.6 \\
+RBOB & Carry & 0.35 & 0.00 & 0.74 & 0.24 & 12.9 & 37.0 & 59.0 \\
+RBOB & Carry-Momentum & 0.39 & 0.00 & 0.44 & 0.75 & 14.5 & 36.9 & 57.6 \\
+RBOB & Value & \ensuremath{-}0.11 & \ensuremath{-}0.32 & 0.16 & \ensuremath{-}0.23 & \ensuremath{-}3.6 & 33.2 & 66.0 \\
+RBOB & Skewness & 0.34 & \ensuremath{-}0.33 & 0.52 & 0.84 & 12.2 & 36.2 & 77.7 \\
+RBOB & Five-signal portfolio & 0.60 & \ensuremath{-}0.16 & 1.21 & 0.72 & 9.3 & 15.4 & 34.2 \\
+RBOB & Inverse-vol portfolio & 0.61 & \ensuremath{-}0.22 & 1.20 & 0.86 & 9.1 & 14.9 & 34.7 \\
+Heating Oil & Momentum & 0.68 & 0.51 & 0.87 & 0.68 & 23.6 & 34.5 & 53.0 \\
+Heating Oil & Carry & 0.61 & 0.66 & 0.44 & 0.76 & 21.0 & 34.5 & 61.2 \\
+Heating Oil & Carry-Momentum & 0.36 & 0.35 & 0.56 & 0.22 & 12.5 & 34.5 & 60.1 \\
+Heating Oil & Value & \ensuremath{-}0.22 & \ensuremath{-}0.31 & 0.22 & \ensuremath{-}0.47 & \ensuremath{-}6.8 & 31.4 & 70.8 \\
+Heating Oil & Skewness & 0.26 & \ensuremath{-}0.47 & 0.45 & 0.75 & 8.8 & 34.4 & 67.1 \\
+Heating Oil & Five-signal portfolio & 0.73 & 0.27 & 1.11 & 0.78 & 11.3 & 15.5 & 27.2 \\
+Heating Oil & Inverse-vol portfolio & 0.75 & 0.19 & 1.26 & 0.84 & 11.2 & 14.8 & 29.3 \\
+US Natural Gas & Momentum & 0.04 & 0.32 & 0.08 & \ensuremath{-}0.16 & 2.0 & 51.1 & 79.8 \\
+US Natural Gas & Carry & 0.28 & 0.74 & \ensuremath{-}0.16 & 0.37 & 14.2 & 51.0 & 60.0 \\
+US Natural Gas & Carry-Momentum & 0.32 & \ensuremath{-}0.03 & 0.11 & 0.85 & 16.4 & 51.1 & 69.2 \\
+US Natural Gas & Value & \ensuremath{-}0.10 & \ensuremath{-}0.12 & 0.10 & \ensuremath{-}0.21 & \ensuremath{-}4.4 & 45.0 & 82.5 \\
+US Natural Gas & Skewness & \ensuremath{-}0.39 & \ensuremath{-}0.32 & \ensuremath{-}0.54 & \ensuremath{-}0.33 & \ensuremath{-}19.9 & 51.2 & 97.6 \\
+US Natural Gas & Five-signal portfolio & 0.03 & 0.20 & \ensuremath{-}0.24 & 0.12 & 0.8 & 22.8 & 41.9 \\
+US Natural Gas & Inverse-vol portfolio & 0.01 & 0.16 & \ensuremath{-}0.26 & 0.10 & 0.2 & 21.9 & 43.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.6}
+\caption*{\textbf{Table A.6.} Base Metals: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Copper & Momentum & \ensuremath{-}0.27 & \ensuremath{-}0.45 & \ensuremath{-}0.05 & \ensuremath{-}0.29 & \ensuremath{-}5.3 & 19.9 & 70.4 \\
+Copper & Carry & 0.18 & \ensuremath{-}0.24 & 0.65 & 0.14 & 3.5 & 20.0 & 52.1 \\
+Copper & Carry-Momentum & 0.15 & 0.21 & 0.31 & \ensuremath{-}0.08 & 2.9 & 20.0 & 41.0 \\
+Copper & Value & 0.13 & 0.09 & 0.10 & 0.19 & 2.1 & 16.3 & 42.4 \\
+Copper & Skewness & 0.02 & \ensuremath{-}0.01 & 0.30 & \ensuremath{-}0.21 & 0.4 & 19.9 & 57.6 \\
+Copper & Five-signal portfolio & 0.08 & \ensuremath{-}0.21 & 0.61 & \ensuremath{-}0.13 & 0.7 & 8.5 & 28.7 \\
+Copper & Inverse-vol portfolio & 0.02 & \ensuremath{-}0.37 & 0.66 & \ensuremath{-}0.08 & 0.2 & 8.3 & 26.8 \\
+Aluminum & Momentum & 0.26 & \ensuremath{-}0.02 & 0.11 & 0.66 & 5.3 & 20.1 & 50.7 \\
+Aluminum & Carry & 0.30 & 0.66 & \ensuremath{-}0.12 & 0.39 & 6.0 & 20.1 & 34.7 \\
+Aluminum & Carry-Momentum & 0.12 & 0.54 & \ensuremath{-}0.51 & 0.38 & 2.4 & 20.1 & 55.1 \\
+Aluminum & Value & 0.18 & 0.10 & \ensuremath{-}0.19 & 0.64 & 3.0 & 16.1 & 46.2 \\
+Aluminum & Skewness & \ensuremath{-}0.01 & 0.48 & \ensuremath{-}0.37 & \ensuremath{-}0.07 & \ensuremath{-}0.2 & 20.1 & 59.9 \\
+Aluminum & Five-signal portfolio & 0.36 & 0.82 & \ensuremath{-}0.47 & 0.81 & 3.2 & 8.9 & 23.4 \\
+Aluminum & Inverse-vol portfolio & 0.45 & 0.49 & \ensuremath{-}0.53 & 1.24 & 4.0 & 8.9 & 19.2 \\
+Lead & Momentum & \ensuremath{-}0.52 & \ensuremath{-}0.50 & \ensuremath{-}0.00 & \ensuremath{-}1.12 & \ensuremath{-}11.6 & 22.2 & 83.6 \\
+Lead & Carry & \ensuremath{-}0.14 & 0.43 & \ensuremath{-}0.51 & \ensuremath{-}0.27 & \ensuremath{-}3.0 & 22.2 & 66.8 \\
+Lead & Carry-Momentum & \ensuremath{-}0.16 & 0.74 & \ensuremath{-}0.67 & \ensuremath{-}0.45 & \ensuremath{-}3.6 & 22.2 & 80.8 \\
+Lead & Value & 0.45 & 0.27 & 0.46 & 0.93 & 6.1 & 13.7 & 19.2 \\
+Lead & Skewness & 0.05 & \ensuremath{-}0.29 & 0.33 & 0.12 & 1.0 & 22.2 & 43.2 \\
+Lead & Five-signal portfolio & \ensuremath{-}0.24 & 0.22 & \ensuremath{-}0.30 & \ensuremath{-}0.59 & \ensuremath{-}2.4 & 10.0 & 44.1 \\
+Lead & Inverse-vol portfolio & 0.01 & 0.40 & \ensuremath{-}0.32 & \ensuremath{-}0.01 & 0.1 & 9.1 & 32.4 \\
+Zinc & Momentum & \ensuremath{-}0.13 & \ensuremath{-}0.10 & 0.25 & \ensuremath{-}0.49 & \ensuremath{-}3.1 & 23.9 & 67.5 \\
+Zinc & Carry & 0.15 & 0.40 & 0.33 & \ensuremath{-}0.21 & 3.6 & 23.9 & 52.0 \\
+Zinc & Carry-Momentum & 0.05 & 0.64 & 0.09 & \ensuremath{-}0.45 & 1.1 & 23.9 & 66.1 \\
+Zinc & Value & 0.41 & 0.59 & \ensuremath{-}0.03 & 0.77 & 7.3 & 17.6 & 39.0 \\
+Zinc & Skewness & \ensuremath{-}0.15 & \ensuremath{-}0.52 & 0.49 & \ensuremath{-}0.35 & \ensuremath{-}3.5 & 23.9 & 62.0 \\
+Zinc & Five-signal portfolio & 0.10 & 0.35 & 0.46 & \ensuremath{-}0.53 & 1.0 & 10.4 & 35.6 \\
+Zinc & Inverse-vol portfolio & 0.02 & 0.08 & 0.35 & \ensuremath{-}0.43 & 0.2 & 9.7 & 29.4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.7}
+\caption*{\textbf{Table A.7.} Precious Metals: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Gold & Momentum & 0.10 & 0.18 & \ensuremath{-}0.33 & 0.38 & 1.7 & 16.9 & 35.5 \\
+Gold & Carry & 0.06 & 0.05 & \ensuremath{-}0.30 & 0.38 & 1.0 & 16.9 & 37.0 \\
+Gold & Carry-Momentum & \ensuremath{-}0.06 & \ensuremath{-}0.03 & \ensuremath{-}0.32 & 0.12 & \ensuremath{-}1.0 & 17.0 & 47.2 \\
+Gold & Value & \ensuremath{-}0.20 & 0.31 & \ensuremath{-}0.24 & \ensuremath{-}0.55 & \ensuremath{-}3.1 & 15.2 & 63.9 \\
+Gold & Skewness & 0.02 & 0.26 & \ensuremath{-}0.64 & 0.36 & 0.4 & 17.0 & 53.8 \\
+Gold & Five-signal portfolio & \ensuremath{-}0.03 & 0.36 & \ensuremath{-}0.96 & 0.29 & \ensuremath{-}0.2 & 6.9 & 31.9 \\
+Gold & Inverse-vol portfolio & \ensuremath{-}0.11 & \ensuremath{-}0.05 & \ensuremath{-}1.09 & 0.32 & \ensuremath{-}0.8 & 7.1 & 30.7 \\
+Silver & Momentum & \ensuremath{-}0.01 & 0.35 & \ensuremath{-}0.25 & \ensuremath{-}0.08 & \ensuremath{-}0.4 & 32.7 & 82.9 \\
+Silver & Carry & 0.20 & 0.16 & 0.03 & 0.39 & 6.7 & 32.7 & 67.5 \\
+Silver & Carry-Momentum & \ensuremath{-}0.02 & 0.02 & 0.62 & \ensuremath{-}0.45 & \ensuremath{-}0.6 & 32.7 & 73.6 \\
+Silver & Value & \ensuremath{-}0.02 & \ensuremath{-}0.00 & 0.28 & \ensuremath{-}0.20 & \ensuremath{-}0.5 & 31.6 & 76.9 \\
+Silver & Skewness & 0.14 & \ensuremath{-}0.33 & 0.17 & 0.50 & 4.6 & 33.7 & 70.2 \\
+Silver & Five-signal portfolio & 0.13 & 0.07 & 0.35 & 0.03 & 1.9 & 14.5 & 40.6 \\
+Silver & Inverse-vol portfolio & 0.13 & 0.07 & 0.24 & 0.12 & 1.9 & 14.2 & 36.2 \\
+Platinum & Momentum & \ensuremath{-}0.11 & 0.24 & \ensuremath{-}0.10 & \ensuremath{-}0.32 & \ensuremath{-}3.2 & 28.8 & 71.9 \\
+Platinum & Carry & 0.10 & \ensuremath{-}0.32 & 0.36 & 0.15 & 2.8 & 28.9 & 46.8 \\
+Platinum & Carry-Momentum & 0.05 & \ensuremath{-}0.07 & 0.37 & \ensuremath{-}0.13 & 1.3 & 28.8 & 60.2 \\
+Platinum & Value & 0.09 & \ensuremath{-}0.26 & 0.34 & 0.11 & 2.0 & 22.9 & 59.3 \\
+Platinum & Skewness & 0.08 & \ensuremath{-}0.41 & \ensuremath{-}0.01 & 0.49 & 2.2 & 28.7 & 69.5 \\
+Platinum & Five-signal portfolio & 0.07 & \ensuremath{-}0.36 & 0.36 & 0.09 & 1.0 & 13.4 & 36.6 \\
+Platinum & Inverse-vol portfolio & 0.16 & \ensuremath{-}0.54 & 0.45 & 0.35 & 2.0 & 12.5 & 34.0 \\
+Palladium & Momentum & \ensuremath{-}0.34 & \ensuremath{-}0.36 & \ensuremath{-}0.38 & \ensuremath{-}0.32 & \ensuremath{-}12.6 & 36.7 & 94.4 \\
+Palladium & Carry & \ensuremath{-}0.29 & \ensuremath{-}0.09 & \ensuremath{-}0.24 & \ensuremath{-}0.45 & \ensuremath{-}11.0 & 37.2 & 91.0 \\
+Palladium & Carry-Momentum & \ensuremath{-}0.25 & 0.12 & 0.09 & \ensuremath{-}0.66 & \ensuremath{-}9.2 & 37.1 & 95.9 \\
+Palladium & Value & \ensuremath{-}0.02 & 0.08 & \ensuremath{-}0.34 & 0.24 & \ensuremath{-}0.6 & 35.0 & 75.1 \\
+Palladium & Skewness & 0.02 & \ensuremath{-}0.10 & 0.79 & \ensuremath{-}0.41 & 0.9 & 37.0 & 78.7 \\
+Palladium & Five-signal portfolio & \ensuremath{-}0.44 & \ensuremath{-}0.17 & \ensuremath{-}0.11 & \ensuremath{-}0.86 & \ensuremath{-}6.7 & 15.2 & 75.3 \\
+Palladium & Inverse-vol portfolio & \ensuremath{-}0.46 & \ensuremath{-}0.16 & \ensuremath{-}0.10 & \ensuremath{-}0.93 & \ensuremath{-}6.9 & 14.9 & 76.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.8}
+\caption*{\textbf{Table A.8.} Agriculture: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Corn & Momentum & \ensuremath{-}0.23 & \ensuremath{-}0.19 & 0.04 & \ensuremath{-}0.55 & \ensuremath{-}5.4 & 23.2 & 64.4 \\
+Corn & Carry & \ensuremath{-}0.09 & 0.01 & \ensuremath{-}0.22 & \ensuremath{-}0.06 & \ensuremath{-}2.0 & 23.2 & 73.8 \\
+Corn & Carry-Momentum & \ensuremath{-}0.14 & \ensuremath{-}0.09 & \ensuremath{-}0.33 & 0.03 & \ensuremath{-}3.1 & 23.2 & 59.4 \\
+Corn & Value & \ensuremath{-}0.35 & \ensuremath{-}0.53 & \ensuremath{-}0.42 & \ensuremath{-}0.02 & \ensuremath{-}7.1 & 20.4 & 78.6 \\
+Corn & Skewness & 0.27 & 0.56 & \ensuremath{-}0.60 & 1.02 & 6.2 & 23.2 & 70.6 \\
+Corn & Five-signal portfolio & \ensuremath{-}0.23 & \ensuremath{-}0.14 & \ensuremath{-}0.62 & 0.12 & \ensuremath{-}2.4 & 10.5 & 50.4 \\
+Corn & Inverse-vol portfolio & \ensuremath{-}0.22 & \ensuremath{-}0.23 & \ensuremath{-}0.44 & \ensuremath{-}0.02 & \ensuremath{-}2.2 & 10.1 & 41.4 \\
+Wheat & Momentum & \ensuremath{-}0.21 & \ensuremath{-}0.42 & \ensuremath{-}0.22 & \ensuremath{-}0.01 & \ensuremath{-}6.1 & 29.6 & 70.7 \\
+Wheat & Carry & \ensuremath{-}0.04 & 0.26 & \ensuremath{-}0.48 & 0.11 & \ensuremath{-}1.1 & 29.6 & 74.4 \\
+Wheat & Carry-Momentum & \ensuremath{-}0.48 & \ensuremath{-}0.27 & \ensuremath{-}0.40 & \ensuremath{-}0.69 & \ensuremath{-}14.0 & 29.5 & 92.1 \\
+Wheat & Value & 0.18 & \ensuremath{-}0.24 & 0.27 & 0.49 & 4.4 & 24.1 & 63.7 \\
+Wheat & Skewness & 0.22 & 0.47 & \ensuremath{-}0.25 & 0.45 & 6.6 & 29.4 & 64.8 \\
+Wheat & Five-signal portfolio & \ensuremath{-}0.16 & \ensuremath{-}0.10 & \ensuremath{-}0.54 & 0.04 & \ensuremath{-}2.3 & 14.3 & 59.9 \\
+Wheat & Inverse-vol portfolio & \ensuremath{-}0.14 & \ensuremath{-}0.46 & \ensuremath{-}0.48 & 0.26 & \ensuremath{-}2.0 & 14.0 & 56.8 \\
+Soybean & Momentum & \ensuremath{-}0.05 & \ensuremath{-}0.04 & 0.20 & \ensuremath{-}0.30 & \ensuremath{-}1.0 & 19.6 & 49.8 \\
+Soybean & Carry & \ensuremath{-}0.09 & \ensuremath{-}0.35 & 0.42 & \ensuremath{-}0.29 & \ensuremath{-}1.8 & 19.6 & 61.3 \\
+Soybean & Carry-Momentum & \ensuremath{-}0.20 & 0.00 & 0.01 & \ensuremath{-}0.60 & \ensuremath{-}3.8 & 19.6 & 57.2 \\
+Soybean & Value & \ensuremath{-}0.16 & \ensuremath{-}0.10 & \ensuremath{-}0.14 & \ensuremath{-}0.26 & \ensuremath{-}2.9 & 17.4 & 53.4 \\
+Soybean & Skewness & 0.37 & \ensuremath{-}0.06 & 0.48 & 0.80 & 7.3 & 19.6 & 40.4 \\
+Soybean & Five-signal portfolio & \ensuremath{-}0.06 & \ensuremath{-}0.27 & 0.46 & \ensuremath{-}0.32 & \ensuremath{-}0.5 & 8.3 & 24.1 \\
+Soybean & Inverse-vol portfolio & \ensuremath{-}0.08 & \ensuremath{-}0.39 & 0.42 & \ensuremath{-}0.16 & \ensuremath{-}0.7 & 8.0 & 25.4 \\
+Coffee & Momentum & 0.13 & 0.24 & 0.02 & 0.12 & 4.5 & 34.0 & 76.6 \\
+Coffee & Carry & 0.13 & 0.66 & 0.60 & \ensuremath{-}0.62 & 4.4 & 33.9 & 74.0 \\
+Coffee & Carry-Momentum & 0.13 & 0.41 & 0.93 & \ensuremath{-}0.64 & 4.5 & 34.0 & 77.4 \\
+Coffee & Value & 0.01 & 0.55 & \ensuremath{-}0.09 & \ensuremath{-}0.29 & 0.4 & 29.8 & 71.9 \\
+Coffee & Skewness & \ensuremath{-}0.28 & \ensuremath{-}0.18 & \ensuremath{-}0.56 & \ensuremath{-}0.12 & \ensuremath{-}9.5 & 33.8 & 85.4 \\
+Coffee & Five-signal portfolio & 0.05 & 0.63 & 0.36 & \ensuremath{-}0.69 & 0.7 & 15.5 & 54.9 \\
+Coffee & Inverse-vol portfolio & \ensuremath{-}0.03 & 0.42 & 0.44 & \ensuremath{-}0.71 & \ensuremath{-}0.5 & 14.7 & 54.5 \\
+Live Cattle & Momentum & 0.05 & 0.09 & \ensuremath{-}0.13 & 0.27 & 0.8 & 15.8 & 47.1 \\
+Live Cattle & Carry & \ensuremath{-}0.55 & \ensuremath{-}0.49 & \ensuremath{-}1.04 & 0.17 & \ensuremath{-}8.6 & 15.7 & 79.2 \\
+Live Cattle & Carry-Momentum & \ensuremath{-}0.55 & \ensuremath{-}0.46 & \ensuremath{-}0.40 & \ensuremath{-}0.89 & \ensuremath{-}8.7 & 15.7 & 74.6 \\
+Live Cattle & Value & \ensuremath{-}0.28 & \ensuremath{-}0.18 & 0.16 & \ensuremath{-}0.85 & \ensuremath{-}3.9 & 14.0 & 56.1 \\
+Live Cattle & Skewness & 0.11 & \ensuremath{-}0.24 & 0.17 & 0.47 & 1.8 & 15.8 & 38.4 \\
+Live Cattle & Five-signal portfolio & \ensuremath{-}0.57 & \ensuremath{-}0.56 & \ensuremath{-}0.67 & \ensuremath{-}0.44 & \ensuremath{-}3.8 & 6.7 & 45.5 \\
+Live Cattle & Inverse-vol portfolio & \ensuremath{-}0.55 & \ensuremath{-}0.48 & \ensuremath{-}0.70 & \ensuremath{-}0.44 & \ensuremath{-}3.6 & 6.6 & 41.3 \\
+Sugar & Momentum & \ensuremath{-}0.04 & 0.16 & 0.12 & \ensuremath{-}0.40 & \ensuremath{-}1.0 & 25.9 & 65.0 \\
+Sugar & Carry & \ensuremath{-}0.04 & \ensuremath{-}0.08 & 0.13 & \ensuremath{-}0.19 & \ensuremath{-}1.1 & 25.9 & 55.2 \\
+Sugar & Carry-Momentum & 0.04 & 0.21 & 0.27 & \ensuremath{-}0.36 & 1.1 & 25.9 & 57.1 \\
+Sugar & Value & \ensuremath{-}0.06 & \ensuremath{-}0.08 & \ensuremath{-}0.06 & \ensuremath{-}0.03 & \ensuremath{-}1.3 & 22.8 & 57.7 \\
+Sugar & Skewness & \ensuremath{-}0.07 & 0.04 & 0.04 & \ensuremath{-}0.29 & \ensuremath{-}1.8 & 25.9 & 69.2 \\
+Sugar & Five-signal portfolio & \ensuremath{-}0.06 & 0.11 & 0.20 & \ensuremath{-}0.51 & \ensuremath{-}0.8 & 12.7 & 39.4 \\
+Sugar & Inverse-vol portfolio & \ensuremath{-}0.19 & 0.10 & \ensuremath{-}0.02 & \ensuremath{-}0.67 & \ensuremath{-}2.3 & 12.1 & 43.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.9}
+\caption*{\textbf{Table A.9.} Share of days in contango by sub-period, classical asset classes}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Group} & \textbf{Product} & \textbf{Pair} & \textbf{Full} & \textbf{2012–16} & \textbf{2017–21} & \textbf{2022–26} \\
+\midrule
+Energy & WTI & F1/F13 & 35\% & 62\% & 39\% & 2\% \\
+Energy & Brent & F1/F13 & 28\% & 48\% & 33\% & 1\% \\
+Energy & RBOB & F1/F13 & 21\% & 32\% & 31\% & 0\% \\
+Energy & Heating Oil & F1/F13 & 37\% & 56\% & 48\% & 7\% \\
+Energy & US Natural Gas & F1/F13 & 70\% & 83\% & 49\% & 78\% \\
+Base Metals & Copper & F1/F13 & 62\% & 51\% & 74\% & 62\% \\
+Base Metals & Aluminum & F1/F13 & 88\% & 99\% & 86\% & 78\% \\
+Base Metals & Lead & F1/F13 & 85\% & 99\% & 80\% & 76\% \\
+Base Metals & Zinc & F1/F13 & 61\% & 97\% & 36\% & 50\% \\
+Precious Metals & Gold & F1/F7 & 100\% & 100\% & 100\% & 100\% \\
+Precious Metals & Silver & F1/F6 & 100\% & 100\% & 100\% & 100\% \\
+Precious Metals & Platinum & F1/F5 & 99\% & 100\% & 99\% & 97\% \\
+Precious Metals & Palladium & F1/F5 & 72\% & 99\% & 19\% & 99\% \\
+Agriculture & Corn & F1/F6 & 69\% & 69\% & 75\% & 63\% \\
+Agriculture & Wheat & F1/F6 & 94\% & 94\% & 92\% & 94\% \\
+Agriculture & Soybean & F1/F7 & 44\% & 20\% & 68\% & 44\% \\
+Agriculture & Coffee & F1/F6 & 71\% & 100\% & 98\% & 12\% \\
+Agriculture & Live Cattle & F1/F7 & 50\% & 39\% & 61\% & 52\% \\
+Agriculture & Sugar & F1/F6 & 56\% & 73\% & 67\% & 27\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Contango: the near contract below the contract about a year out (\hyperref[fig:4.1]{Figure 4.1}).\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:A.10}
+\caption*{\textbf{Table A.10.} Carry position, passive long position and variability of the curve slope, classical asset classes, 2012–2026, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Group} & \textbf{Product} & \textbf{Pair} & \textbf{Carry long (\% of days)} & \textbf{Passive long: return \% a year} & \textbf{Passive long: IR} & \textbf{Slope s.d. (\%)} \\
+\midrule
+Energy & WTI & F1/F13 & 60\% & \ensuremath{-}1.1 & \ensuremath{-}0.03 & 12.4 \\
+Energy & Brent & F1/F13 & 56\% & 3.5 & 0.10 & 9.8 \\
+Energy & RBOB & F1/F13 & 55\% & 8.4 & 0.23 & 9.7 \\
+Energy & Heating Oil & F1/F13 & 55\% & 8.8 & 0.26 & 10.5 \\
+Energy & US Natural Gas & F1/F13 & 53\% & \ensuremath{-}23.6 & \ensuremath{-}0.46 & 22.2 \\
+Base Metals & Copper & F1/F13 & 40\% & 3.8 & 0.19 & 1.3 \\
+Base Metals & Aluminum & F1/F13 & 49\% & \ensuremath{-}1.0 & \ensuremath{-}0.05 & 3.1 \\
+Base Metals & Lead & F1/F13 & 45\% & \ensuremath{-}3.4 & \ensuremath{-}0.15 & 2.2 \\
+Base Metals & Zinc & F1/F13 & 52\% & 5.0 & 0.21 & 3.2 \\
+Precious Metals & Gold & F1/F7 & 49\% & 4.7 & 0.28 & 1.8 \\
+Precious Metals & Silver & F1/F6 & 39\% & 2.9 & 0.09 & 1.7 \\
+Precious Metals & Platinum & F1/F5 & 44\% & \ensuremath{-}0.6 & \ensuremath{-}0.02 & 1.2 \\
+Precious Metals & Palladium & F1/F5 & 43\% & 3.4 & 0.09 & 2.3 \\
+Agriculture & Corn & F1/F6 & 47\% & \ensuremath{-}1.0 & \ensuremath{-}0.04 & 9.7 \\
+Agriculture & Wheat & F1/F6 & 54\% & \ensuremath{-}7.6 & \ensuremath{-}0.26 & 6.1 \\
+Agriculture & Soybean & F1/F7 & 48\% & 6.0 & 0.31 & 6.7 \\
+Agriculture & Coffee & F1/F6 & 53\% & 0.2 & 0.01 & 8.3 \\
+Agriculture & Live Cattle & F1/F7 & 55\% & 4.1 & 0.26 & 6.5 \\
+Agriculture & Sugar & F1/F6 & 44\% & \ensuremath{-}5.3 & \ensuremath{-}0.20 & 9.9 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: 2012 to 30 September 2026, before costs. Carry long: share of days on which the Carry signal (Section 2.3) held a long position. Passive long: a long position held on every day in the same continuous series the signals trade; return and IR as in Section 2.2. Slope s.d.: standard deviation of the daily slope s(t) of the long tenor pair, equation (7), in percent.\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection*{Appendix B. Energy Sub-sectors (Section 5)}
+\addcontentsline{toc}{subsection}{Appendix B. Energy Sub-sectors (Section 5)}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.1}
+\caption*{\textbf{Table B.1.} Energy sub-sectors and their combinations, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Portfolio} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Petroleum, equal weight & 1.00 & 0.53 & 1.52 & 0.91 & 13.2 & 13.1 & 19.4 \\
+Petroleum, inverse volatility & 1.06 & 0.63 & 1.60 & 0.94 & 13.6 & 12.8 & 20.2 \\
+Gas and Emissions, equal weight & 0.59 & 0.34 & 1.22 & 0.32 & 9.6 & 16.4 & 32.9 \\
+Gas and Emissions, inverse volatility & 0.57 & 0.36 & 1.19 & 0.29 & 9.0 & 15.9 & 30.3 \\
+NGL, equal weight & 1.28 & 0.64 & 2.05 & 1.02 & 15.1 & 11.8 & 22.5 \\
+NGL, inverse volatility & 1.25 & 0.57 & 1.89 & 1.15 & 14.8 & 11.8 & 20.4 \\
+Petroleum + Gas and Emissions & 1.03 & 0.60 & 1.91 & 0.72 & 11.5 & 11.1 & 20.1 \\
+All three: equal / equal & 1.32 & 0.77 & 2.35 & 0.93 & 12.7 & 9.6 & 17.2 \\
+All three: equal / inverse vol & 1.32 & 0.84 & 2.13 & 1.02 & 11.9 & 9.1 & 16.3 \\
+All three: inverse vol / equal & 1.33 & 0.81 & 2.30 & 0.97 & 12.6 & 9.4 & 14.6 \\
+All three: inverse vol / inverse vol & 1.33 & 0.87 & 2.05 & 1.11 & 11.8 & 8.9 & 13.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: For the portfolio of all three sub-sectors, the first term is the weighting of the signals within each sub-sector and the second the weighting of the sub-sectors. Pairs use equal weights throughout. Maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.2}
+\caption*{\textbf{Table B.2.} Information ratio by signal and energy sub-sector, full sample and sub-periods, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Sub-sector} & \textbf{Signal} & \textbf{Full} & \textbf{2012–16} & \textbf{2017–21} & \textbf{2022–26} \\
+\midrule
+Petroleum & Momentum & 0.63 & 0.60 & 0.72 & 0.57 \\
+Petroleum & Carry & 0.51 & 0.51 & 0.69 & 0.36 \\
+Petroleum & Carry-Momentum & 0.84 & 1.03 & 1.05 & 0.55 \\
+Petroleum & Value & \ensuremath{-}0.11 & \ensuremath{-}0.39 & 0.13 & \ensuremath{-}0.11 \\
+Petroleum & Skewness & 0.42 & \ensuremath{-}0.32 & 0.60 & 0.89 \\
+Gas and Emissions & Momentum & 0.29 & \ensuremath{-}0.25 & 1.39 & \ensuremath{-}0.11 \\
+Gas and Emissions & Carry & 0.44 & 0.41 & 1.07 & 0.05 \\
+Gas and Emissions & Carry-Momentum & 0.51 & 0.15 & 1.27 & 0.24 \\
+Gas and Emissions & Value & \ensuremath{-}0.13 & \ensuremath{-}0.09 & \ensuremath{-}0.83 & 0.50 \\
+Gas and Emissions & Skewness & 0.31 & 0.69 & 0.31 & 0.14 \\
+NGL & Momentum & 0.94 & 0.79 & 1.64 & 0.34 \\
+NGL & Carry & 0.88 & 1.12 & 1.05 & 0.46 \\
+NGL & Carry-Momentum & 0.94 & 0.75 & 0.97 & 1.16 \\
+NGL & Value & 0.07 & \ensuremath{-}0.42 & \ensuremath{-}0.01 & 0.93 \\
+NGL & Skewness & 0.16 & \ensuremath{-}0.73 & 1.05 & 0.07 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:B.1}
+\includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{figs/fig_B_1.png}
+\caption*{\textbf{Figure B.1.} Value of USD 100 invested in each signal and in the five-signal portfolio, by energy sub-sector, before costs (log scale)}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.3}
+\caption*{\textbf{Table B.3.} Information ratio by product and signal, energy sub-sectors, 2012–2026, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Asset class} & \textbf{Product} & \textbf{Mom.} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skew.} & \textbf{Five-signal} & \textbf{Inverse vol} \\
+\midrule
+Petroleum & WTI & 0.51 & 0.17 & 0.89 & \ensuremath{-}0.06 & 0.33 & 0.87 & 0.92 \\
+Petroleum & Brent & 0.45 & 0.30 & 0.53 & 0.04 & 0.40 & 0.73 & 0.73 \\
+Petroleum & RBOB & 0.31 & 0.35 & 0.39 & \ensuremath{-}0.11 & 0.34 & 0.60 & 0.61 \\
+Petroleum & Heating Oil & 0.68 & 0.61 & 0.36 & \ensuremath{-}0.22 & 0.26 & 0.73 & 0.75 \\
+Petroleum & Gasoil & 0.66 & 0.63 & 0.72 & \ensuremath{-}0.14 & 0.43 & 0.96 & 0.96 \\
+Gas and Emissions & US Natural Gas & 0.04 & 0.28 & 0.32 & \ensuremath{-}0.10 & \ensuremath{-}0.39 & 0.03 & 0.01 \\
+Gas and Emissions & TTF & 0.53 & 0.60 & 0.50 & \ensuremath{-}0.07 & 0.65 & 0.84 & 0.81 \\
+Gas and Emissions & UK Gas & 0.34 & 0.27 & 0.22 & 0.03 & 0.40 & 0.55 & 0.48 \\
+Gas and Emissions & EUA & \ensuremath{-}0.20 & \ensuremath{-}0.08 & 0.19 & \ensuremath{-}0.22 & 0.08 & \ensuremath{-}0.11 & \ensuremath{-}0.11 \\
+NGL & Ethane & 0.85 & 0.28 & 0.20 & \ensuremath{-}0.09 & 0.28 & 0.58 & 0.51 \\
+NGL & Propane & 0.70 & 0.99 & 0.90 & 0.02 & \ensuremath{-}0.07 & 1.04 & 0.94 \\
+NGL & Butane & 1.15 & 0.96 & 0.57 & 0.26 & \ensuremath{-}0.05 & 1.18 & 1.18 \\
+NGL & Natural Gasoline & 0.07 & 0.23 & 0.86 & 0.07 & 0.27 & 0.67 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.4}
+\caption*{\textbf{Table B.4.} Product five-signal portfolios, energy sub-sectors: stability over time and contribution, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccclcccc}
+\toprule
+\textbf{Product} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Years positive} & \textbf{Best year} & \textbf{IR without best year} & \textbf{Best three years' share} & \textbf{Share of sub-sector return} \\
+\midrule
+WTI & 0.74 & 1.23 & 0.64 & 10 of 15 & 2020 & 0.68 & 72\% & 24\% \\
+Brent & 0.66 & 1.52 & 0.12 & 11 of 15 & 2020 & 0.55 & 79\% & 19\% \\
+RBOB & \ensuremath{-}0.16 & 1.21 & 0.72 & 9 of 15 & 2020 & 0.38 & 96\% & 14\% \\
+Heating Oil & 0.27 & 1.11 & 0.78 & 10 of 15 & 2020 & 0.48 & 90\% & 17\% \\
+Gasoil & 0.31 & 1.21 & 1.29 & 11 of 15 & 2020 & 0.78 & 68\% & 25\% \\
+US Natural Gas & 0.20 & \ensuremath{-}0.24 & 0.12 & 7 of 15 & 2022 & \ensuremath{-}0.09 & 793\% & 2\% \\
+TTF & 0.71 & 1.76 & 0.56 & 13 of 15 & 2021 & 0.62 & 68\% & 63\% \\
+UK Gas & 0.79 & 1.35 & 0.10 & 11 of 15 & 2021 & 0.37 & 81\% & 41\% \\
+EUA & \ensuremath{-}0.22 & 0.15 & \ensuremath{-}0.24 & 7 of 15 & 2021 & \ensuremath{-}0.21 &  & \ensuremath{-}7\% \\
+Ethane & 0.23 & 1.18 & 0.28 & 10 of 15 & 2018 & 0.44 & 76\% & 21\% \\
+Propane & 0.95 & 1.24 & 0.91 & 12 of 15 & 2021 & 0.89 & 52\% & 29\% \\
+Butane & 0.55 & 1.79 & 1.13 & 13 of 15 & 2020 & 1.05 & 52\% & 31\% \\
+Natural Gasoline & \ensuremath{-}0.11 & 1.35 & 0.66 & 10 of 15 & 2026 & 0.49 & 75\% & 19\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: As \hyperref[tab:A.3]{Table A.3}. Best three years' share: the summed log return of the three best calendar years as a share of the total, shown only when the total is positive.\end{minipage}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering\phantomsection\label{fig:B.2}
+\includegraphics[width=0.92\textwidth,height=0.62\textheight,keepaspectratio]{figs/fig_B_2.png}
+\caption*{\textbf{Figure B.2.} Value of USD 100 invested in each product's five-signal portfolio, energy sub-sectors, before costs (log scale)}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.5}
+\caption*{\textbf{Table B.5.} Long and short legs: summed log return of each signal on long and on short days, 2012–2026, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Product} & \textbf{Momentum} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skewness} \\
+\midrule
+WTI & 1.47 / 1.64 & 0.49 / 0.66 & 2.46 / 2.63 & \ensuremath{-}0.58 / 0.24 & 0.89 / 1.06 \\
+Brent & 1.39 / 0.87 & 1.03 / 0.51 & 1.57 / 1.05 & \ensuremath{-}0.18 / 0.36 & 1.27 / 0.74 \\
+RBOB & 1.40 / 0.20 & 1.49 / 0.30 & 1.60 / 0.40 & 0.09 / \ensuremath{-}0.63 & 1.44 / 0.25 \\
+Heating Oil & 2.18 / 0.94 & 2.03 / 0.79 & 1.49 / 0.25 & \ensuremath{-}0.15 / \ensuremath{-}0.88 & 1.24 / 0.00 \\
+Gasoil & 2.35 / 0.95 & 2.28 / 0.89 & 2.47 / 1.07 & 0.06 / \ensuremath{-}0.80 & 1.82 / 0.42 \\
+US Natural Gas & \ensuremath{-}1.84 / 2.13 & \ensuremath{-}1.00 / 2.96 & \ensuremath{-}0.87 / 3.10 & \ensuremath{-}1.41 / 0.75 & \ensuremath{-}3.61 / 0.35 \\
+TTF & 1.23 / 2.86 & 1.35 / 3.27 & 0.99 / 2.91 & \ensuremath{-}0.65 / 0.01 & 1.54 / 3.45 \\
+UK Gas & \ensuremath{-}0.49 / 3.44 & \ensuremath{-}0.76 / 3.13 & \ensuremath{-}0.97 / 2.92 & \ensuremath{-}1.49 / 1.73 & \ensuremath{-}0.21 / 3.68 \\
+EUA & 0.49 / \ensuremath{-}1.96 & 0.85 / \ensuremath{-}1.41 & 1.79 / \ensuremath{-}0.47 & 0.24 / \ensuremath{-}1.84 & 1.40 / \ensuremath{-}0.86 \\
+Ethane & 1.12 / 3.50 & \ensuremath{-}0.33 / 2.05 & \ensuremath{-}0.58 / 1.79 & \ensuremath{-}0.80 / 0.25 & \ensuremath{-}0.34 / 2.04 \\
+Propane & 1.53 / 1.85 & 2.14 / 2.46 & 1.95 / 2.28 & 0.05 / 0.03 & \ensuremath{-}0.36 / \ensuremath{-}0.04 \\
+Butane & 3.16 / 1.91 & 2.79 / 1.54 & 2.00 / 0.75 & 1.05 / 0.09 & 0.48 / \ensuremath{-}0.77 \\
+Natural Gasoline & 0.41 / 0.00 & 0.85 / 0.44 & 2.39 / 1.98 & 0.09 / 0.25 & 0.95 / 0.54 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Each cell shows the summed daily log return earned while the signal was long, then while it was short (log units; 1.00 is a doubling).\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.6}
+\caption*{\textbf{Table B.6.} Return by state of the futures curve: annualized log return on backwardation and on contango days (\%), before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Product} & \textbf{Days in contango} & \textbf{Momentum} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skewness} \\
+\midrule
+WTI & 35\% & 10.8 / 40.5 & \ensuremath{-}0.3 / 22.7 & 24.0 / 54.0 & 9.1 / \ensuremath{-}23.4 & 22.4 / \ensuremath{-}3.9 \\
+Brent & 28\% & 2.8 / 46.4 & 3.3 / 28.1 & 6.1 / 46.3 & 11.7 / \ensuremath{-}25.9 & 18.9 / \ensuremath{-}1.2 \\
+RBOB & 21\% & 5.0 / 32.6 & 10.0 / 20.1 & 9.5 / 28.5 & 2.8 / \ensuremath{-}27.7 & 17.1 / \ensuremath{-}9.2 \\
+Heating Oil & 37\% & 14.9 / 31.5 & 9.6 / 34.7 & 5.3 / 22.4 & \ensuremath{-}9.2 / \ensuremath{-}3.4 & 16.5 / \ensuremath{-}4.7 \\
+Gasoil & 35\% & 15.2 / 33.0 & 18.3 / 27.6 & 17.1 / 36.7 & \ensuremath{-}1.6 / \ensuremath{-}11.5 & 22.7 / 3.4 \\
+US Natural Gas & 70\% & 22.4 / \ensuremath{-}7.2 & 34.0 / 4.4 & 51.3 / \ensuremath{-}0.7 & 15.5 / \ensuremath{-}12.8 & 4.2 / \ensuremath{-}33.4 \\
+TTF & 57\% & 10.1 / 52.2 & 50.2 / 22.5 & 38.8 / 22.0 & \ensuremath{-}14.8 / 2.5 & 8.5 / 60.5 \\
+UK Gas & 67\% & 15.7 / 21.5 & 17.5 / 14.9 & 8.6 / 14.9 & \ensuremath{-}25.7 / 15.0 & 64.6 / 3.5 \\
+EUA & 100\% & nan / \ensuremath{-}9.7 & nan / \ensuremath{-}3.7 & nan / 8.8 & nan / \ensuremath{-}10.6 & nan / 3.6 \\
+Ethane & 67\% & 53.9 / 21.3 & 37.6 / \ensuremath{-}0.3 & 28.8 / \ensuremath{-}1.7 & 2.2 / \ensuremath{-}7.1 & 49.4 / \ensuremath{-}7.1 \\
+Propane & 37\% & 20.2 / 27.0 & 30.8 / 31.3 & 34.6 / 18.2 & 17.5 / \ensuremath{-}27.2 & 13.2 / \ensuremath{-}28.5 \\
+Butane & 18\% & 31.8 / 48.0 & 21.8 / 63.8 & 15.4 / 33.6 & 22.3 / \ensuremath{-}56.9 & 8.4 / \ensuremath{-}47.7 \\
+Natural Gasoline & 24\% & 3.2 / 1.2 & 11.3 / 2.1 & 23.6 / 48.7 & 7.7 / \ensuremath{-}14.6 & 16.7 / \ensuremath{-}10.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Each cell shows the backwardation-day value, then the contango-day value. Curve state from the long tenor pair: F1/F13 (Petroleum, US Natural Gas, TTF, UK Gas), F1/F5 (EUA), F2/F14 (NGL).\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.7}
+\caption*{\textbf{Table B.7.} Mean slope of the front of the curve by calendar month, ln(near/far) in percent, 2012–2026}
+\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccccccccccc}
+\toprule
+\textbf{Product} & \textbf{Spread} & \textbf{Jan} & \textbf{Feb} & \textbf{Mar} & \textbf{Apr} & \textbf{May} & \textbf{Jun} & \textbf{Jul} & \textbf{Aug} & \textbf{Sep} & \textbf{Oct} & \textbf{Nov} & \textbf{Dec} \\
+\midrule
+WTI & F1/F3 & \ensuremath{-}0.6 & \ensuremath{-}0.9 & \ensuremath{-}0.7 & \ensuremath{-}1.9 & 0.3 & 0.7 & 1.2 & 0.5 & 0.8 & 0.2 & \ensuremath{-}0.5 & \ensuremath{-}0.8 \\
+Brent & F1/F3 & 0.2 & 0.5 & 0.5 & 0.1 & 0.8 & 0.8 & 1.0 & 0.7 & 1.1 & 0.6 & 0.2 & 0.0 \\
+RBOB & F1/F3 & \ensuremath{-}10.3 & \ensuremath{-}9.8 & 0.5 & 0.9 & 2.4 & 3.0 & 9.9 & 9.7 & 4.6 & 2.7 & 1.1 & \ensuremath{-}1.2 \\
+Heating Oil & F1/F3 & 2.0 & 1.9 & 2.1 & 0.8 & 0.2 & \ensuremath{-}0.1 & 0.0 & 0.1 & 0.9 & 1.0 & 0.7 & 0.6 \\
+Gasoil & F1/F3 & 0.6 & 1.1 & 2.6 & 0.8 & 0.3 & 0.6 & 0.9 & 0.7 & 1.7 & 1.7 & 0.9 & \ensuremath{-}0.0 \\
+US Natural Gas & F1/F2 & 5.2 & \ensuremath{-}0.6 & \ensuremath{-}2.4 & \ensuremath{-}4.2 & \ensuremath{-}4.0 & \ensuremath{-}1.3 & \ensuremath{-}0.1 & \ensuremath{-}2.1 & \ensuremath{-}5.4 & \ensuremath{-}8.0 & \ensuremath{-}3.5 & 1.8 \\
+TTF & F1/F2 & 0.9 & 1.2 & 0.5 & \ensuremath{-}0.5 & \ensuremath{-}0.9 & \ensuremath{-}1.4 & \ensuremath{-}2.8 & \ensuremath{-}5.8 & \ensuremath{-}7.2 & \ensuremath{-}3.5 & \ensuremath{-}1.5 & \ensuremath{-}0.5 \\
+UK Gas & F1/F2 & 2.7 & 2.4 & 2.0 & 0.2 & \ensuremath{-}1.8 & \ensuremath{-}3.5 & \ensuremath{-}5.3 & \ensuremath{-}6.0 & \ensuremath{-}11.6 & \ensuremath{-}7.4 & \ensuremath{-}3.0 & \ensuremath{-}0.7 \\
+EUA & F1/F2 & \ensuremath{-}0.5 & \ensuremath{-}0.5 & \ensuremath{-}0.4 & \ensuremath{-}0.4 & \ensuremath{-}0.5 & \ensuremath{-}0.4 & \ensuremath{-}0.4 & \ensuremath{-}0.4 & \ensuremath{-}0.4 & \ensuremath{-}0.6 & \ensuremath{-}0.6 & \ensuremath{-}0.5 \\
+Ethane & F2/F4 & 1.7 & 1.5 & \ensuremath{-}0.2 & \ensuremath{-}1.9 & \ensuremath{-}1.5 & \ensuremath{-}2.4 & \ensuremath{-}3.4 & \ensuremath{-}2.9 & \ensuremath{-}1.8 & \ensuremath{-}1.5 & \ensuremath{-}2.2 & \ensuremath{-}0.6 \\
+Propane & F2/F4 & 5.8 & 4.3 & 1.4 & \ensuremath{-}0.3 & \ensuremath{-}1.2 & \ensuremath{-}2.9 & \ensuremath{-}2.4 & \ensuremath{-}2.4 & \ensuremath{-}1.0 & \ensuremath{-}1.1 & \ensuremath{-}0.2 & 3.5 \\
+Butane & F2/F4 & 9.8 & 5.3 & 2.0 & 0.2 & \ensuremath{-}0.9 & \ensuremath{-}2.5 & \ensuremath{-}1.9 & \ensuremath{-}1.1 & \ensuremath{-}0.0 & 0.5 & 2.7 & 7.3 \\
+Natural Gasoline & F2/F4 & 1.3 & 1.7 & 2.5 & 0.8 & 0.2 & \ensuremath{-}1.2 & \ensuremath{-}0.1 & 0.1 & 0.3 & \ensuremath{-}0.0 & 0.1 & 1.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Positive values are backwardation. For the NGL swaps F2 is the first tradable contract.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.8}
+\caption*{\textbf{Table B.8.} Position changes per year by product and signal, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Product} & \textbf{Momentum} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skewness} \\
+\midrule
+WTI & 24.7 & 20.6 & 44.6 & 10.3 & 4.1 \\
+Brent & 25.8 & 23.6 & 51.0 & 9.8 & 2.1 \\
+RBOB & 29.3 & 23.1 & 47.6 & 9.4 & 2.7 \\
+Heating Oil & 28.4 & 25.5 & 44.5 & 9.9 & 6.5 \\
+Gasoil & 26.6 & 31.2 & 48.4 & 11.4 & 5.0 \\
+US Natural Gas & 31.3 & 23.3 & 53.3 & 16.3 & 3.0 \\
+TTF & 25.9 & 14.6 & 53.2 & 9.1 & 6.1 \\
+UK Gas & 29.7 & 17.0 & 50.4 & 8.4 & 5.1 \\
+EUA & 31.0 & 28.1 & 65.1 & 7.3 & 7.3 \\
+Ethane & 25.0 & 21.0 & 49.4 & 6.7 & 8.4 \\
+Propane & 22.1 & 15.6 & 35.4 & 7.3 & 3.5 \\
+Butane & 20.6 & 17.9 & 39.6 & 9.9 & 4.6 \\
+Natural Gasoline & 29.9 & 20.4 & 47.2 & 7.6 & 4.6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Sum of absolute daily changes in position divided by the number of years; a switch from long to short counts as two units; roll trades are excluded.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.9}
+\caption*{\textbf{Table B.9.} Correlation of the daily returns of the product five-signal portfolios, energy, 2012–2026}
+\scriptsize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccccccc}
+\toprule
+ & \textbf{WTI} & \textbf{Brent} & \textbf{RBOB} & \textbf{HO} & \textbf{GO} & \textbf{USNG} & \textbf{TTF} & \textbf{UKG} & \textbf{EUA} & \textbf{C2} & \textbf{C3} & \textbf{C4} & \textbf{NG} \\
+\midrule
+WTI & 1.00 & 0.78 & 0.47 & 0.52 & 0.48 & 0.03 & 0.09 & 0.08 & 0.06 & 0.07 & 0.20 & 0.30 & 0.57 \\
+Brent & 0.78 & 1.00 & 0.47 & 0.60 & 0.51 & 0.04 & 0.10 & 0.09 & 0.03 & 0.07 & 0.22 & 0.26 & 0.55 \\
+RBOB & 0.47 & 0.47 & 1.00 & 0.42 & 0.35 & 0.01 & 0.06 & 0.07 & 0.06 & 0.07 & 0.21 & 0.23 & 0.46 \\
+Heating Oil & 0.52 & 0.60 & 0.42 & 1.00 & 0.65 & 0.04 & 0.09 & 0.07 & 0.04 & 0.07 & 0.19 & 0.24 & 0.44 \\
+Gasoil & 0.48 & 0.51 & 0.35 & 0.65 & 1.00 & 0.03 & 0.08 & 0.06 & 0.01 & 0.05 & 0.18 & 0.20 & 0.38 \\
+US Natural Gas & 0.03 & 0.04 & 0.01 & 0.04 & 0.03 & 1.00 & 0.05 & 0.06 & 0.03 & 0.26 & 0.05 & 0.02 & 0.02 \\
+TTF & 0.09 & 0.10 & 0.06 & 0.09 & 0.08 & 0.05 & 1.00 & 0.78 & 0.02 & 0.06 & 0.06 & 0.05 & 0.07 \\
+UK Gas & 0.08 & 0.09 & 0.07 & 0.07 & 0.06 & 0.06 & 0.78 & 1.00 & 0.02 & 0.05 & 0.07 & 0.03 & 0.06 \\
+EUA & 0.06 & 0.03 & 0.06 & 0.04 & 0.01 & 0.03 & 0.02 & 0.02 & 1.00 & 0.06 & 0.04 & 0.06 & 0.05 \\
+Ethane & 0.07 & 0.07 & 0.07 & 0.07 & 0.05 & 0.26 & 0.06 & 0.05 & 0.06 & 1.00 & 0.17 & 0.11 & 0.09 \\
+Propane & 0.20 & 0.22 & 0.21 & 0.19 & 0.18 & 0.05 & 0.06 & 0.07 & 0.04 & 0.17 & 1.00 & 0.54 & 0.30 \\
+Butane & 0.30 & 0.26 & 0.23 & 0.24 & 0.20 & 0.02 & 0.05 & 0.03 & 0.06 & 0.11 & 0.54 & 1.00 & 0.36 \\
+Natural Gasoline & 0.57 & 0.55 & 0.46 & 0.44 & 0.38 & 0.02 & 0.07 & 0.06 & 0.05 & 0.09 & 0.30 & 0.36 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: HO Heating Oil, GO Gasoil, USNG US Natural Gas, UKG UK Gas, C2 Ethane, C3 Propane, C4 Butane, NG Natural Gasoline.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.10}
+\caption*{\textbf{Table B.10.} Calendar-year log return of the energy sub-sector portfolios (\%), before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Year} & \textbf{Petroleum} & \textbf{Gas and Emissions} & \textbf{NGL} & \textbf{All three sub-sectors} \\
+\midrule
+2012 & 2.4 & \ensuremath{-}13.2 & 9.7 & \ensuremath{-}0.3 \\
+2013 & 0.7 & \ensuremath{-}1.9 & 2.9 & 0.5 \\
+2014 & 7.4 & 18.8 & 19.0 & 15.1 \\
+2015 & 9.0 & 1.4 & \ensuremath{-}14.5 & \ensuremath{-}1.3 \\
+2016 & 4.6 & 12.3 & 10.2 & 9.0 \\
+2017 & 2.4 & \ensuremath{-}12.1 & 5.3 & \ensuremath{-}1.5 \\
+2018 & 9.6 & \ensuremath{-}0.6 & 27.5 & 12.2 \\
+2019 & \ensuremath{-}2.8 & 12.2 & 14.6 & 8.0 \\
+2020 & 63.1 & 28.2 & 43.5 & 44.9 \\
+2021 & 24.5 & 56.8 & 31.6 & 37.7 \\
+2022 & 22.0 & 21.6 & 32.3 & 25.3 \\
+2023 & 4.6 & 17.0 & 11.2 & 11.0 \\
+2024 & \ensuremath{-}8.1 & 2.4 & \ensuremath{-}1.1 & \ensuremath{-}2.3 \\
+2025 & \ensuremath{-}6.1 & \ensuremath{-}11.4 & \ensuremath{-}11.9 & \ensuremath{-}9.8 \\
+2026 (to 30 Sep) & 48.7 & 2.0 & 27.0 & 25.9 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.11}
+\caption*{\textbf{Table B.11.} Energy portfolios against a passive long portfolio of the same contracts, monthly, 2012–2026, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Portfolio} & \textbf{Correlation} & \textbf{Beta} & \textbf{Variance explained} & \textbf{Return not explained, \% a year} & \textbf{IR of passive} & \textbf{Mean month, passive worst 10\% (\%)} & \textbf{Mean month, passive best 10\% (\%)} & \textbf{Mean month, other 80\% (\%)} \\
+\midrule
+Petroleum & 0.20 & 0.07 & 4\% & 11.9 & 0.17 & 2.7 & 5.3 & 0.3 \\
+Gas and Emissions & 0.06 & 0.03 & 0\% & 9.4 & \ensuremath{-}0.31 & 2.8 & 2.8 & 0.2 \\
+NGL & 0.21 & 0.08 & 4\% & 14.2 & \ensuremath{-}0.06 & 3.0 & 7.0 & 0.2 \\
+All three sub-sectors & 0.22 & 0.08 & 5\% & 12.1 & \ensuremath{-}0.11 & 2.1 & 4.8 & 0.4 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: The passive portfolio holds every contract of the sub-sector long with equal weights, built from the same continuous series and combined in the same stages. Beta and the unexplained return come from a regression of the strategy's monthly log return on the passive portfolio's.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.12}
+\caption*{\textbf{Table B.12.} Portfolio of all three sub-sectors and the passive long portfolio in four episodes, cumulative return (\%), before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Episode} & \textbf{From} & \textbf{To} & \textbf{All three sub-sectors} & \textbf{Passive long} \\
+\midrule
+Oil price collapse & 2014-07-01 & 2016-02-29 & 11.2 & \ensuremath{-}62.5 \\
+COVID crash & 2020-01-01 & 2020-04-30 & 24.8 & \ensuremath{-}48.8 \\
+Rally of 2021–22 & 2021-01-01 & 2022-06-30 & 63.2 & 195.0 \\
+Decline of 2022–23 & 2022-07-01 & 2023-06-30 & 30.1 & \ensuremath{-}50.0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.13}
+\caption*{\textbf{Table B.13.} Contribution of each sub-sector to the portfolio of all three sub-sectors, 2012–2026, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Sub-sector} & \textbf{Summed log return of the sub-sector (\%)} & \textbf{Share of the portfolio's return} \\
+\midrule
+Petroleum & 182.0 & 35\% \\
+Gas and Emissions & 133.6 & 26\% \\
+NGL & 207.5 & 40\% \\
+Portfolio & 174.4 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: As \hyperref[tab:A.4]{Table A.4}, with three sub-sectors each weighted one third.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.14}
+\caption*{\textbf{Table B.14.} Petroleum: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+WTI & Momentum & 0.51 & 0.74 & 0.55 & 0.32 & 23.5 & 46.2 & 61.3 \\
+WTI & Carry & 0.17 & 0.27 & 0.48 & \ensuremath{-}0.28 & 8.1 & 46.2 & 74.4 \\
+WTI & Carry-Momentum & 0.89 & 1.45 & 0.84 & 0.61 & 41.2 & 46.3 & 53.4 \\
+WTI & Value & \ensuremath{-}0.06 & \ensuremath{-}0.35 & \ensuremath{-}0.12 & 0.37 & \ensuremath{-}2.2 & 39.2 & 88.6 \\
+WTI & Skewness & 0.33 & \ensuremath{-}0.24 & 0.47 & 0.74 & 14.1 & 43.3 & 73.7 \\
+WTI & Five-signal portfolio & 0.87 & 0.74 & 1.23 & 0.64 & 16.0 & 18.3 & 29.1 \\
+WTI & Inverse-vol portfolio & 0.92 & 0.71 & 1.18 & 0.86 & 16.1 & 17.5 & 28.3 \\
+Brent & Momentum & 0.45 & 0.56 & 0.68 & 0.12 & 16.1 & 35.8 & 56.7 \\
+Brent & Carry & 0.30 & 0.59 & 0.76 & \ensuremath{-}0.35 & 10.8 & 35.8 & 74.3 \\
+Brent & Carry-Momentum & 0.53 & 0.94 & 1.06 & \ensuremath{-}0.26 & 18.9 & 35.9 & 80.3 \\
+Brent & Value & 0.04 & \ensuremath{-}0.42 & 0.16 & 0.44 & 1.2 & 32.0 & 75.1 \\
+Brent & Skewness & 0.40 & \ensuremath{-}0.04 & 0.70 & 0.53 & 14.3 & 35.7 & 55.6 \\
+Brent & Five-signal portfolio & 0.73 & 0.66 & 1.52 & 0.12 & 12.1 & 16.5 & 47.6 \\
+Brent & Inverse-vol portfolio & 0.73 & 0.53 & 1.54 & 0.20 & 11.4 & 15.7 & 42.6 \\
+RBOB & Momentum & 0.31 & 0.32 & 0.39 & 0.21 & 11.5 & 37.0 & 61.6 \\
+RBOB & Carry & 0.35 & 0.00 & 0.74 & 0.24 & 12.9 & 37.0 & 59.0 \\
+RBOB & Carry-Momentum & 0.39 & 0.00 & 0.44 & 0.75 & 14.5 & 36.9 & 57.6 \\
+RBOB & Value & \ensuremath{-}0.11 & \ensuremath{-}0.32 & 0.16 & \ensuremath{-}0.23 & \ensuremath{-}3.6 & 33.2 & 66.0 \\
+RBOB & Skewness & 0.34 & \ensuremath{-}0.33 & 0.52 & 0.84 & 12.2 & 36.2 & 77.7 \\
+RBOB & Five-signal portfolio & 0.60 & \ensuremath{-}0.16 & 1.21 & 0.72 & 9.3 & 15.4 & 34.2 \\
+RBOB & Inverse-vol portfolio & 0.61 & \ensuremath{-}0.22 & 1.20 & 0.86 & 9.1 & 14.9 & 34.7 \\
+Heating Oil & Momentum & 0.68 & 0.51 & 0.87 & 0.68 & 23.6 & 34.5 & 53.0 \\
+Heating Oil & Carry & 0.61 & 0.66 & 0.44 & 0.76 & 21.0 & 34.5 & 61.2 \\
+Heating Oil & Carry-Momentum & 0.36 & 0.35 & 0.56 & 0.22 & 12.5 & 34.5 & 60.1 \\
+Heating Oil & Value & \ensuremath{-}0.22 & \ensuremath{-}0.31 & 0.22 & \ensuremath{-}0.47 & \ensuremath{-}6.8 & 31.4 & 70.8 \\
+Heating Oil & Skewness & 0.26 & \ensuremath{-}0.47 & 0.45 & 0.75 & 8.8 & 34.4 & 67.1 \\
+Heating Oil & Five-signal portfolio & 0.73 & 0.27 & 1.11 & 0.78 & 11.3 & 15.5 & 27.2 \\
+Heating Oil & Inverse-vol portfolio & 0.75 & 0.19 & 1.26 & 0.84 & 11.2 & 14.8 & 29.3 \\
+Gasoil & Momentum & 0.66 & 0.36 & 0.65 & 0.95 & 24.4 & 36.8 & 43.8 \\
+Gasoil & Carry & 0.63 & 0.33 & 0.39 & 1.15 & 23.3 & 36.8 & 59.9 \\
+Gasoil & Carry-Momentum & 0.72 & 0.55 & 0.92 & 0.72 & 26.4 & 36.8 & 49.7 \\
+Gasoil & Value & \ensuremath{-}0.14 & \ensuremath{-}0.36 & 0.33 & \ensuremath{-}0.33 & \ensuremath{-}4.8 & 33.5 & 71.4 \\
+Gasoil & Skewness & 0.43 & \ensuremath{-}0.10 & 0.52 & 0.78 & 15.9 & 36.8 & 55.6 \\
+Gasoil & Five-signal portfolio & 0.96 & 0.31 & 1.21 & 1.29 & 16.5 & 17.1 & 26.3 \\
+Gasoil & Inverse-vol portfolio & 0.96 & 0.23 & 1.16 & 1.42 & 15.9 & 16.6 & 26.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.15}
+\caption*{\textbf{Table B.15.} Gas and Emissions: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+US Natural Gas & Momentum & 0.04 & 0.32 & 0.08 & \ensuremath{-}0.16 & 2.0 & 51.1 & 79.8 \\
+US Natural Gas & Carry & 0.28 & 0.74 & \ensuremath{-}0.16 & 0.37 & 14.2 & 51.0 & 60.0 \\
+US Natural Gas & Carry-Momentum & 0.32 & \ensuremath{-}0.03 & 0.11 & 0.85 & 16.4 & 51.1 & 69.2 \\
+US Natural Gas & Value & \ensuremath{-}0.10 & \ensuremath{-}0.12 & 0.10 & \ensuremath{-}0.21 & \ensuremath{-}4.4 & 45.0 & 82.5 \\
+US Natural Gas & Skewness & \ensuremath{-}0.39 & \ensuremath{-}0.32 & \ensuremath{-}0.54 & \ensuremath{-}0.33 & \ensuremath{-}19.9 & 51.2 & 97.6 \\
+US Natural Gas & Five-signal portfolio & 0.03 & 0.20 & \ensuremath{-}0.24 & 0.12 & 0.8 & 22.8 & 41.9 \\
+US Natural Gas & Inverse-vol portfolio & 0.01 & 0.16 & \ensuremath{-}0.26 & 0.10 & 0.2 & 21.9 & 43.8 \\
+TTF & Momentum & 0.53 & 0.34 & 1.47 & 0.16 & 31.1 & 59.1 & 82.5 \\
+TTF & Carry & 0.60 & 0.09 & 1.51 & 0.39 & 35.7 & 59.5 & 90.7 \\
+TTF & Carry-Momentum & 0.50 & 0.10 & 1.82 & 0.03 & 29.4 & 59.5 & 80.8 \\
+TTF & Value & \ensuremath{-}0.07 & \ensuremath{-}0.03 & \ensuremath{-}0.65 & 0.45 & \ensuremath{-}4.2 & 56.8 & 98.5 \\
+TTF & Skewness & 0.65 & 1.40 & 0.76 & 0.49 & 39.1 & 60.3 & 85.5 \\
+TTF & Five-signal portfolio & 0.84 & 0.71 & 1.76 & 0.56 & 25.2 & 29.9 & 66.1 \\
+TTF & Inverse-vol portfolio & 0.81 & 0.72 & 1.71 & 0.54 & 24.1 & 29.7 & 66.4 \\
+UK Gas & Momentum & 0.34 & 0.18 & 1.41 & \ensuremath{-}0.07 & 21.8 & 64.4 & 94.9 \\
+UK Gas & Carry & 0.27 & 0.48 & 1.62 & \ensuremath{-}0.31 & 17.2 & 64.5 & 93.7 \\
+UK Gas & Carry-Momentum & 0.22 & 0.30 & 0.81 & \ensuremath{-}0.09 & 14.0 & 64.8 & 88.7 \\
+UK Gas & Value & 0.03 & \ensuremath{-}0.22 & \ensuremath{-}0.53 & 0.67 & 1.6 & 62.1 & 96.7 \\
+UK Gas & Skewness & 0.40 & 1.20 & 0.41 & 0.26 & 26.2 & 65.5 & 86.2 \\
+UK Gas & Five-signal portfolio & 0.55 & 0.79 & 1.35 & 0.10 & 15.8 & 28.6 & 66.0 \\
+UK Gas & Inverse-vol portfolio & 0.48 & 0.71 & 1.23 & 0.06 & 13.5 & 28.1 & 65.0 \\
+EUA & Momentum & \ensuremath{-}0.20 & \ensuremath{-}0.66 & 0.81 & \ensuremath{-}0.40 & \ensuremath{-}9.2 & 46.6 & 94.9 \\
+EUA & Carry & \ensuremath{-}0.08 & \ensuremath{-}0.13 & 0.05 & \ensuremath{-}0.17 & \ensuremath{-}3.7 & 47.4 & 82.9 \\
+EUA & Carry-Momentum & 0.19 & 0.07 & 0.42 & 0.11 & 9.2 & 48.5 & 74.6 \\
+EUA & Value & \ensuremath{-}0.22 & 0.05 & \ensuremath{-}0.81 & 0.44 & \ensuremath{-}10.1 & 45.7 & 93.4 \\
+EUA & Skewness & 0.08 & 0.22 & 0.20 & \ensuremath{-}0.29 & 3.7 & 48.5 & 83.9 \\
+EUA & Five-signal portfolio & \ensuremath{-}0.11 & \ensuremath{-}0.22 & 0.15 & \ensuremath{-}0.24 & \ensuremath{-}2.3 & 21.6 & 62.6 \\
+EUA & Inverse-vol portfolio & \ensuremath{-}0.11 & \ensuremath{-}0.23 & 0.15 & \ensuremath{-}0.24 & \ensuremath{-}2.3 & 21.7 & 62.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.16}
+\caption*{\textbf{Table B.16.} NGL: every product by signal, full sample and sub-periods, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Product} & \textbf{Signal} & \textbf{IR full} & \textbf{IR 2012–16} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Ethane & Momentum & 0.85 & 0.57 & 1.29 & 0.70 & 36.9 & 43.4 & 53.0 \\
+Ethane & Carry & 0.28 & 0.79 & 0.04 & 0.11 & 12.3 & 43.5 & 76.0 \\
+Ethane & Carry-Momentum & 0.20 & 0.09 & 0.07 & 0.46 & 8.6 & 43.4 & 73.2 \\
+Ethane & Value & \ensuremath{-}0.09 & \ensuremath{-}0.49 & 0.32 & \ensuremath{-}0.03 & \ensuremath{-}3.7 & 39.9 & 85.5 \\
+Ethane & Skewness & 0.28 & \ensuremath{-}0.25 & 1.84 & \ensuremath{-}0.37 & 12.2 & 43.6 & 85.2 \\
+Ethane & Five-signal portfolio & 0.58 & 0.23 & 1.18 & 0.28 & 12.5 & 21.6 & 43.0 \\
+Ethane & Inverse-vol portfolio & 0.51 & 0.21 & 1.08 & 0.22 & 10.8 & 21.0 & 39.8 \\
+Propane & Momentum & 0.70 & 0.93 & 1.50 & \ensuremath{-}0.28 & 25.8 & 36.9 & 75.0 \\
+Propane & Carry & 0.99 & 1.70 & 1.03 & 0.33 & 36.6 & 36.9 & 58.0 \\
+Propane & Carry-Momentum & 0.90 & 0.80 & 0.61 & 1.45 & 33.2 & 36.9 & 51.3 \\
+Propane & Value & 0.02 & \ensuremath{-}0.33 & \ensuremath{-}0.41 & 1.49 & 0.6 & 32.9 & 85.4 \\
+Propane & Skewness & \ensuremath{-}0.07 & \ensuremath{-}0.66 & 0.55 & \ensuremath{-}0.09 & \ensuremath{-}2.7 & 36.8 & 91.5 \\
+Propane & Five-signal portfolio & 1.04 & 0.95 & 1.24 & 0.91 & 17.5 & 16.9 & 26.9 \\
+Propane & Inverse-vol portfolio & 0.94 & 0.71 & 1.03 & 1.07 & 15.3 & 16.4 & 26.9 \\
+Butane & Momentum & 1.15 & 1.06 & 1.67 & 0.70 & 41.0 & 35.7 & 54.1 \\
+Butane & Carry & 0.96 & 1.01 & 1.37 & 0.49 & 34.2 & 35.7 & 53.8 \\
+Butane & Carry-Momentum & 0.57 & 0.40 & 0.84 & 0.45 & 20.5 & 35.6 & 51.8 \\
+Butane & Value & 0.26 & \ensuremath{-}0.12 & 0.13 & 1.05 & 8.1 & 31.3 & 72.7 \\
+Butane & Skewness & \ensuremath{-}0.05 & \ensuremath{-}0.79 & 0.17 & 0.52 & \ensuremath{-}1.9 & 35.4 & 94.6 \\
+Butane & Five-signal portfolio & 1.18 & 0.55 & 1.79 & 1.13 & 19.3 & 16.4 & 30.7 \\
+Butane & Inverse-vol portfolio & 1.18 & 0.58 & 1.78 & 1.09 & 18.2 & 15.4 & 30.6 \\
+Natural Gasoline & Momentum & 0.07 & \ensuremath{-}0.21 & 0.47 & \ensuremath{-}0.15 & 2.8 & 39.9 & 83.2 \\
+Natural Gasoline & Carry & 0.23 & \ensuremath{-}0.17 & 0.49 & 0.30 & 9.2 & 40.0 & 71.1 \\
+Natural Gasoline & Carry-Momentum & 0.86 & 0.66 & 1.26 & 0.63 & 34.5 & 40.2 & 55.1 \\
+Natural Gasoline & Value & 0.07 & \ensuremath{-}0.26 & \ensuremath{-}0.02 & 0.61 & 2.4 & 35.6 & 69.6 \\
+Natural Gasoline & Skewness & 0.27 & \ensuremath{-}0.18 & 0.58 & 0.36 & 10.6 & 39.5 & 64.3 \\
+Natural Gasoline & Five-signal portfolio & 0.67 & \ensuremath{-}0.11 & 1.35 & 0.66 & 11.3 & 16.9 & 34.9 \\
+Natural Gasoline & Inverse-vol portfolio & 0.79 & \ensuremath{-}0.07 & 1.28 & 0.87 & 13.3 & 16.9 & 34.9 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: Return is the annualized compound return and volatility the annualized volatility of simple returns, both over the full sample; maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.17}
+\caption*{\textbf{Table B.17.} Share of days in contango by sub-period, energy sub-sectors}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllcccc}
+\toprule
+\textbf{Group} & \textbf{Product} & \textbf{Pair} & \textbf{Full} & \textbf{2012–16} & \textbf{2017–21} & \textbf{2022–26} \\
+\midrule
+Petroleum & WTI & F1/F13 & 35\% & 62\% & 39\% & 2\% \\
+Petroleum & Brent & F1/F13 & 28\% & 48\% & 33\% & 1\% \\
+Petroleum & RBOB & F1/F13 & 21\% & 32\% & 31\% & 0\% \\
+Petroleum & Heating Oil & F1/F13 & 37\% & 56\% & 48\% & 7\% \\
+Petroleum & Gasoil & F1/F13 & 35\% & 55\% & 45\% & 3\% \\
+Gas and Emissions & US Natural Gas & F1/F13 & 70\% & 83\% & 49\% & 78\% \\
+Gas and Emissions & TTF & F1/F13 & 57\% & 82\% & 53\% & 43\% \\
+Gas and Emissions & UK Gas & F1/F13 & 67\% & 82\% & 57\% & 62\% \\
+Gas and Emissions & EUA & F1/F5 & 100\% & 100\% & 100\% & 100\% \\
+NGL & Ethane & F2/F14 & 67\% & 82\% & 58\% & 60\% \\
+NGL & Propane & F2/F14 & 37\% & 66\% & 19\% & 25\% \\
+NGL & Butane & F2/F14 & 18\% & 33\% & 10\% & 11\% \\
+NGL & Natural Gasoline & F2/F14 & 24\% & 44\% & 26\% & 2\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: As \hyperref[tab:A.9]{Table A.9}; NGL uses F2, the first tradable swap, and F14; EUA, a quarterly contract, uses F5.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:B.18}
+\caption*{\textbf{Table B.18.} Long and short legs of the five-signal portfolio of each product: summed log return on long days and on short days, 2012–2026, before costs}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Group} & \textbf{Product} & \textbf{Days long} & \textbf{Days short} & \textbf{Long days} & \textbf{Short days} & \textbf{Total} \\
+\midrule
+Petroleum & WTI & 54\% & 40\% & 0.95 & 1.24 & 2.19 \\
+ & Brent & 52\% & 42\% & 1.02 & 0.71 & 1.72 \\
+ & RBOB & 52\% & 43\% & 1.20 & 0.10 & 1.31 \\
+ & Heating Oil & 51\% & 43\% & 1.36 & 0.22 & 1.58 \\
+ & Gasoil & 53\% & 42\% & 1.80 & 0.51 & 2.30 \\
+ & \textbf{Average} & \textbf{53\%} & \textbf{42\%} & \textbf{1.26} & \textbf{0.56} & \textbf{1.82} \\
+Gas and Emissions & US Natural Gas & 52\% & 42\% & \ensuremath{-}1.75 & 1.86 & 0.11 \\
+ & TTF & 49\% & 48\% & 0.89 & 2.50 & 3.39 \\
+ & UK Gas & 49\% & 47\% & \ensuremath{-}0.78 & 2.98 & 2.19 \\
+ & EUA & 54\% & 42\% & 0.95 & \ensuremath{-}1.31 & \ensuremath{-}0.35 \\
+ & \textbf{Average} & \textbf{51\%} & \textbf{45\%} & \textbf{\ensuremath{-}0.17} & \textbf{1.51} & \textbf{1.34} \\
+NGL & Ethane & 59\% & 38\% & \ensuremath{-}0.19 & 1.93 & 1.74 \\
+ & Propane & 55\% & 39\% & 1.06 & 1.32 & 2.38 \\
+ & Butane & 56\% & 38\% & 1.90 & 0.71 & 2.60 \\
+ & Natural Gasoline & 53\% & 39\% & 0.94 & 0.64 & 1.58 \\
+ & \textbf{Average} & \textbf{55\%} & \textbf{39\%} & \textbf{0.93} & \textbf{1.15} & \textbf{2.07} \\
+Base Metals & Copper & 43\% & 49\% & 0.29 & \ensuremath{-}0.19 & 0.10 \\
+ & Aluminum & 40\% & 51\% & 0.14 & 0.33 & 0.47 \\
+ & Lead & 41\% & 45\% & \ensuremath{-}0.39 & 0.03 & \ensuremath{-}0.36 \\
+ & Zinc & 44\% & 45\% & 0.40 & \ensuremath{-}0.25 & 0.15 \\
+ & \textbf{Average} & \textbf{42\%} & \textbf{48\%} & \textbf{0.11} & \textbf{\ensuremath{-}0.02} & \textbf{0.09} \\
+Precious Metals & Gold & 45\% & 49\% & 0.33 & \ensuremath{-}0.36 & \ensuremath{-}0.03 \\
+ & Silver & 48\% & 48\% & 0.35 & \ensuremath{-}0.07 & 0.28 \\
+ & Platinum & 48\% & 43\% & 0.00 & 0.14 & 0.15 \\
+ & Palladium & 49\% & 49\% & \ensuremath{-}0.27 & \ensuremath{-}0.75 & \ensuremath{-}1.01 \\
+ & \textbf{Average} & \textbf{47\%} & \textbf{47\%} & \textbf{0.10} & \textbf{\ensuremath{-}0.26} & \textbf{\ensuremath{-}0.16} \\
+Agriculture & Corn & 53\% & 42\% & \ensuremath{-}0.21 & \ensuremath{-}0.14 & \ensuremath{-}0.36 \\
+ & Wheat & 41\% & 52\% & \ensuremath{-}0.69 & 0.33 & \ensuremath{-}0.35 \\
+ & Soybean & 50\% & 44\% & 0.42 & \ensuremath{-}0.50 & \ensuremath{-}0.08 \\
+ & Coffee & 46\% & 49\% & 0.12 & \ensuremath{-}0.01 & 0.10 \\
+ & Live Cattle & 47\% & 48\% & 0.04 & \ensuremath{-}0.61 & \ensuremath{-}0.57 \\
+ & Sugar & 42\% & 54\% & \ensuremath{-}0.47 & 0.35 & \ensuremath{-}0.12 \\
+ & \textbf{Average} & \textbf{46\%} & \textbf{48\%} & \textbf{\ensuremath{-}0.13} & \textbf{\ensuremath{-}0.10} & \textbf{\ensuremath{-}0.23} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: For each product, the average over its five signals of the summed log return earned while the signal was long (long days) and short (short days); the two columns add to the total, the summed log return of the five-signal portfolio. Days long and days short are the average share of days on which a signal held a long and a short position; on the remaining days it held none. Group averages are simple averages of the products. US Natural Gas appears in Gas and Emissions.\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection*{Appendix C. Liquidity, Transaction Costs and Capacity (Section 6)}
+\addcontentsline{toc}{subsection}{Appendix C. Liquidity, Transaction Costs and Capacity (Section 6)}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:C.1}
+\caption*{\textbf{Table C.1.} Inputs of the liquidity metric, Calendar 2025}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Product} & \textbf{Multiplier (units)} & \textbf{Price (USD per unit)} & \textbf{Daily vol. \ensuremath{\sigma_{25}}} & \textbf{ADV, strip (lots)} & \textbf{ADV, held contract (lots)} & \textbf{Days with a trade} & \textbf{V, strip (USD m a day)} & \textbf{V, held contract (USD m a day)} & \textbf{L (days)} \\
+\midrule
+WTI & 1,000 & 64.462 & 1.93\% & 837,025 & 274,754 & 100\% & 53,956.2 & 17,711.1 & 0.000962 \\
+Brent & 1,000 & 67.652 & 1.75\% & 1,116,127 & 332,388 & 100\% & 75,507.9 & 22,486.7 & 0.000755 \\
+RBOB & 42,000 & 2.024 & 1.60\% & 188,064 & 67,175 & 100\% & 15,983.3 & 5,709.1 & 0.00391 \\
+Heating Oil & 42,000 & 2.276 & 1.88\% & 195,204 & 65,391 & 100\% & 18,658.6 & 6,250.4 & 0.00284 \\
+Gasoil & 100 & 676.379 & 2.10\% & 351,370 & 79,944 & 100\% & 23,765.9 & 5,407.3 & 0.00201 \\
+US Natural Gas & 10,000 & 3.683 & 3.52\% & 515,680 & 143,514 & 100\% & 18,992.9 & 5,285.8 & 0.0015 \\
+TTF & 730.5 & 41.197 & 2.61\% & 270,092 & 57,693 & 99\% & 8,128.3 & 1,736.2 & 0.00472 \\
+UK Gas & 30,416.7 & 1.188 & 2.72\% & 31,979 & 9,179 & 100\% & 1,155.9 & 331.8 & 0.0318 \\
+EUA & 1,000 & 83.929 & 1.55\% & 30,103 & 8,645 & 99\% & 2,526.5 & 725.6 & 0.0255 \\
+Ethane & 42,000 & 0.255 & 2.70\% & 4,483 & 1,071 & 99\% & 48.0 & 11.5 & 0.773 \\
+Propane & 42,000 & 0.740 & 1.89\% & 19,181 & 4,412 & 100\% & 596.5 & 137.2 & 0.0889 \\
+Butane & 42,000 & 0.900 & 1.65\% & 5,648 & 1,379 & 100\% & 213.5 & 52.2 & 0.284 \\
+Natural Gasoline & 42,000 & 1.331 & 1.74\% & 835 & 183 & 99\% & 46.7 & 10.2 & 1.23 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: 12-month strip unless stated; NGL volume is CME plus ICE, with price and volatility volume-weighted across the two exchanges. Prices in euros and pence are converted at 2025 average rates. L uses K = USD 1 million of daily risk; a lower L is a more liquid market.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:C.2}
+\caption*{\textbf{Table C.2.} Capital at which one unit of one signal reaches the 10\% threshold}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Product} & \textbf{Sub-sector} & \textbf{V (USD m a day)} & \textbf{Portfolio of all three sub-sectors (USD m)} & \textbf{Sub-sector on its own (USD m)} \\
+\midrule
+WTI & Petroleum & 53,956 & 404,672 & 134,891 \\
+Brent & Petroleum & 75,508 & 566,310 & 188,770 \\
+RBOB & Petroleum & 15,983 & 119,875 & 39,958 \\
+Heating Oil & Petroleum & 18,659 & 139,940 & 46,647 \\
+Gasoil & Petroleum & 23,766 & 178,244 & 59,415 \\
+US Natural Gas & Gas and Emissions & 18,993 & 113,958 & 37,986 \\
+TTF & Gas and Emissions & 8,128 & 48,770 & 16,257 \\
+UK Gas & Gas and Emissions & 1,156 & 6,936 & 2,312 \\
+EUA & Gas and Emissions & 2,527 & 15,159 & 5,053 \\
+Ethane & NGL & 48 & 288 & 96 \\
+Propane & NGL & 597 & 3,579 & 1,193 \\
+Butane & NGL & 214 & 1,281 & 427 \\
+Natural Gasoline & NGL & 47 & 280 & 93 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: One unit of one signal is C \ensuremath{\times} w / 5, with w the product's share of capital. A net trade can be several units, so the penalty can start at lower capital.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:C.3}
+\caption*{\textbf{Table C.3.} Information ratio under flat transaction costs, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Portfolio} & \textbf{0 bps} & \textbf{5 bps} & \textbf{10 bps} & \textbf{20 bps} \\
+\midrule
+Petroleum & 1.00 & 0.95 & 0.89 & 0.78 \\
+Gas and Emissions & 0.59 & 0.54 & 0.50 & 0.41 \\
+NGL & 1.28 & 1.22 & 1.17 & 1.06 \\
+Petroleum + Gas and Emissions & 1.03 & 0.97 & 0.90 & 0.77 \\
+All three sub-sectors & 1.32 & 1.25 & 1.17 & 1.03 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: round-trip cost, charged on each product's net trade across its five signals.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:C.4}
+\caption*{\textbf{Table C.4.} Headline penalty: return, volatility, drawdown and information ratio by portfolio size, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Portfolio} & \textbf{Capital} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} & \textbf{IR} \\
+\midrule
+Petroleum & USD 100M & 12.4 & 13.1 & 21.4 & 0.95 \\
+Petroleum & USD 250M & 12.4 & 13.1 & 21.4 & 0.95 \\
+Petroleum & USD 500M & 12.4 & 13.1 & 21.4 & 0.95 \\
+Petroleum & USD 1B & 12.4 & 13.1 & 21.4 & 0.95 \\
+Gas and Emissions & USD 100M & 8.9 & 16.4 & 34.4 & 0.54 \\
+Gas and Emissions & USD 250M & 8.9 & 16.4 & 34.4 & 0.54 \\
+Gas and Emissions & USD 500M & 8.8 & 16.4 & 34.6 & 0.54 \\
+Gas and Emissions & USD 1B & 7.4 & 16.4 & 39.1 & 0.45 \\
+NGL & USD 100M & 2.6 & 11.9 & 39.6 & 0.22 \\
+NGL & USD 250M & \ensuremath{-}8.7 & 12.1 & 78.4 & \ensuremath{-}0.72 \\
+NGL & USD 500M & \ensuremath{-}17.2 & 12.2 & 94.3 & \ensuremath{-}1.40 \\
+NGL & USD 1B & \ensuremath{-}22.0 & 12.4 & 97.7 & \ensuremath{-}1.78 \\
+Petroleum + Gas and Emissions & USD 100M & 10.7 & 11.1 & 21.5 & 0.97 \\
+Petroleum + Gas and Emissions & USD 250M & 10.7 & 11.1 & 21.5 & 0.97 \\
+Petroleum + Gas and Emissions & USD 500M & 10.7 & 11.1 & 21.5 & 0.97 \\
+Petroleum + Gas and Emissions & USD 1B & 10.7 & 11.1 & 21.6 & 0.96 \\
+All three sub-sectors & USD 100M & 11.5 & 9.6 & 19.8 & 1.19 \\
+All three sub-sectors & USD 250M & 8.6 & 9.6 & 25.0 & 0.90 \\
+All three sub-sectors & USD 500M & 5.8 & 9.6 & 30.1 & 0.60 \\
+All three sub-sectors & USD 1B & 2.3 & 9.7 & 35.8 & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: flat cost of 5 basis points plus the market-impact penalty with a 10\% threshold, Y = 1 and 12-month strip volume; capital is that of the portfolio shown. Maximum drawdown is shown as a positive percentage loss.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:C.5}
+\caption*{\textbf{Table C.5.} Information ratio of every energy portfolio under each variant of the penalty, 2012–2026}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Variant} & \textbf{Portfolio} & \textbf{USD 100M} & \textbf{USD 250M} & \textbf{USD 500M} & \textbf{USD 1B} \\
+\midrule
+Headline & Petroleum & 0.95 & 0.95 & 0.95 & 0.95 \\
+Headline & Gas and Emissions & 0.54 & 0.54 & 0.54 & 0.45 \\
+Headline & NGL & 0.22 & \ensuremath{-}0.72 & \ensuremath{-}1.40 & \ensuremath{-}1.78 \\
+Headline & Petroleum + Gas and Emissions & 0.97 & 0.97 & 0.97 & 0.96 \\
+Headline & Petroleum + NGL & 1.06 & 0.57 & 0.12 & \ensuremath{-}0.33 \\
+Headline & Gas and Emissions + NGL & 0.88 & 0.40 & \ensuremath{-}0.03 & \ensuremath{-}0.47 \\
+Headline & All three sub-sectors & 1.19 & 0.90 & 0.60 & 0.24 \\
+Threshold 5\% & Petroleum & 0.95 & 0.95 & 0.95 & 0.95 \\
+Threshold 5\% & Gas and Emissions & 0.54 & 0.54 & 0.48 & 0.21 \\
+Threshold 5\% & NGL & \ensuremath{-}0.00 & \ensuremath{-}0.92 & \ensuremath{-}1.60 & \ensuremath{-}1.90 \\
+Threshold 5\% & Petroleum + Gas and Emissions & 0.97 & 0.97 & 0.96 & 0.92 \\
+Threshold 5\% & Petroleum + NGL & 0.86 & 0.43 & \ensuremath{-}0.01 & \ensuremath{-}0.46 \\
+Threshold 5\% & Gas and Emissions + NGL & 0.69 & 0.27 & \ensuremath{-}0.16 & \ensuremath{-}0.64 \\
+Threshold 5\% & All three sub-sectors & 1.05 & 0.79 & 0.49 & 0.13 \\
+Threshold 20\% & Petroleum & 0.95 & 0.95 & 0.95 & 0.95 \\
+Threshold 20\% & Gas and Emissions & 0.54 & 0.54 & 0.54 & 0.54 \\
+Threshold 20\% & NGL & 0.70 & \ensuremath{-}0.42 & \ensuremath{-}1.14 & \ensuremath{-}1.48 \\
+Threshold 20\% & Petroleum + Gas and Emissions & 0.97 & 0.97 & 0.97 & 0.97 \\
+Threshold 20\% & Petroleum + NGL & 1.22 & 0.79 & 0.31 & \ensuremath{-}0.15 \\
+Threshold 20\% & Gas and Emissions + NGL & 1.04 & 0.61 & 0.15 & \ensuremath{-}0.29 \\
+Threshold 20\% & All three sub-sectors & 1.24 & 1.14 & 0.75 & 0.40 \\
+No threshold & Petroleum & 0.87 & 0.83 & 0.78 & 0.70 \\
+No threshold & Gas and Emissions & 0.24 & 0.07 & \ensuremath{-}0.12 & \ensuremath{-}0.37 \\
+No threshold & NGL & \ensuremath{-}0.42 & \ensuremath{-}1.19 & \ensuremath{-}1.75 & \ensuremath{-}2.01 \\
+No threshold & Petroleum + Gas and Emissions & 0.77 & 0.66 & 0.53 & 0.36 \\
+No threshold & Petroleum + NGL & 0.55 & 0.16 & \ensuremath{-}0.25 & \ensuremath{-}0.66 \\
+No threshold & Gas and Emissions + NGL & 0.26 & \ensuremath{-}0.19 & \ensuremath{-}0.65 & \ensuremath{-}1.14 \\
+No threshold & All three sub-sectors & 0.71 & 0.41 & 0.08 & \ensuremath{-}0.32 \\
+Y = 0.5 & Petroleum & 0.95 & 0.95 & 0.95 & 0.95 \\
+Y = 0.5 & Gas and Emissions & 0.54 & 0.54 & 0.54 & 0.50 \\
+Y = 0.5 & NGL & 0.71 & 0.19 & \ensuremath{-}0.22 & \ensuremath{-}0.46 \\
+Y = 0.5 & Petroleum + Gas and Emissions & 0.97 & 0.97 & 0.97 & 0.96 \\
+Y = 0.5 & Petroleum + NGL & 1.16 & 0.91 & 0.68 & 0.44 \\
+Y = 0.5 & Gas and Emissions + NGL & 0.98 & 0.74 & 0.51 & 0.27 \\
+Y = 0.5 & All three sub-sectors & 1.22 & 1.07 & 0.92 & 0.73 \\
+Held-contract volume & Petroleum & 0.95 & 0.95 & 0.95 & 0.95 \\
+Held-contract volume & Gas and Emissions & 0.54 & 0.47 & 0.15 & \ensuremath{-}0.40 \\
+Held-contract volume & NGL & \ensuremath{-}1.27 & \ensuremath{-}1.80 & \ensuremath{-}2.10 & \ensuremath{-}2.27 \\
+Held-contract volume & Petroleum + Gas and Emissions & 0.97 & 0.97 & 0.91 & 0.67 \\
+Held-contract volume & Petroleum + NGL & 0.25 & \ensuremath{-}0.34 & \ensuremath{-}0.61 & \ensuremath{-}0.84 \\
+Held-contract volume & Gas and Emissions + NGL & 0.09 & \ensuremath{-}0.48 & \ensuremath{-}0.79 & \ensuremath{-}1.20 \\
+Held-contract volume & All three sub-sectors & 0.67 & 0.21 & \ensuremath{-}0.07 & \ensuremath{-}0.32 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: flat cost of 5 basis points plus the penalty. Headline: threshold 10\%, Y = 1, participation measured against the 12-month strip. No threshold: the square-root law charged on the whole participation. Held-contract volume: participation measured against the volume of the contract the signals hold.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:C.6}
+\caption*{\textbf{Table C.6.} Annual cost of the penalty by product in the portfolio of all three sub-sectors, percent of the portfolio's capital, 2012–2026}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Product} & \textbf{USD 100M} & \textbf{USD 250M} & \textbf{USD 500M} & \textbf{USD 1B} \\
+\midrule
+WTI & 0.00 & 0.00 & 0.00 & 0.00 \\
+Brent & 0.00 & 0.00 & 0.00 & 0.00 \\
+RBOB & 0.00 & 0.00 & 0.00 & 0.00 \\
+Heating Oil & 0.00 & 0.00 & 0.00 & 0.00 \\
+Gasoil & 0.00 & 0.00 & 0.00 & 0.00 \\
+US Natural Gas & 0.00 & 0.00 & 0.00 & 0.00 \\
+TTF & 0.00 & 0.00 & 0.00 & 0.00 \\
+UK Gas & 0.00 & 0.00 & 0.00 & 0.00 \\
+EUA & 0.00 & 0.00 & 0.00 & 0.00 \\
+Ethane & 0.24 & 1.65 & 2.95 & 4.30 \\
+Propane & 0.00 & 0.00 & 0.00 & 0.10 \\
+Butane & 0.00 & 0.00 & 0.23 & 0.99 \\
+Natural Gasoline & 0.21 & 1.37 & 2.44 & 3.53 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: flat cost of 5 basis points plus the penalty with a 10\% threshold and Y = 1. The same calculation for the NGL portfolio on its own reproduces \hyperref[tab:6.5]{Table 6.5}.\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\subsection*{Appendix D. US Power}
+\addcontentsline{toc}{subsection}{Appendix D. US Power}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:D.1}
+\caption*{\textbf{Table D.1.} US Power (standalone): signals and portfolios, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Signal or portfolio} & \textbf{IR 2017–2026} & \textbf{IR 2017–21} & \textbf{IR 2022–26} & \textbf{Return \% a year} & \textbf{Volatility \% a year} & \textbf{Max. drawdown \%} \\
+\midrule
+Momentum & 0.22 & 0.11 & 0.31 & 12.1 & 55.3 & 75.5 \\
+Carry & 0.38 & 2.25 & \ensuremath{-}0.39 & 21.4 & 55.9 & 88.4 \\
+Carry-Momentum & \ensuremath{-}0.11 & 0.27 & \ensuremath{-}0.32 & \ensuremath{-}6.0 & 54.7 & 87.5 \\
+Value & 0.40 & 0.86 & 0.18 & 23.1 & 57.8 & 75.6 \\
+Skewness & 0.03 & \ensuremath{-}0.51 & 0.41 & 1.3 & 51.7 & 85.0 \\
+Five-signal portfolio & 0.33 & 0.93 & 0.00 & 9.8 & 29.4 & 46.9 \\
+Inverse-vol portfolio & 0.34 & 0.83 & 0.08 & 9.7 & 28.1 & 44.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\smallskip\begin{minipage}{\textwidth}\footnotesize Notes: ICE monthly power futures on PJM Western Hub (peak and off-peak), ERCOT North 345KV (peak and off-peak) and MISO Indiana Hub (peak). The data start in 2015 and Value needs two years of history, so results start in 2017. Not part of any portfolio in the report.\end{minipage}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\phantomsection\label{tab:D.2}
+\caption*{\textbf{Table D.2.} US Power: information ratio by product and signal, 2017–2026, before costs}
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Product} & \textbf{Mom.} & \textbf{Carry} & \textbf{Carry-Mom.} & \textbf{Value} & \textbf{Skew.} & \textbf{Five-signal} \\
+\midrule
+PJM Peak & 0.45 & 0.09 & 0.28 & 0.37 & \ensuremath{-}0.44 & 0.22 \\
+PJM Off-peak & 0.10 & 0.22 & 0.18 & 0.37 & \ensuremath{-}0.41 & 0.12 \\
+ERCOT Peak & 0.37 & 0.69 & \ensuremath{-}0.09 & 0.34 & 0.12 & 0.47 \\
+ERCOT Off-peak & \ensuremath{-}0.19 & \ensuremath{-}0.12 & \ensuremath{-}0.47 & 0.20 & 0.89 & \ensuremath{-}0.04 \\
+MISO Peak & 0.02 & 0.39 & 0.08 & 0.19 & 0.04 & 0.26 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+\end{document}

@@ -1,0 +1,486 @@
+{
+ "Energy_Futures_Updated.xlsx": {
+  "WTI Crude (NYMEX)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Brent Crude (ICE)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "RBOB Gasoline (NYMEX)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Heating Oil ULSD (NYMEX)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Low Sulphur Gasoil (ICE Europe)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Nat Gas Henry Hub (NYMEX)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Fuel Oil 3.5pct Barges (ICE)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 52,
+   "first": "2026-10-08",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "ICE Gasoil London": "NOT IN NEW DROP (left as 0930)",
+  "Singapore Jet Kerosene (ICE)": "NOT IN NEW DROP (left as 0930)",
+  "Naphtha CIF NWE Platts (ICE)": "NOT IN NEW DROP (left as 0930)"
+ },
+ "Metals_Futures_Curve_Updated.xlsx": {
+  "Copper LME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Aluminium LME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Zinc LME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Lead LME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Nickel LME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Tin LME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "Metals_Cash_3M_Updated.xlsx": {
+  "LME Cash and 3M": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "Precious_Metals_Futures_Updated.xlsx": {
+  "Gold COMEX": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Silver COMEX": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Platinum NYMEX": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Palladium NYMEX": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Copper CME (HG)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "NGL_Futures_Updated_labels_corrected.xlsx": {
+  "Ethane Argus": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Propane Argus": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Butane Argus": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Isobutane Argus": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Ethylene Argus": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 2,
+   "mismatch_sample": [
+    [
+     "2026-09-30",
+     "F26",
+     0.25375,
+     null
+    ],
+    [
+     "2026-09-30",
+     "F27",
+     0.25375,
+     null
+    ]
+   ],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": [
+    "HEADER DIFF old 27 cols / new 28 cols; new-only ['F25'], old-only []"
+   ]
+  },
+  "Propylene Argus": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 2,
+   "mismatch_sample": [
+    [
+     "2026-09-30",
+     "F26",
+     0.3925,
+     null
+    ],
+    [
+     "2026-09-30",
+     "F27",
+     0.3925,
+     null
+    ]
+   ],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "Emissions_Futures_Updated.xlsx": {
+  "TTF Natural Gas (ICE Endex)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "UK Gas NBP (ICE)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "EUA Carbon (ICE Endex)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 57,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "Naphtha_Futures_Updated.xlsx": {
+  "Naphtha KI (COMB)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "NGL_MMB_Futures.xlsx": {
+  "Natural Gasoline MMB (CME)": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "MMB VOL": "NOT IN NEW DROP (left as 0930)",
+  "MMB OI": "NOT IN NEW DROP (left as 0930)"
+ },
+ "Agri_Softs_Futures_1110.xlsx": {
+  "Corn CBOT": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 2,
+   "mismatch_sample": [
+    [
+     "2026-09-30",
+     "F12",
+     527.75,
+     null
+    ],
+    [
+     "2026-09-30",
+     "F13",
+     500.75,
+     null
+    ]
+   ],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Wheat CBOT": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 1,
+   "mismatch_sample": [
+    [
+     "2026-09-30",
+     "F14",
+     690.25,
+     null
+    ]
+   ],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Soybean CBOT": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Live Cattle CME": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Sugar No.11 ICE": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Cocoa ICE": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Coffee C ICE": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Cotton No.2 ICE": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 1,
+   "mismatch_sample": [
+    [
+     "2026-09-30",
+     "F15",
+     77.44,
+     null
+    ]
+   ],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  }
+ },
+ "Agriculture_Futures_Updated.xlsx": {
+  "Soybean Oil CBOT": {
+   "old_last": "2026-09-30",
+   "overlap_rows": 1,
+   "overlap_mismatch": 0,
+   "mismatch_sample": [],
+   "appended": 56,
+   "first": "2026-10-01",
+   "last": "2026-12-18",
+   "notes": []
+  },
+  "Corn CBOT": "NOT IN NEW DROP (left as 0930)",
+  "Wheat CBOT": "NOT IN NEW DROP (left as 0930)",
+  "Oats CBOT": "NOT IN NEW DROP (left as 0930)",
+  "Rough Rice CBOT": "NOT IN NEW DROP (left as 0930)",
+  "Soybean CBOT": "NOT IN NEW DROP (left as 0930)",
+  "Soybean Meal CBOT": "NOT IN NEW DROP (left as 0930)",
+  "Coffee C ICE": "NOT IN NEW DROP (left as 0930)",
+  "Cocoa ICE": "NOT IN NEW DROP (left as 0930)",
+  "Sugar No.11 ICE": "NOT IN NEW DROP (left as 0930)",
+  "Orange Juice ICE": "NOT IN NEW DROP (left as 0930)",
+  "Cotton No.2 ICE": "NOT IN NEW DROP (left as 0930)",
+  "Feeder Cattle CME": "NOT IN NEW DROP (left as 0930)",
+  "Live Cattle CME": "NOT IN NEW DROP (left as 0930)",
+  "Lean Hogs CME": "NOT IN NEW DROP (left as 0930)"
+ }
+}

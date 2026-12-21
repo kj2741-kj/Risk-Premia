@@ -6,6 +6,14 @@ that led to it.
 
 ---
 
+## 2026-12-21: data extended to 2026-12-18 (`data/Prices_1218`); no results rebuilt yet
+- **Drops** (Bloomberg, 21 Dec): `data/Prices_20260930_20261218_.../` (prices 2026-09-30 to 12-18 in the usual workbook layout, `Download_Checks.xlsx`), `data/VolOI_20260930_20261218_.../` (volume and OI, same dates, `Volume_OI_Checks.xlsx`) and `data/Expiry_Calendars_Full_to_20261218.xlsx` (one calendar for every product, old project calendar plus newly downloaded contracts, Summary sheet).
+- **`data/Prices_1218`** = `Prices_0930` with the rows after 2026-09-30 appended to every price sheet (`scripts/data_1218/merge_1218.py`, report `_merge_report_1218.json`), plus `Volume_OI_FullCurve_20260930_20261218.xlsx`. `Prices_0930` is unchanged. Not yet a tag in `scripts/final_dashboard/fd_config.py`, so the dashboard pipeline does not run on it yet.
+- **Checks** (`scripts/data_1218/`): the 2026-09-30 overlap row equals the old data on every sheet used (only far tenors blank: Corn F12-F13, Wheat F14, Cotton F15, Ethylene/Propylene F26-F27, none used); the continuous series of all 30 products built through the config loaders equal the 0930 build up to 09-30 and have no missing needed tenor afterwards; rolls on 10-07, 11-06, 12-07; only missing weekday 11-26 (US Thanksgiving); roll fallbacks 47 as before; the calendars the pipeline reads match the new calendar contract for contract to 2028 (new calendar not wired in); large moves checked against the whole curve (energy selloffs 11-02 and 11-04, LME aluminium cash squeeze unwinding 11-24). Volume/OI equal the older sources on every overlapping cell except the old pulls' last day (10-29; UK Gas 11-03).
+- **Missing (Bloomberg returned no data):** US Power (all six series; existing files end 2026-11-02) and the ICE NGL contracts APT/ASO/ARA/AQC/KLI/DRS/DHW (existing file ends 2026-11-09). Needed only for Appendix D and for a 2026 liquidity snapshot.
+
+---
+
 ## 2026-11-29: TTF and UK Gas Carry short pair F1-F3 (was F1-F2); all 0930 and 1029 outputs rebuilt
 
 - **Decision (user, 2026-11-29).** The monthly European gas contracts TTF and UK Gas use **F1-F3** as the short Carry / Carry-Momentum pair, a two-month spread like Henry Hub (F1-F3), Petroleum (F1-F3) and NGL (F2-F4). Before, they used F1-F2 (one month), set on 2026-10-31 to match the Precious / Agriculture convention. The long pair (F1-F13) is unchanged, and EUA keeps F1-F2 + F1-F5 (quarterly, so F1-F2 already spans three months). The choice is for consistency of the spread width across the monthly energy contracts, not for performance: the test below shows it lowers the gas results.

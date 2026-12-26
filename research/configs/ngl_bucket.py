@@ -42,6 +42,9 @@ for _name in ("MOMENTUM_PAIRS", "MOMENTUM_SHIFT_N", "CARRY_ZSCORE_WINDOW", "CARR
     assert getattr(_ngl, _name) == getattr(_mmb, _name), f"ngl_bucket.py: {_name} differs between ngl.py and mmb.py"
 
 CARRY_TENOR_PAIRS = _ngl.CARRY_TENOR_PAIRS            # the bucket default shown for the Mont Belvieu products; Naphtha has its own via carry_pairs()
+PER_PRODUCT_CARRY_PAIRS = True                        # the Portfolio tab reads carry_pairs(product), as the research pipeline does (2026-12-25)
+CARRY_CAPTION = ("Carry and Carry momentum combine F2-F4 with F2-F14 for Ethane, Propane, Butane and Natural Gasoline, and use F2-F4 only for Naphtha, "
+                 "as in the research dashboard.")
 STATARB_ENABLED = _ngl.STATARB_ENABLED
 ANALYSIS_START = _ngl.ANALYSIS_START
 CURVE_FILE = _ngl.CURVE_FILE

@@ -78,6 +78,9 @@ def get_carry(
     # ngl_dashboard/app.py's CARRY_DEFAULT_ACTIVE).
     if ac.get("carry_default_near") and ac.get("carry_default_far"):
         near_default, far_default = ac["carry_default_near"], ac["carry_default_far"]
+    product_pair = ac["products"][product].get("carry_default")      # e.g. Naphtha: F2-F4 only
+    if product_pair:
+        near_default, far_default = product_pair
 
     yr0, yr1 = int(f1r.index[0].year), int(f1r.index[-1].year)
     metrics_year_start = metrics_year_start or yr0
@@ -104,7 +107,7 @@ def get_carry(
             "positions": {},
         }
 
-    default_v1_label = ac.get("carry_default_feature_label") or f"V1 ({near_default}-{far_default})"
+    default_v1_label = (None if product_pair else ac.get("carry_default_feature_label")) or f"V1 ({near_default}-{far_default})"
     feature_label = _variant_label(feature_variant) if feature_variant else default_v1_label
     if feature_label not in positions:
         feature_label = default_v1_label if default_v1_label in positions else next(iter(positions))

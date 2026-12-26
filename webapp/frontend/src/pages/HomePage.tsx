@@ -3,11 +3,12 @@ import MetricCard from "../components/MetricCard";
 
 const DASHBOARD_LINKS = [
   { to: "/metals", name: "Metals", desc: "LME Copper, Aluminium, Lead, and Zinc. Momentum, Carry, Value, Skewness." },
-  { to: "/petroleum", name: "Petroleum", desc: "WTI, Brent, RBOB, Heating Oil. Momentum, Carry, Value, Skewness." },
-  { to: "/pen", name: "Power, Emissions & Nat Gas", desc: "Henry Hub, TTF, EUA. Momentum, Carry, Value, Skewness." },
-  { to: "/ngl", name: "NGL", desc: "Ethane, Propane, Butane, Isobutane. Momentum, Carry, Value, Skewness." },
+  { to: "/petroleum", name: "Petroleum", desc: "WTI, Brent, RBOB, Heating Oil, Gas Oil. Momentum, Carry, Value, Skewness." },
+  { to: "/pen", name: "Gas & Emissions", desc: "Henry Hub, TTF, UK Gas, EUA. Momentum, Carry, Value, Skewness." },
+  { to: "/ngl", name: "NGL", desc: "Ethane, Propane, Butane, Naphtha, Natural Gasoline. Momentum, Carry, Value, Skewness." },
   { to: "/precious", name: "Precious Metals", desc: "Gold, Silver, Platinum, Palladium. Momentum, Carry, Value, Skewness." },
-  { to: "/agri", name: "Agriculture", desc: "Corn, Wheat, Soybean, Soybean Oil, Coffee, Sugar No.11. Momentum, Carry, Value, Skewness." },
+  { to: "/agri", name: "Agriculture", desc: "Corn, Wheat, Soybean, Live Cattle. Momentum, Carry, Value, Skewness." },
+  { to: "/softs", name: "Softs", desc: "Sugar No.11, Cocoa, Coffee, Cotton. Momentum, Carry, Value, Skewness." },
 ];
 
 export default function HomePage() {
@@ -15,8 +16,8 @@ export default function HomePage() {
     <div className="page">
       <h1>Risk Premia</h1>
       <p className="tab-caption">
-        Systematic Momentum, Carry, and Value risk premia across metals, petroleum, power, emissions and
-        natural gas, NGL, precious metals and agriculture, developed as supervised research with Prof. Ilia Bouchouev.
+        Systematic Momentum, Carry, and Value risk premia across metals, petroleum, gas and
+        emissions, NGL, precious metals, agriculture and softs, developed as supervised research with Prof. Ilia Bouchouev.
       </p>
 
       <div className="section-header">What This Project Is</div>
@@ -32,7 +33,7 @@ export default function HomePage() {
       <p className="tab-caption">
         The framework was first validated on LME Copper and Aluminium, then extended, using the same three
         strategies in a deliberately simplified form (no CTA-paper trend, no structural anchors, no
-        walk-forward out-of-sample testing yet), to petroleum, power, emissions and natural gas, NGL, precious metals and agriculture.
+        walk-forward out-of-sample testing yet), to petroleum, gas and emissions, NGL, precious metals, agriculture and softs. Prices run through 18 December 2026.
       </p>
 
       <div className="section-header">Methodology (Same Convention Across Every Asset Class)</div>
@@ -57,7 +58,7 @@ export default function HomePage() {
 
       <div className="section-header">Headline Findings</div>
       <div className="warning-box" style={{ background: "rgba(42,120,214,0.08)", borderColor: "#2a78d6", color: "var(--text)" }}>
-        Consolidated findings across the six buckets are in the Research page (Final Research Dashboard and Commodity Rankings).
+        Consolidated findings across the seven buckets are in the Research page (Final Research Dashboard and Commodity Rankings).
       </div>
 
       <div className="section-header">Conclusion</div>
@@ -67,7 +68,7 @@ export default function HomePage() {
         drawdown. Optimal parameters are asset-specific rather than a single template; each new product is
         assigned its own momentum speed, carry variant, and value anchor, selected from its own data using the
         same methodology throughout. The framework has since been extended to genuinely different asset
-        classes, including petroleum, natural gas, emissions, NGL and agriculture, to test whether the same three-premia structure holds
+        classes, including petroleum, natural gas, emissions, NGL, agriculture and softs, to test whether the same three-premia structure holds
         outside metals.
       </p>
 

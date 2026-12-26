@@ -11,10 +11,11 @@ const NAV = [
   { to: "/", label: "Overview", end: true },
   { to: "/metals", label: "Metals" },
   { to: "/petroleum", label: "Petroleum" },
-  { to: "/pen", label: "Power, Emissions & Nat Gas" },
+  { to: "/pen", label: "Gas & Emissions" },
   { to: "/ngl", label: "NGL" },
   { to: "/precious", label: "Precious Metals" },
   { to: "/agri", label: "Agriculture" },
+  { to: "/softs", label: "Softs" },
   { to: "/fundamental-analysis", label: "Fundamental Analysis" },
   { to: "/cross-asset", label: "Cross-Asset Portfolio" },
   { to: "/research", label: "Research" },
@@ -46,15 +47,15 @@ export default function App() {
           } />
           <Route path="/petroleum" element={
             <AssetClassPage key="petroleum" assetClass="petroleum" label="Petroleum"
-              products={["WTI Crude", "Brent Crude", "RBOB Gasoline", "Heating Oil"]} />
+              products={["WTI Crude", "Brent Crude", "RBOB Gasoline", "Heating Oil", "Gas Oil"]} />
           } />
           <Route path="/pen" element={
-            <AssetClassPage key="pen" assetClass="pen" label="Power, Emissions & Nat Gas"
-              products={["Nat Gas Henry Hub", "TTF Natural Gas", "EUA Carbon"]} />
+            <AssetClassPage key="pen" assetClass="pen" label="Gas & Emissions"
+              products={["Nat Gas Henry Hub", "TTF Natural Gas", "UK Gas", "EUA Carbon"]} />
           } />
           <Route path="/ngl" element={
             <AssetClassPage key="ngl" assetClass="ngl" label="NGL"
-              products={["Ethane", "Propane", "Butane", "Isobutane"]} />
+              products={["Ethane", "Propane", "Butane", "Naphtha", "Natural Gasoline"]} />
           } />
           <Route path="/precious" element={
             <AssetClassPage key="precious" assetClass="precious" label="Precious Metals"
@@ -62,7 +63,11 @@ export default function App() {
           } />
           <Route path="/agri" element={
             <AssetClassPage key="agri" assetClass="agri" label="Agriculture"
-              products={["Corn", "Wheat", "Soybean", "Soybean Oil", "Coffee", "Sugar No.11"]} />
+              products={["Corn", "Wheat", "Soybean", "Live Cattle"]} />
+          } />
+          <Route path="/softs" element={
+            <AssetClassPage key="softs" assetClass="softs" label="Softs"
+              products={["Sugar No.11", "Cocoa", "Coffee", "Cotton"]} />
           } />
           <Route path="/fundamental-analysis" element={<FundamentalAnalysisPage />} />
           <Route path="/cross-asset" element={<CrossAssetPage />} />

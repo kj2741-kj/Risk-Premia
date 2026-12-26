@@ -11,6 +11,7 @@ import rolling_continuous as rc
 import emissions as _em
 import precious as _pr_cfg
 import agri as _ag_cfg
+import softs as _so_cfg
 
 METALS = {
     "asset_class": "metals",
@@ -41,8 +42,8 @@ _DEFAULTS = {
     "value_default_combo": None,
 }
 
-# Petroleum bucket (matches energy_dashboard/app.py, 2026-10-31): WTI, Brent, RBOB, Heating Oil. Henry Hub moved to PEN.
-# Singapore Gasoil and Fuel Oil stay out of every dashboard (they remain in research/configs/energy.py only).
+# Petroleum bucket (matches energy_dashboard/app.py): WTI, Brent, RBOB, Heating Oil and, since 2026-11-11, Gas Oil (ICE Low Sulphur Gasoil, QS).
+# Henry Hub is in Gas and Emissions. Fuel Oil stays out of every dashboard (they remain in research/configs/energy.py only).
 PETROLEUM = {
     "asset_class": "petroleum",
     "label": "Petroleum",
@@ -54,16 +55,17 @@ PETROLEUM = {
         "Brent Crude": {"code": "CO", "unit": "/bbl"},
         "RBOB Gasoline": {"code": "XB", "unit": "/gal"},
         "Heating Oil": {"code": "HO", "unit": "/gal"},
+        "Gas Oil": {"code": "QS", "unit": "/t"},
     },
     **_DEFAULTS,
 }
 
-# Power, Emissions and Nat Gas bucket (matches pen_dashboard/app.py, 2026-10-31). Each product has its own price file, calendar,
+# Gas and Emissions bucket (matches pen_dashboard/app.py; key stays "pen"). Each product has its own price file, calendar,
 # config registry and first date: Henry Hub from the energy files (2006), TTF from the emissions files (2006), EUA from the
 # emissions files from 2008-04-01 (first EU ETS Phase II day).
 PEN = {
     "asset_class": "pen",
-    "label": "Power, Emissions & Nat Gas",
+    "label": "Gas & Emissions",
     "rolling_config": rc.ENERGY_CONFIG,
     "futures_file": rc.ENERGY_FUTURES_FILE,
     "calendar_file": rc.ENERGY_CALENDAR_FILE,
@@ -72,6 +74,9 @@ PEN = {
         "TTF Natural Gas": {"code": "TZT", "unit": "/MWh", "start": _em.ANALYSIS_STARTS["TTF"],
                             "rolling_config": rc.EMISSIONS_CONFIG, "futures_file": rc.EMISSIONS_FUTURES_FILE,
                             "calendar_file": rc.EMISSIONS_CALENDAR_FILE},
+        "UK Gas": {"code": "FN", "unit": "p/therm", "start": _em.ANALYSIS_STARTS["UKGas"],
+                   "rolling_config": rc.EMISSIONS_CONFIG, "futures_file": rc.EMISSIONS_FUTURES_FILE,
+                   "calendar_file": rc.EMISSIONS_CALENDAR_FILE},
         "EUA Carbon": {"code": "MO", "unit": "/t", "start": _em.ANALYSIS_STARTS["EUA"],
                        "rolling_config": rc.EMISSIONS_CONFIG, "futures_file": rc.EMISSIONS_FUTURES_FILE,
                        "calendar_file": rc.EMISSIONS_CALENDAR_FILE},
@@ -119,7 +124,11 @@ NGL = {
         "Ethane": {"code": "CAP", "unit": "/gal"},
         "Propane": {"code": "BAP", "unit": "/gal"},
         "Butane": {"code": "DAE", "unit": "/gal"},
-        "Isobutane": {"code": "IBD", "unit": "/gal"},
+        # Isobutane removed 2026-11-09 (least liquid product); Naphtha and CME natural gasoline have their own files (ngl_dashboard/app.py).
+        "Naphtha": {"code": "KI", "unit": "/t", "rolling_config": rc.NAPHTHA_CONFIG, "futures_file": rc.NAPHTHA_FUTURES_FILE,
+                    "calendar_file": rc.NAPHTHA_CALENDAR_FILE, "carry_default": ("F2", "F4")},      # single carry pair F2-F4 (research/configs/naphtha.py)
+        "Natural Gasoline": {"code": "MMB", "unit": "/gal", "rolling_config": rc.MMB_CONFIG, "futures_file": rc.MMB_FUTURES_FILE,
+                             "calendar_file": rc.MMB_CALENDAR_FILE},
     },
     # Ethylene and Propylene removed 2026-08-03 (matching the Streamlit
     # ngl_dashboard's own exclusion, same day) -- both remain in
@@ -147,23 +156,37 @@ NGL = {
     "value_default_combo": None,
 }
 
-# Agriculture is six products only (decided 2026-10-11), Bloomberg-matched roll calendar (agri_dashboard/app.py).
+# Agriculture and Softs, split 2026-11-10 (agri_dashboard/app.py, softs_dashboard/app.py): same price and calendar files.
 AGRI = {
     "asset_class": "agri",
     "label": "Agriculture",
-    "rolling_config": rc.AGRI_BBG_CONFIG,
-    "futures_file": rc.AGRI_FUTURES_FILE,
-    "calendar_file": rc.AGRI_CALENDAR_FILE_BBG,
+    "rolling_config": rc.AGRI1110_CONFIG,
+    "futures_file": rc.AGRI1110_FUTURES_FILE,
+    "calendar_file": rc.AGRI1110_CALENDAR_FILE,
     "products": {
         "Corn": {"code": "C", "unit": "¢/bu"},
         "Wheat": {"code": "W", "unit": "¢/bu"},
         "Soybean": {"code": "S", "unit": "¢/bu"},
-        "Soybean Oil": {"code": "BO", "unit": "¢/lb"},
-        "Coffee": {"code": "KC", "unit": "¢/lb"},
-        "Sugar No.11": {"code": "SB", "unit": "¢/lb"},
+        "Live Cattle": {"code": "LC", "unit": "¢/lb"},
     },
     **_DEFAULTS,
     "value_default_combo": {"contract": _ag_cfg.VALUE_CONTRACT, "lookback": "5yr", "threshold": _ag_cfg.VALUE_THRESHOLD},   # F2, as research/configs/agri.py
+}
+
+SOFTS = {
+    "asset_class": "softs",
+    "label": "Softs",
+    "rolling_config": rc.AGRI1110_CONFIG,
+    "futures_file": rc.AGRI1110_FUTURES_FILE,
+    "calendar_file": rc.AGRI1110_CALENDAR_FILE,
+    "products": {
+        "Sugar No.11": {"code": "SB", "unit": "¢/lb"},
+        "Cocoa": {"code": "CC", "unit": "$/MT"},
+        "Coffee": {"code": "KC", "unit": "¢/lb"},
+        "Cotton": {"code": "CT", "unit": "¢/lb"},
+    },
+    **_DEFAULTS,
+    "value_default_combo": {"contract": _so_cfg.VALUE_CONTRACT, "lookback": "5yr", "threshold": _so_cfg.VALUE_THRESHOLD},   # F2, as research/configs/softs.py
 }
 
 REGISTRY: dict[str, dict] = {
@@ -173,6 +196,7 @@ REGISTRY: dict[str, dict] = {
     "ngl": NGL,
     "precious": PRECIOUS,
     "agri": AGRI,
+    "softs": SOFTS,
 }
 
 

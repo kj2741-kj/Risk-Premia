@@ -2,7 +2,7 @@ import { useState } from "react";
 import { reportUrl } from "../lib/api";
 
 const REPORTS = [
-  { slug: "final-research-dashboard-2012", label: "Final Research Dashboard (2012 start)" },
+  { slug: "final-research-dashboard-2012", label: "Research Dashboard (data to 18 Dec 2026)" },
   { slug: "commodity-rankings", label: "Commodity Rankings" },
 ];
 

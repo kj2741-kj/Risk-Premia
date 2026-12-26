@@ -25,7 +25,7 @@ from services.momentum import _clean, _fig_to_json
 PALETTE = ["#B87333", "#C9A84C", "#3D8F8A", "#5BAD72", "#B85450",
            "#A07898", "#6A6460", "#9BAAB3", "#7A8E9A", "#C8D0D8"]
 
-ASSET_LABEL_TO_KEY = {v: k for k, v in cae.LIVE_ASSET_CLASS_LABELS.items()}      # the six live buckets, as hub/app.py
+ASSET_LABEL_TO_KEY = {v: k for k, v in cae.LIVE_ASSET_CLASS_LABELS.items()}      # the seven live buckets, as hub/app.py
 STYLE_LABEL_TO_KEY = {"Momentum": "Momentum", "Carry": "Combined Carry",
                       "CarryMom": "Combined CarryMom", "Value": "Value", "Skewness": "Skewness"}
 CC_COMBINE_KEYS = {"Equal Weight": "equal_weight", "Inverse Vol": "inverse_vol", "Risk Parity": "risk_parity",
@@ -250,7 +250,7 @@ def get_correlation(*, tc_bps: int, yr_start=None, yr_end=None, strategies=None)
 
 
 def get_cross_pairs(*, tc_bps: int, skewness: bool = False, yr_start=None, yr_end=None) -> dict:
-    """hub/app.py "Cross-Pair Portfolios (all pairs)": every pair of the six buckets, 50/50 of the two buckets' own Equal Weight portfolios."""
+    """hub/app.py "Cross-Pair Portfolios (all pairs)": every pair of the seven buckets, 50/50 of the two buckets' own Equal Weight portfolios."""
     gross, net = _cached_cross_pairs(tc_bps, bool(skewness))
     nonempty = [s for s in net.values() if not s.empty]
     min_year = min(int(s.index.min().year) for s in nonempty)

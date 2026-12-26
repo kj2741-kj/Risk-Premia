@@ -13,8 +13,8 @@ the rest of the repo) fail loudly at startup, not on a user's first request.
 import os
 import sys
 
-# Same price folder as the Streamlit apps and the hub (latest data, 29-Oct cut); must be set before rolling_continuous is imported.
-os.environ.setdefault("RP_PRICES_DIR", "Prices_1029_merged")
+# Same price folder as the Streamlit apps and the hub (prices to 2026-12-18); must be set before rolling_continuous is imported.
+os.environ.setdefault("RP_PRICES_DIR", "Prices_1218")
 
 _BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 _REPO_ROOT = os.path.dirname(os.path.dirname(_BACKEND_DIR))
@@ -75,8 +75,8 @@ def health():
 # Whitelist of slugs, so the route can never be steered to arbitrary files.
 _REPORTS_DIR = os.path.join(_BACKEND_DIR, "reports")
 _REPORTS = {
-    "final-research-dashboard-2012": "Final_Research_Dashboard_2012.html",
-    "commodity-rankings": "Commodity_Rankings.html",
+    "final-research-dashboard-2012": "CQL_Research_Dashboard_1218.html",
+    "commodity-rankings": "CQL_Commodity_Rankings_1218.html",
 }
 
 

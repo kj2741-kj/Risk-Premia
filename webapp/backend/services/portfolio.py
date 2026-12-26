@@ -25,12 +25,12 @@ from services.momentum import _clean, _fig_to_json
 FAMILY_TITLE = dpt.FAMILY_TITLE
 PALETTE = dpt.PALETTE
 
-_CONFIG_MODULES = {"metals": "metals", "petroleum": "petroleum", "pen": "pen", "ngl": "ngl", "precious": "precious", "agri": "agri"}
+_CONFIG_MODULES = {"metals": "metals", "petroleum": "petroleum", "pen": "pen", "ngl": "ngl_bucket", "precious": "precious", "agri": "agri", "softs": "softs"}
 
 # Dashboard-display-only product exclusions, as the Streamlit apps pass them (precious_metals_dashboard, ngl_dashboard).
 EXCLUDED_PRODUCTS: dict[str, tuple[str, ...]] = {
     "precious": ("Copper_COMEX",),
-    "ngl": ("Ethylene", "Propylene"),
+    "ngl": ("Ethylene", "Propylene", "Isobutane"),
 }
 
 
@@ -101,7 +101,7 @@ def get_results(
     has_multi = _has_multi_tenor(cfg)
     separate = bool(separate_tenor_carry) and has_multi and not per_product
     reference_strategies = dpt._build_reference_strategies(cfg)
-    raw_gross, raw_net = dpt._compute_reference_returns(cfg, cfg.ASSET_CLASS, tc_bps, excluded)
+    raw_gross, raw_net, raw_detail = dpt._compute_reference_returns(cfg, cfg.ASSET_CLASS, tc_bps, excluded)
 
     # Same flow as render_portfolio_tab: default view = Momentum, Combined Carry, Combined CarryMom, Value (+ Skewness).
     if raw_net and has_multi and not separate:
@@ -109,38 +109,42 @@ def get_results(
         carry_inst = [by_id[f"carry_{n}{f}"] for n, f in cfg.CARRY_TENOR_PAIRS if f"carry_{n}{f}" in by_id]
         cm_inst = [by_id[f"carrymom_{n}{f}"] for n, f in cfg.CARRY_TENOR_PAIRS if f"carrymom_{n}{f}" in by_id]
         if len(carry_inst) == len(cfg.CARRY_TENOR_PAIRS) and len(cm_inst) == len(cfg.CARRY_TENOR_PAIRS):
-            cc_g, cc_n = dpt._combined_tenor_family_returns("Carry", cfg, carry_inst, data, tc_bps)
-            ccm_g, ccm_n = dpt._combined_tenor_family_returns("CarryMom", cfg, cm_inst, data, tc_bps)
+            cc_det, ccm_det = {}, {}
+            cc_g, cc_n = dpt._combined_tenor_family_returns("Carry", cfg, carry_inst, data, tc_bps, cc_det)
+            ccm_g, ccm_n = dpt._combined_tenor_family_returns("CarryMom", cfg, cm_inst, data, tc_bps, ccm_det)
+            detail = {"Momentum": raw_detail.get("Momentum"), "Combined Carry": cc_det, "Combined CarryMom": ccm_det,
+                      "Value": raw_detail.get("Value"), "Skewness": raw_detail.get("Skewness")}
             instance_gross = {"Momentum": raw_gross["Momentum"], "Combined Carry": cc_g, "Combined CarryMom": ccm_g, "Value": raw_gross["Value"]}
             instance_net = {"Momentum": raw_net["Momentum"], "Combined Carry": cc_n, "Combined CarryMom": ccm_n, "Value": raw_net["Value"]}
             if "Skewness" in raw_net:
                 instance_gross["Skewness"], instance_net["Skewness"] = raw_gross["Skewness"], raw_net["Skewness"]
         else:
-            instance_gross, instance_net = dict(raw_gross), dict(raw_net)
+            instance_gross, instance_net, detail = dict(raw_gross), dict(raw_net), dict(raw_detail)
     else:
-        instance_gross, instance_net = dict(raw_gross), dict(raw_net)
+        instance_gross, instance_net, detail = dict(raw_gross), dict(raw_net), dict(raw_detail)
 
-    agg_label = agg5_label = None
+    agg_label = agg5_label = None      # aggregates net the 5 bps cost at product level (research/netting.py), as the Streamlit tab
     if instance_net:
         agg_label = "Portfolio (all reference strategies)"
         core_g = {k: v for k, v in instance_gross.items() if k != "Skewness"}
         core_n = {k: v for k, v in instance_net.items() if k != "Skewness"}
-        instance_gross[agg_label], instance_net[agg_label] = dpt._combine_sleeves(core_g, core_n, combine_method, vol_window, tilt=return_tilt)
+        instance_gross[agg_label], instance_net[agg_label] = dpt._combine_sleeves(core_g, core_n, combine_method, vol_window, tilt=return_tilt, detail=detail, tc_bps=tc_bps)
         if "Skewness" in instance_net:
             agg5_label = "Portfolio (all reference strategies + Skewness)"
             five_g = {k: v for k, v in instance_gross.items() if k != agg_label}
             five_n = {k: v for k, v in instance_net.items() if k != agg_label}
-            instance_gross[agg5_label], instance_net[agg5_label] = dpt._combine_sleeves(five_g, five_n, combine_method, vol_window, tilt=return_tilt)
+            instance_gross[agg5_label], instance_net[agg5_label] = dpt._combine_sleeves(five_g, five_n, combine_method, vol_window, tilt=return_tilt, detail=detail, tc_bps=tc_bps)
 
     for portfolio in (custom_portfolios or []):
-        gross_by_name, net_by_name = {}, {}
+        gross_by_name, net_by_name, det = {}, {}, {}
         for sleeve in portfolio["sleeves"]:
-            g, n = dpt._instance_asset_returns(sleeve, data, tc_bps)
+            d: dict = {}
+            g, n = dpt._instance_asset_returns(sleeve, data, tc_bps, d)
             if not n.empty:
                 label = FAMILY_TITLE[sleeve["family"]]
-                gross_by_name[label], net_by_name[label] = g, n
+                gross_by_name[label], net_by_name[label], det[label] = g, n, d
         if net_by_name:
-            gc, nc = dpt._combine_sleeves(gross_by_name, net_by_name, combine_method, vol_window, tilt=return_tilt)
+            gc, nc = dpt._combine_sleeves(gross_by_name, net_by_name, combine_method, vol_window, tilt=return_tilt, detail=det, tc_bps=tc_bps)
             instance_gross[portfolio["label"]], instance_net[portfolio["label"]] = gc, nc
 
     metric_labels = list(instance_net.keys())

@@ -202,7 +202,7 @@ export default function CrossAssetPage() {
 
       <div className="section-header">Cross-Asset-Class Portfolio</div>
       <p className="tab-caption">
-        Combination of 1-6 asset classes' own Equal Weight portfolios (generalizes the fixed Cross-Pairs
+        Combination of 1-7 asset classes' own Equal Weight portfolios (generalizes the fixed Cross-Pairs
         to any selection you pick). Pick just one to see that asset class's own EW
         Portfolio number on its own, matching its individual dashboard's Portfolio tab.
       </p>
@@ -221,7 +221,7 @@ export default function CrossAssetPage() {
           </select>
         </label>
       </div>
-      {cnAssets.length < 1 ? <div className="warning-box">Pick between 1 and 6 asset classes.</div> : (
+      {cnAssets.length < 1 ? <div className="warning-box">Pick between 1 and 7 asset classes.</div> : (
         <EquityBlockView data={cn.data} loading={cn.isFetching} error={cn.error as Error | null}
           yr={cnYr} onYr={(a, b) => setCnYr([a, b])} onFocus={setCnFocus}
           hidden={cnHidden} onHidden={setCnHidden} />
@@ -231,7 +231,7 @@ export default function CrossAssetPage() {
 
       <div className="section-header">Cross-Pair Portfolios (all pairs)</div>
       <p className="tab-caption">
-        Every pair of the six buckets ({cp.data?.n_pairs ?? 15} pairs): a 50/50 blend of the two buckets' own Equal Weight portfolios on the
+        Every pair of the seven buckets ({cp.data?.n_pairs ?? 21} pairs): a 50/50 blend of the two buckets' own Equal Weight portfolios on the
         pair's common dates. Uses the Skewness choice of the section above.
       </p>
       {cp.data && (

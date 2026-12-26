@@ -375,8 +375,9 @@ def _instance_asset_returns(instance: dict, data: dict, tc_bps: int, detail: dic
 
 def _per_product_pairs(cfg) -> bool:
     """True for Precious Metals and Agriculture (2026-10-13): their Carry / Carry-Momentum use the short pair F1-F2 plus a long pair that differs by product
-    (cfg.CARRY_LONG_FAR_BY_PRODUCT, e.g. Gold F1-F7, Corn F1-F6), as in the Final dashboard; cfg.carry_pairs(product) gives each product's list."""
-    return hasattr(cfg, "carry_pairs") and bool(getattr(cfg, "CARRY_LONG_FAR_BY_PRODUCT", None))
+    (cfg.CARRY_LONG_FAR_BY_PRODUCT, e.g. Gold F1-F7, Corn F1-F6), as in the Final dashboard; cfg.carry_pairs(product) gives each product's list.
+    A bucket whose pairs differ by product in another way sets PER_PRODUCT_CARRY_PAIRS (NGL: Naphtha has F2-F4 only)."""
+    return hasattr(cfg, "carry_pairs") and bool(getattr(cfg, "CARRY_LONG_FAR_BY_PRODUCT", None) or getattr(cfg, "PER_PRODUCT_CARRY_PAIRS", False))
 
 
 def _combined_tenor_family_returns(family: str, cfg, tenor_instances: list[dict],

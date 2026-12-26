@@ -18,10 +18,10 @@ sys.path.insert(0, "research"); sys.path.insert(0, "research/configs"); sys.path
 from engine import combine_returns
 from cross_asset_engine import combine_cross_asset
 from run_regime_table import _metrics
-from fd_config import BUCKETS, STYLES, current_tag, out_dir, check_run
+from fd_config import TAGS, BUCKETS, STYLES, current_tag, out_dir, check_run
 
 TAG = current_tag()
-assert TAG == "0930", "Classical Portfolio is on the 0930 basis only"
+assert TAG in ("0930", "1218"), "Classical Portfolio is on the 0930 and 1218 bases only"
 check_run(TAG)
 OUT = out_dir(TAG)
 nets, meta = pickle.load(open(OUT / "products_nets.pkl", "rb"))
@@ -58,7 +58,7 @@ print("Classical members:", {b: CHOICE[b] for b in CHOICE})
 assert not (ALL and NEWGEN)
 assert NPROD == (21 if ALL else 14 if NEWGEN else 10)
 NAME = f"Classical {'all products' if ALL else '+ New gen Energy' if NEWGEN else 'top 2'} ({NPROD} products)"
-OUTFILE = f"Analysis/Classical_Portfolio{'_AllProducts' if ALL else '_NewGenEnergy' if NEWGEN else ''}_0930.xlsx"
+OUTFILE = f"Analysis/Classical_Portfolio{'_AllProducts' if ALL else '_NewGenEnergy' if NEWGEN else ''}_{TAG}.xlsx"
 
 
 # ---------- construction (copied from analyze_v3.py, parameterised by the bucket dict) ----------
@@ -193,7 +193,7 @@ corr = pd.concat(al, axis=1, keys=[CLASSICAL[k][0] for k in CLASSICAL]).loc[REPO
 prod = pd.DataFrame([dict(bucket=CLASSICAL[b][0], product=p, x_strip_usd_m=liq.loc[p, "x_strip"], x_held_usd_m=liq.loc[p, "x_held"], K_over_x_days=liq.loc[p, "L_strip"],
                           first_data=str(meta[(module[p], p)]["first"])[:10], carry_pairs=", ".join("-".join(x) for x in meta[(module[p], p)]["pairs"])) for b in CHOICE for p in CHOICE[b]])
 info = pd.DataFrame({"item": ["basis", "book common dates", "products", "construction", "selection caveat", "checks"],
-                     "value": ["0930 (prices to 2026-09-30), reported from 2012-01-01", f"{idx.min().date()} to {idx.max().date()}",
+                     "value": [f"{TAG} (prices to {TAGS[TAG]['cutoff']}), reported from 2012-01-01", f"{idx.min().date()} to {idx.max().date()}",
                                "; ".join(f"{CLASSICAL[b][0]}: {', '.join(CHOICE[b])}" for b in CHOICE),
                                "Same as the seven-bucket book (analyze_v3.py): combine_cross_asset per style within bucket, EW / Inverse Vol (63d) across five styles, buckets on common dates, four two-stage combinations, By Style book",
                                "Products picked with Calendar-2025 liquidity and applied to a 2012 backtest (look-ahead in selection, same convention as the Isobutane removal)",
@@ -250,5 +250,5 @@ if not ALL:
     assert n_eq == 4
     from pathlib import Path
     Path("Analysis/_classical_build").mkdir(exist_ok=True)
-    json.dump(jout, open(f"Analysis/_classical_build/{key}_0930.json", "w"))
+    json.dump(jout, open(f"Analysis/_classical_build/{key}_{TAG}.json", "w"))
     print("dashboard json written", key, {r["name"]: r["ir"] for r in jout["windows"]["full"]})

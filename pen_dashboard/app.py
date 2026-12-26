@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.join(_REPO_ROOT, "research"))
 sys.path.insert(0, os.path.join(_REPO_ROOT, "research", "configs"))
 # 2026-10-31: the Streamlit apps read the latest merged data (29-Oct pull on top of the 24-Sep history), not data/Prices_0924. scripts/rolling_continuous.py reads this env var;
 # the research scripts leave it unset and keep their own data folders.
-os.environ.setdefault("RP_PRICES_DIR", "Prices_1029_merged")
+os.environ.setdefault("RP_PRICES_DIR", "Prices_1218")      # 2026-12-25: prices to 2026-12-18 (was Prices_1029_merged)
 
 def _refresh_repo_modules(root=_REPO_ROOT):
     """Streamlit Cloud keeps imported modules alive across a git pull and reloads only files inside the app's own folder, so a push that
@@ -107,7 +107,7 @@ with st.sidebar:
     )
     roll_n = st.number_input("N", min_value=1, max_value=10, value=5, step=1, key="pen_roll_n")
     st.caption("Gas and Emissions bucket: Henry Hub (US natural gas), TTF (European natural gas), UK Gas (NBP) and EUA carbon allowances. TTF and EUA come from the "
-               "Bloomberg pull of 29-Oct with their own expiry calendars; UK Gas (pence per therm) uses Bloomberg's expiry history (last trade 2 business days before the delivery month); EUA starts on 2008-04-01 (first Phase II day). EUA data quality is still under review. "
+               "Bloomberg pull of 21-Dec (prices to 18 December 2026) with their own expiry calendars; UK Gas (pence per therm) uses Bloomberg's expiry history (last trade 2 business days before the delivery month); EUA starts on 2008-04-01 (first Phase II day). EUA data quality is still under review. "
                "Same Momentum/Carry/Value/Skewness format as the other dashboards.")
 
 src = PRODUCT_SOURCE[product_code]

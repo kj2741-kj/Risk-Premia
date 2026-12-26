@@ -1,0 +1,375 @@
+{
+ "fig_metals_combined.png": {
+  "Momentum": 48.208858044116184,
+  "Carry": 124.60168579958992,
+  "Carry-Momentum": 85.13181127032315,
+  "Value": 182.54826192541427,
+  "Skewness": 85.72174985468422,
+  "EW Portfolio": 95.6405958618388,
+  "Inverse Vol": 105.43601544384367
+ },
+ "figA_metals_Momentum.png": {
+  "Copper": 38.50266632245635,
+  "Aluminium": 186.33332771084923,
+  "Lead": 13.861432299360146,
+  "Zinc": 54.31476725717519,
+  "EW (All Products)": 48.208858044116184
+ },
+ "figA_metals_Carry.png": {
+  "Copper": 145.2035665879836,
+  "Aluminium": 209.67674281800902,
+  "Lead": 53.515625963093825,
+  "Zinc": 147.94064829241904,
+  "EW (All Products)": 124.60168579958992
+ },
+ "figA_metals_CarryMom.png": {
+  "Copper": 116.90230974562105,
+  "Aluminium": 110.5108208617162,
+  "Lead": 44.23351252046837,
+  "Zinc": 91.91537640353437,
+  "EW (All Products)": 85.13181127032315
+ },
+ "figA_metals_Value.png": {
+  "Copper": 126.78862106994646,
+  "Aluminium": 145.77272932169265,
+  "Lead": 228.44364157780325,
+  "Zinc": 263.01176209285086,
+  "EW (All Products)": 182.54826192541427
+ },
+ "figA_metals_Skewness.png": {
+  "Copper": 99.9545839571096,
+  "Aluminium": 90.82335986199713,
+  "Lead": 108.8378603247029,
+  "Zinc": 54.64920345317987,
+  "EW (All Products)": 85.72174985468422
+ },
+ "fig_petroleum_combined.png": {
+  "Momentum": 1262.71339536487,
+  "Carry": 708.5805827466287,
+  "Carry-Momentum": 1608.1282257331466,
+  "Value": 57.059900150898876,
+  "Skewness": 585.9946608662866,
+  "EW Portfolio": 545.0644721427007,
+  "Inverse Vol": 576.6313079185993
+ },
+ "figA_petroleum_Momentum.png": {
+  "WTI": 1973.0071724456416,
+  "Brent": 829.8374551791223,
+  "RBOB": 427.0821471868391,
+  "Heating Oil": 1952.66050691227,
+  "Gas Oil": 2351.061994521891,
+  "EW (All Products)": 1262.71339536487
+ },
+ "figA_petroleum_Carry.png": {
+  "WTI": 278.879863327714,
+  "Brent": 411.6328196449953,
+  "RBOB": 529.706753395518,
+  "Heating Oil": 1452.2218972286805,
+  "Gas Oil": 2022.7890506791439,
+  "EW (All Products)": 708.5805827466287
+ },
+ "figA_petroleum_CarryMom.png": {
+  "WTI": 13122.434889748596,
+  "Brent": 1081.832206143386,
+  "RBOB": 592.8752463706259,
+  "Heating Oil": 461.13194763836367,
+  "Gas Oil": 2771.025427527313,
+  "EW (All Products)": 1608.1282257331466
+ },
+ "figA_petroleum_Value.png": {
+  "WTI": 67.04913170058303,
+  "Brent": 112.31496252776326,
+  "RBOB": 54.59212009292727,
+  "Heating Oil": 33.233336181295385,
+  "Gas Oil": 44.27110487814823,
+  "EW (All Products)": 57.059900150898876
+ },
+ "figA_petroleum_Skewness.png": {
+  "WTI": 661.9363443834155,
+  "Brent": 710.5446577796861,
+  "RBOB": 513.7304646478568,
+  "Heating Oil": 325.9116853138189,
+  "Gas Oil": 877.4561799943795,
+  "EW (All Products)": 585.9946608662866
+ },
+ "fig_pen_combined.png": {
+  "Momentum": 374.70695430477554,
+  "Carry": 1953.2605438398577,
+  "Carry-Momentum": 828.4760103837538,
+  "Value": 47.99628778027221,
+  "Skewness": 396.4076430658189,
+  "EW Portfolio": 409.65315806539815,
+  "Inverse Vol": 381.8800500173944
+ },
+ "figA_pen_Momentum.png": {
+  "Henry Hub": 113.97285716735067,
+  "TTF": 5221.265926579051,
+  "UK Gas": 1635.5706662301247,
+  "EUA": 20.254449872802375,
+  "EW (All Products)": 374.70695430477554
+ },
+ "figA_pen_Carry.png": {
+  "Henry Hub": 622.6055071289898,
+  "TTF": 92368.20563695498,
+  "UK Gas": 5016.182577362245,
+  "EUA": 50.45821804029652,
+  "EW (All Products)": 1953.2605438398577
+ },
+ "figA_pen_CarryMom.png": {
+  "Henry Hub": 736.6016943181183,
+  "TTF": 2544.58906164408,
+  "UK Gas": 864.5643477477402,
+  "EUA": 290.7180905972899,
+  "EW (All Products)": 828.4760103837538
+ },
+ "figA_pen_Value.png": {
+  "Henry Hub": 47.01515398455084,
+  "TTF": 49.001718758616256,
+  "UK Gas": 118.76743302686164,
+  "EUA": 19.394743859849832,
+  "EW (All Products)": 47.99628778027221
+ },
+ "figA_pen_Skewness.png": {
+  "Henry Hub": 3.6268383872885184,
+  "TTF": 13679.39703115349,
+  "UK Gas": 3013.293396259417,
+  "EUA": 165.17012578385726,
+  "EW (All Products)": 396.4076430658189
+ },
+ "fig_ngl_combined.png": {
+  "Momentum": 2290.470543303784,
+  "Carry": 2194.1380735359858,
+  "Carry-Momentum": 2565.9291701660504,
+  "Value": 137.76723380711303,
+  "Skewness": 234.48091766281124,
+  "EW Portfolio": 839.3389057656714,
+  "Inverse Vol": 837.1882015939561
+ },
+ "figA_ngl_Momentum.png": {
+  "Ethane": 8923.489498026373,
+  "Propane": 2591.4110521346656,
+  "Butane": 14124.414598515345,
+  "Naphtha": 1486.7833846301764,
+  "Natural Gasoline": 129.817838813134,
+  "EW (All Products)": 2290.470543303784
+ },
+ "figA_ngl_Carry.png": {
+  "Ethane": 493.60838319943906,
+  "Propane": 8984.728315726805,
+  "Butane": 6842.140495565205,
+  "Naphtha": 5162.67330249069,
+  "Natural Gasoline": 324.6128146776003,
+  "EW (All Products)": 2194.1380735359858
+ },
+ "figA_ngl_CarryMom.png": {
+  "Ethane": 269.12409152880696,
+  "Propane": 5783.905581645857,
+  "Butane": 1293.6545701420193,
+  "Naphtha": 8704.332192957298,
+  "Natural Gasoline": 6345.9371121173845,
+  "EW (All Products)": 2565.9291701660504
+ },
+ "figA_ngl_Value.png": {
+  "Ethane": 54.02925725301111,
+  "Propane": 102.63317829073786,
+  "Butane": 294.1366206832548,
+  "Naphtha": 227.92599122392141,
+  "Natural Gasoline": 133.49652655230756,
+  "EW (All Products)": 137.76723380711303
+ },
+ "figA_ngl_Skewness.png": {
+  "Ethane": 508.4122328686272,
+  "Propane": 63.578677556114606,
+  "Butane": 70.50185789979358,
+  "Naphtha": 746.841186482197,
+  "Natural Gasoline": 416.4676012546852,
+  "EW (All Products)": 234.48091766281124
+ },
+ "fig_precious_combined.png": {
+  "Momentum": 49.74973911224605,
+  "Carry": 83.91503426746772,
+  "Carry-Momentum": 56.69724146033719,
+  "Value": 88.75581208464187,
+  "Skewness": 129.53444141889105,
+  "EW Portfolio": 77.08234430410181,
+  "Inverse Vol": 72.43188997629362
+ },
+ "figA_precious_Momentum.png": {
+  "Gold": 111.46893973598733,
+  "Silver": 83.68206837902012,
+  "Platinum": 54.21244877067398,
+  "Palladium": 12.113731111916994,
+  "EW (All Products)": 49.74973911224605
+ },
+ "figA_precious_Carry.png": {
+  "Gold": 106.56597012760436,
+  "Silver": 230.28841849235678,
+  "Platinum": 131.75471984854232,
+  "Palladium": 15.335653344475976,
+  "EW (All Products)": 83.91503426746772
+ },
+ "figA_precious_CarryMom.png": {
+  "Gold": 73.3902607537937,
+  "Silver": 75.66477216734539,
+  "Platinum": 95.15789212090324,
+  "Palladium": 19.555581948304894,
+  "EW (All Products)": 56.69724146033719
+ },
+ "figA_precious_Value.png": {
+  "Gold": 61.08276392999864,
+  "Silver": 88.30390838457947,
+  "Platinum": 130.2602573413815,
+  "Palladium": 88.32358120195813,
+  "EW (All Products)": 88.75581208464187
+ },
+ "figA_precious_Skewness.png": {
+  "Gold": 102.1965892777691,
+  "Silver": 188.76587839986405,
+  "Platinum": 131.35105564547374,
+  "Palladium": 111.10857151040281,
+  "EW (All Products)": 129.53444141889105
+ },
+ "fig_agri_combined.png": {
+  "Momentum": 56.68408050528768,
+  "Carry": 53.21173513692832,
+  "Carry-Momentum": 25.366236810637055,
+  "Value": 66.86843841914047,
+  "Skewness": 209.3736265269211,
+  "EW Portfolio": 63.96958676210615,
+  "Inverse Vol": 67.00398941472102
+ },
+ "figA_agri_Momentum.png": {
+  "Corn": 38.96336278720335,
+  "Wheat": 34.81606338681502,
+  "Soybean": 74.92323889521654,
+  "Live Cattle": 101.57615859058996,
+  "EW (All Products)": 56.68408050528768
+ },
+ "figA_agri_Carry.png": {
+  "Corn": 66.18484174742292,
+  "Wheat": 73.13777613473937,
+  "Soybean": 68.8613791788222,
+  "Live Cattle": 24.052137645785205,
+  "EW (All Products)": 53.21173513692832
+ },
+ "figA_agri_CarryMom.png": {
+  "Corn": 50.04173288777773,
+  "Wheat": 8.381752297696849,
+  "Soybean": 45.84712902968732,
+  "Live Cattle": 21.53004128271615,
+  "EW (All Products)": 25.366236810637055
+ },
+ "figA_agri_Value.png": {
+  "Corn": 32.64729531179953,
+  "Wheat": 180.15842166265583,
+  "Soybean": 62.47954376447833,
+  "Live Cattle": 54.40578729014693,
+  "EW (All Products)": 66.86843841914047
+ },
+ "figA_agri_Skewness.png": {
+  "Corn": 235.33222404934477,
+  "Wheat": 249.9324004436057,
+  "Soybean": 266.16476238005504,
+  "Live Cattle": 122.7533586558196,
+  "EW (All Products)": 209.3736265269211
+ },
+ "fig_softs_combined.png": {
+  "Momentum": 66.64330971076514,
+  "Carry": 62.72799540024822,
+  "Carry-Momentum": 63.39170280009654,
+  "Value": 131.2382315311937,
+  "Skewness": 45.1226099732814,
+  "EW Portfolio": 69.04639256719823,
+  "Inverse Vol": 73.52222409160251
+ },
+ "figA_softs_Momentum.png": {
+  "Sugar": 76.43825476129922,
+  "Cocoa": 43.43749913660918,
+  "Coffee": 171.22960032572067,
+  "Cotton": 34.69539293435178,
+  "EW (All Products)": 66.64330971076514
+ },
+ "figA_softs_Carry.png": {
+  "Sugar": 78.18746515463484,
+  "Cocoa": 42.80502556599552,
+  "Coffee": 169.25259699837164,
+  "Cotton": 27.332439819904973,
+  "EW (All Products)": 62.72799540024822
+ },
+ "figA_softs_CarryMom.png": {
+  "Sugar": 94.41008252751188,
+  "Cocoa": 84.33915021072967,
+  "Coffee": 158.7047415984587,
+  "Cotton": 12.778861719405421,
+  "EW (All Products)": 63.39170280009654
+ },
+ "figA_softs_Value.png": {
+  "Sugar": 79.61912290385072,
+  "Cocoa": 200.94333438421265,
+  "Coffee": 100.76909995614241,
+  "Cotton": 184.00223785901954,
+  "EW (All Products)": 131.2382315311937
+ },
+ "figA_softs_Skewness.png": {
+  "Sugar": 73.81714191478197,
+  "Cocoa": 33.14797703169548,
+  "Coffee": 21.906928071696065,
+  "Cotton": 77.33589408281046,
+  "EW (All Products)": 45.1226099732814
+ },
+ "fig_cross_combined.png": {
+  "Momentum": 192.56595580031527,
+  "Carry": 270.5066748978003,
+  "Carry-Momentum": 221.95010905170292,
+  "Value": 91.48775063175022,
+  "Skewness": 178.23410429329525,
+  "EW Portfolio": 179.9174649577374,
+  "Inverse Vol": 187.50032504688681
+ },
+ "figA_pairs_EW.png": {
+  "Metals-Petroleum": 228.32058798725598,
+  "Metals-Gas and Emissions": 197.9380512535638,
+  "Metals-NGL": 283.3282073452134,
+  "Metals-Precious Metals": 85.86152421004233,
+  "Metals-Agriculture": 78.21821651612495,
+  "Metals-Softs": 81.2627720868372,
+  "Petroleum-Gas and Emissions": 472.53294315053506,
+  "Petroleum-NGL": 676.3828927611934,
+  "Petroleum-Precious Metals": 204.97523584481425,
+  "Petroleum-Agriculture": 186.72854372503983,
+  "Petroleum-Softs": 193.99674099839336,
+  "Gas and Emissions-NGL": 586.3768697979677,
+  "Gas and Emissions-Precious Metals": 177.69925654110008,
+  "Gas and Emissions-Agriculture": 161.8806450358877,
+  "Gas and Emissions-Softs": 168.18166596920128,
+  "NGL-Precious Metals": 254.35842923335082,
+  "NGL-Agriculture": 231.71569423582034,
+  "NGL-Softs": 240.73496543796793,
+  "Precious Metals-Agriculture": 70.22055049476458,
+  "Precious Metals-Softs": 72.95380596528845,
+  "Agriculture-Softs": 66.45953054256285
+ },
+ "figA_pairs_IV.png": {
+  "Metals-Petroleum": 159.58678105541924,
+  "Metals-Gas and Emissions": 146.77792645209558,
+  "Metals-NGL": 194.59806414075646,
+  "Metals-Precious Metals": 91.93638857510817,
+  "Metals-Agriculture": 84.3338210031549,
+  "Metals-Softs": 85.37011323242348,
+  "Petroleum-Gas and Emissions": 413.3951011313272,
+  "Petroleum-NGL": 670.11933010642,
+  "Petroleum-Precious Metals": 171.50597651340092,
+  "Petroleum-Agriculture": 120.77912588562592,
+  "Petroleum-Softs": 133.9926411009784,
+  "Gas and Emissions-NGL": 571.6220108659508,
+  "Gas and Emissions-Precious Metals": 118.15595607333674,
+  "Gas and Emissions-Agriculture": 110.33094229882985,
+  "Gas and Emissions-Softs": 114.4953859047791,
+  "NGL-Precious Metals": 200.18615974814122,
+  "NGL-Agriculture": 149.45020417748336,
+  "NGL-Softs": 181.89191564673737,
+  "Precious Metals-Agriculture": 68.84755656328132,
+  "Precious Metals-Softs": 69.2899806172058,
+  "Agriculture-Softs": 67.9432834104222
+ }
+}

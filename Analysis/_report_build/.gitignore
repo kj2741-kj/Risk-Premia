@@ -1,0 +1,4 @@
+# temporary page renders and regenerable result caches (rebuild with rb_core.py / rb_penalty.py)
+draft/render/
+out/*.pkl
+__pycache__/

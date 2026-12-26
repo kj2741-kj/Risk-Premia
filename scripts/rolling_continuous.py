@@ -183,6 +183,19 @@ EMISSIONS_CONFIG = {
            "f1_col": 1, "f2_col": 2, "data_start_row": 2},
     "TZT": {"name": "TTF Natural Gas (ICE Endex)", "price_sheet": "TTF Natural Gas (ICE Endex)", "calendar_sheet": "TZT - TTF Gas (ICE Endex)",
             "f1_col": 1, "f2_col": 2, "data_start_row": 2},
+    # UK Gas (ICE NBP, pence per therm), added 2026-11-04; calendar = Bloomberg expiry history (scripts/new_products.py).
+    "FN": {"name": "UK Gas NBP (ICE)", "price_sheet": "UK Gas NBP (ICE)", "calendar_sheet": "FN - UK Gas NBP (ICE)",
+           "f1_col": 1, "f2_col": 2, "data_start_row": 2},
+}
+
+# Naphtha (Bloomberg KI generic, USD per t, monthly average-price swap), added to the NGL bucket 2026-11-04. Same swap convention as the NGL products above: the sheet's F2/F3
+# columns are the effective front/next contract (F1 is the month being priced). Files are written by scripts/new_products.py (price curve from the 2026-11-03 drop,
+# calendar = Bloomberg expiry history).
+NAPHTHA_FUTURES_FILE  = os.path.join(DATA_DIR, PRICES_DIR_NAME, "Naphtha_Futures_Updated.xlsx")
+NAPHTHA_CALENDAR_FILE = os.path.join(DATA_DIR, PRICES_DIR_NAME, "Naphtha_Expiry_Calendars.xlsx")
+NAPHTHA_CONFIG = {
+    "KI": {"name": "Naphtha CIF NWE (COMB)", "price_sheet": "Naphtha KI (COMB)", "calendar_sheet": "KI - Naphtha CIF NWE (COMB)",
+           "f1_col": 2, "f2_col": 3, "data_start_row": 2},
 }
 
 METALS_CONFIG: dict[str, dict] = {
@@ -245,7 +258,7 @@ ENERGY_CONFIG: dict[str, dict] = {
         "f1_col": 1, "f2_col": 2, "data_start_row": 2,
     },
     "QS": {
-        "name": "Singapore Gasoil (ICE)", "price_sheet": "Low Sulphur Gasoil (ICE Europe)",   # 2026-10-11: sheet renamed in the 24-Sep file, data identical; QS is ICE Low Sulphur Gasoil (the "Singapore" label was wrong); product is excluded from every dashboard
+        "name": "Gas Oil", "price_sheet": "Low Sulphur Gasoil (ICE Europe)",   # 2026-10-11: sheet renamed in the 24-Sep file, data identical; QS is ICE Low Sulphur Gasoil (the "Singapore" label was wrong); shown as "Gas Oil" and in the Petroleum bucket since 2026-11-11
         "calendar_sheet": "QS - Gasoil (ICE)",
         "f1_col": 1, "f2_col": 2, "data_start_row": 2,
     },
@@ -483,6 +496,28 @@ AGRI_BBG_CONFIG: dict[str, dict] = {
 }
 
 
+# 2026-11-10: Agriculture and Softs split, and CME natural gasoline (MMB). Files are written by scripts/new_products_1110.py from the 2026-11-10 Bloomberg drop (data/Prices_1110).
+# Sheet names equal the old Agriculture_Futures_Updated.xlsx names, so DATA_FIXES (Sugar F1 2025-06-30) applies unchanged. Calendars = Bloomberg expiry history of the same pull;
+# their last trade dates are identical to the validated calendars already in use on every overlapping contract.
+AGRI1110_FUTURES_FILE  = os.path.join(DATA_DIR, PRICES_DIR_NAME, "Agri_Softs_Futures_1110.xlsx")
+AGRI1110_CALENDAR_FILE = os.path.join(DATA_DIR, PRICES_DIR_NAME, "Agri_Softs_Calendar_1110.xlsx")
+AGRI1110_CONFIG: dict[str, dict] = {
+    code: {"name": name, "price_sheet": sheet, "calendar_sheet": cal, "f1_col": 1, "f2_col": 2, "data_start_row": 2}
+    for code, name, sheet, cal in [
+        ("C", "Corn (CBOT)", "Corn CBOT", "C - Corn (CBOT)"), ("W", "Wheat SRW (CBOT)", "Wheat CBOT", "W - Wheat (CBOT)"),
+        ("S", "Soybeans (CBOT)", "Soybean CBOT", "S - Soybean (CBOT)"), ("LC", "Live Cattle (CME)", "Live Cattle CME", "LC - Live Cattle (CME)"),
+        ("SB", "Sugar No.11 (ICE US)", "Sugar No.11 ICE", "SB - Sugar No.11 (ICE)"), ("CC", "Cocoa (ICE US)", "Cocoa ICE", "CC - Cocoa (ICE)"),
+        ("KC", "Coffee C (ICE US)", "Coffee C ICE", "KC - Coffee C (ICE)"), ("CT", "Cotton No.2 (ICE US)", "Cotton No.2 ICE", "CT - Cotton No.2 (ICE)")]
+}
+# MMB: monthly average-price swap, same swap convention as the Mont Belvieu NGL swaps and Naphtha (sheet F2/F3 = effective front/next; F1 is the month being priced).
+MMB_FUTURES_FILE  = os.path.join(DATA_DIR, PRICES_DIR_NAME, "NGL_MMB_Futures.xlsx")
+MMB_CALENDAR_FILE = os.path.join(DATA_DIR, PRICES_DIR_NAME, "NGL_MMB_Expiry_Calendars.xlsx")
+MMB_CONFIG = {
+    "MMB": {"name": "Natural Gasoline Mt Belvieu 5-decimal OPIS swap (CME)", "price_sheet": "Natural Gasoline MMB (CME)", "calendar_sheet": "MMB - Nat Gasoline Mt Belvieu",
+            "f1_col": 2, "f2_col": 3, "data_start_row": 2},
+}
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. Data loaders
 # ─────────────────────────────────────────────────────────────────────────────
@@ -493,6 +528,12 @@ AGRI_BBG_CONFIG: dict[str, dict] = {
 DATA_FIXES = {
     "Sugar No.11 ICE": {"set_f1": {"2025-06-30": 15.48}},
     "Brent Crude (ICE)": {"drop_dates": ["2017-01-02"]},
+    # 2026-11-10: exchange-holiday rows of the 11-Nov Agriculture/Softs pull (F1 blank, 1 to 12 stale far tenors). With such a row in, the continuous series loses the move across the holiday
+    # (the day after has no previous F1 to difference against), exactly the Brent 2017-01-02 case, so the dates are removed. Wheat 2009-05-25 (Memorial Day) is also absent from the old workbook.
+    "Wheat CBOT": {"drop_dates": ["2009-05-25"]},
+    "Soybean CBOT": {"drop_dates": ["2009-11-26"]},
+    "Cocoa ICE": {"drop_dates": ["2017-09-04"]},
+    "Cotton No.2 ICE": {"drop_dates": ["2007-04-06", "2007-11-22", "2007-11-23"]},
 }
 
 
@@ -998,7 +1039,7 @@ if __name__ == "__main__":
         ("XB", "RBOB_Gasoline",      ENERGY_CONFIG,   ENERGY_FUTURES_FILE,   ENERGY_CALENDAR_FILE),
         ("HO", "Heating_Oil",        ENERGY_CONFIG,   ENERGY_FUTURES_FILE,   ENERGY_CALENDAR_FILE),
         ("NG", "Nat_Gas",            ENERGY_CONFIG,   ENERGY_FUTURES_FILE,   ENERGY_CALENDAR_FILE),
-        ("QS", "Singapore_Gasoil",   ENERGY_CONFIG,   ENERGY_FUTURES_FILE,   ENERGY_CALENDAR_FILE),
+        ("QS", "Gas_Oil",            ENERGY_CONFIG,   ENERGY_FUTURES_FILE,   ENERGY_CALENDAR_FILE),
         ("FO", "Fuel_Oil",           ENERGY_CONFIG,   ENERGY_FUTURES_FILE,   ENERGY_CALENDAR_FILE),
         ("GC", "Gold_COMEX",         PRECIOUS_CONFIG, PRECIOUS_FUTURES_FILE, PRECIOUS_CALENDAR_FILE),
         ("SI", "Silver_COMEX",       PRECIOUS_CONFIG, PRECIOUS_FUTURES_FILE, PRECIOUS_CALENDAR_FILE),

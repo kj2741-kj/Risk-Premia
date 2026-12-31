@@ -39,6 +39,9 @@ PRODUCTS = {"metals": ["Copper", "Aluminium", "Lead", "Zinc"], "energy": ["WTI",
             "ngl": ["Ethane", "Propane", "Butane"], "naphtha": ["Naphtha"], "mmb": ["NatGasoline"], "precious": list(LONG["precious"]), "agri": list(LONG["agri"]), "softs": list(LONG["softs"]),
             "power": ["PJM_Peak", "PJM_OffPeak", "ERCOT_Peak", "ERCOT_OffPeak", "MISO_Peak"]}      # US Power: the five series with Calendar-2025 L below 5 days (MISO OffPeak, 9.9 days, is out)
 
+if not TAGS[TAG].get("power", True):      # tag 1218: the 21-Dec pull returned no US Power prices, so Power is left out of the run
+    PRODUCTS.pop("power")
+
 
 def pairs_for(a, p):
     if a in ("metals", "energy"):

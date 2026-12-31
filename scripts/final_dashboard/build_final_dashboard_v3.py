@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, "scripts/final_dashboard")
-from fd_config import TAGS, current_tag, out_dir, check_run
+from fd_config import TAGS, current_tag, out_dir, check_run, has_power, page
 
 TAG = current_tag()
 check_run(TAG)
@@ -59,11 +59,11 @@ if TAG in ("0930", "1029"):
 # Classical portfolios (2026-11-15, 0930 only): scripts/final_dashboard/classical_portfolio.py (no flag, and --newgen) -> Analysis/_classical_build/<key>_0930.json (TRACKED). Each is its own tab
 # after By Style; neither is in meta.keys, so the seven-bucket book, By Style, Cross-Pair and Correlations are unchanged. If a file is missing the 0930 build STOPS (same rule as the Power tab).
 CLASSICAL = []
-if TAG == "0930":
+if TAG in ("0930", "1218"):
     for _k in ("classical", "classical_ng"):
-        _cp = R / f"Analysis/_classical_build/{_k}_0930.json"
+        _cp = R / f"Analysis/_classical_build/{_k}_{TAG}.json"
         if not _cp.exists():
-            sys.exit(f"{_cp} is missing: regenerate it with  FD_TAG=0930 python scripts/final_dashboard/classical_portfolio.py" + (" --newgen" if _k == "classical_ng" else ""))
+            sys.exit(f"{_cp} is missing: regenerate it with  FD_TAG={TAG} python scripts/final_dashboard/classical_portfolio.py" + (" --newgen" if _k == "classical_ng" else ""))
         _c = json.load(open(_cp))
         assert _c["key"] == _k and _k not in res["meta"]["keys"] and _k not in data["equity"]
         CLASSICAL.append(_c)
@@ -155,7 +155,7 @@ t = rep(t, '<th>Tenor pairs</th><th>Roll events</th>', '<th>Tenor pairs</th><th>
 t = rep(t, 'const asset=ASSET[key],t=D.tabs[key],host=p.querySelector("[data-peq]");', 'const t=D.tabs[key],host=p.querySelector("[data-peq]");')
 t = rep(t, '${t.products.map(x=>`<option>${x}</option>`).join("")}', '${t.pkeys.map((k,ix)=>`<option value="${k}">${t.products[ix]}</option>`).join("")}')
 t = rep(t, 'renderEquity(inner,"prod|"+asset+"|"+sel.value)', 'renderEquity(inner,"prod|"+sel.value)')
-if POWER:
+if POWER or not has_power(TAG):      # the same page script with and without the Power tab
     # tab-specific period columns (Full 2017-2026, P1 not available): mergedTable / wireMerged / the horizon selectors take the tab's own `cols`; every other tab passes none and keeps D.cols
     a0, a1 = t.index("function mergedTable(W,per,lab){"), t.index("function wireHeads(")
     mt = t[a0:a1].replace("D.cols", "CC")
@@ -214,7 +214,7 @@ t = rep(t, 'const CAC=["metals","energy","precious","ngl","agri"],CLAB=["Metals"
 t = rep(t, "Within-asset-class matrices use each asset class's own calendar; cross-asset-class and rolling figures use the intersection of trading dates across the five asset classes (days per strategy: ${D.corr.rows.map(r=>r+\" \"+D.corr.cross._n[r]).join(\", \")}; the Inverse Vol rows start later because NGL's Inverse Vol series is undefined before 23 Feb 2012).",
         "Within-bucket matrices use each bucket's own calendar; cross-bucket and rolling figures use the intersection of trading dates across the seven buckets (days per strategy: ${D.corr.rows.map(r=>r+\" \"+D.corr.cross._n[r]).join(\", \")}).")
 # Cumulative-return charts (both tags): value of $100 invested at the chosen period start = exp(cumulative log return since the start) x 100, baseline at $100, PNG and CSV download buttons.
-if TAG in ("0930", "1029"):
+if TAG in ("0930", "1029", "1218"):
     t = rep(t, "Cumulative return, rebased to 0 at the start of the period.</span></div>",
             "Value of $100 invested at the start of the period.</span><span style=\"margin-left:auto\"><button type=\"button\" class=\"window-select\" data-eq=\"png\">Download PNG</button> <button type=\"button\" class=\"window-select\" data-eq=\"csv\">Download CSV</button></span></div>")
     t = rep(t, "const vals={};let lo=0,hi=0;", "const vals={};let lo=100,hi=100;")
@@ -258,6 +258,9 @@ t = rep(t, "Select asset class</h3><label>Asset class: <select", "Select bucket<
 t = rep(t, "Section 2: Cross-Asset-Class Correlation", "Section 2: Cross-Bucket Correlation")
 t = rep(t, "Trailing correlation between two asset classes' own portfolios, 2012 onward.", "Trailing correlation between two buckets' own portfolios, 2012 onward.")
 
-out = R / f"Analysis/Final_Research_Dashboard_2012_{TAG}.html"
+if not has_power(TAG):
+    for _x in ("US Power", "Power tab"):
+        assert _x not in b and _x not in t, _x
+out = R / page(TAG)
 out.write_text(b + "<script>\nconst D=" + json.dumps(data) + ";\n" + t, encoding="utf8")
 print("written", out, out.stat().st_size // 1024, "KB")

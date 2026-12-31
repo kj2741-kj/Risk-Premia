@@ -6,6 +6,20 @@ that led to it.
 
 ---
 
+## 2026-12-25: all results rebuilt on prices to 2026-12-18 (tag `1218`, CQL pages); Streamlit apps on `Prices_1218`
+
+- **Decision (user, 2026-12-25).** The CQL paper uses prices to 2026-12-18. The 0930 pages stay as they are; the new pages are copies with the CQL name. US Power is left out of the CQL page because Bloomberg returned no Power prices after 2026-11-02; the Streamlit Power app is unchanged.
+- **Data check before use.** `data/Prices_1218` was compared with the source drops sheet by sheet: no changed history, no overlap differences, no zero or negative new prices, 56 to 57 new days per product (Fuel Oil 52). The new full expiry calendar has the same last trade dates as the calendars the pipeline reads (it is not wired in).
+- **Code.** `fd_config.py`: tag `1218`, `has_power(tag)`, `page(tag, name)`. The builders and checks take their page names from it and drop the Power tab when the tag has none; `classical_portfolio.py` accepts 1218. Signals, tenor pairs, roll rule and the netted 5 bps cost are unchanged.
+- **Apps.** The hub and the seven bucket apps default to `RP_PRICES_DIR=Prices_1218`.
+- **Fix: NGL Portfolio tab (Streamlit and React).** The tab applied both NGL carry pairs (F2-F4 and F2-F14) to Naphtha, while the research pipeline uses F2-F4 only. It now reads `ngl_bucket.carry_pairs(product)`. The research pages and the hub were already right.
+- **Known small difference, unchanged.** The apps and hub start Value earlier than the research pages (which need 504 days of history). It affects only products that start late (EUA, Mont Belvieu NGL): from 2012 the NGL EW PORT IR is 1.351 in the hub, 1.359 in the Portfolio tab and 1.355 on the page; the seven-bucket book is 0.854 in the hub and 0.855 on the page. From 2022 all three are identical (checked for NGL and Gas and Emissions).
+- **Pages.** `Analysis/CQL_Research_Dashboard_1218.html`, `CQL_Commodity_Rankings_1218.html`.
+- **Numbers (Full from 2012, 5 bps netted, IR, 0930 -> 1218).** EW PORT: Metals -0.018 -> -0.037, Petroleum 0.948 -> 0.950, Gas and Emissions 0.542 -> 0.494, NGL 1.367 -> 1.355, Precious -0.211 -> -0.186, Agriculture -0.498 -> -0.465, Softs -0.342 -> -0.350. Seven-bucket book: EW/EW 0.871 -> 0.855, EW/IV 0.554 -> 0.540, IV/EW 0.928 -> 0.905, IV/IV 0.555 -> 0.536.
+- **History check.** Every product sleeve equals the 0930 run up to 2026-09-30 (maximum difference 0), so all changes come from the new days.
+
+---
+
 ## 2026-12-21: data extended to 2026-12-18 (`data/Prices_1218`); no results rebuilt yet
 - **Drops** (Bloomberg, 21 Dec): `data/Prices_20260930_20261218_.../` (prices 2026-09-30 to 12-18 in the usual workbook layout, `Download_Checks.xlsx`), `data/VolOI_20260930_20261218_.../` (volume and OI, same dates, `Volume_OI_Checks.xlsx`) and `data/Expiry_Calendars_Full_to_20261218.xlsx` (one calendar for every product, old project calendar plus newly downloaded contracts, Summary sheet).
 - **`data/Prices_1218`** = `Prices_0930` with the rows after 2026-09-30 appended to every price sheet (`scripts/data_1218/merge_1218.py`, report `_merge_report_1218.json`), plus `Volume_OI_FullCurve_20260930_20261218.xlsx`. `Prices_0930` is unchanged. Not yet a tag in `scripts/final_dashboard/fd_config.py`, so the dashboard pipeline does not run on it yet.

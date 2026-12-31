@@ -2,6 +2,7 @@
 A run is identified by a TAG:
   "0930": data/Prices_0930 (29-Oct pull merged into the 24-Sep history, every sheet cut at 2026-09-30)  -> outputs/final_dashboard_0930, Analysis/*_0930.html
   "1029": data/Prices_1029_merged (the same merge, nothing cut: prices to 2026-10-29, LME and NGL to 10-28) -> outputs/final_dashboard_1029, Analysis/*_1029.html
+  "1218": data/Prices_1218 (Prices_0930 plus the 21-Dec pull, prices to 2026-12-18; the CQL paper basis, no US Power) -> outputs/final_dashboard_1218, Analysis/*_CQL_1218.html
 compute_products_v3.py takes the tag from RP_PRICES_DIR (it refuses any other folder); every later script takes it from the env var FD_TAG (default "0930", so the
 committed 0930 pages stay reproducible) and checks it against outputs/final_dashboard_<tag>/run_info.json."""
 import json
@@ -17,6 +18,10 @@ TAGS = {
                  data_line="Prices run through 2026-10-29 for all seven buckets (LME and NGL through 2026-10-28; Agriculture, Softs and Natural Gasoline from the 10-Nov pull, cut at 29 October): the 29-Oct Bloomberg pull merged into the 24-Sep history, nothing cut.",
                  change_line="<b>Data:</b> the 29-Oct Bloomberg pull is merged into the 24-Sep history (overlap identical) and used in full: prices through 29 October 2026 (LME and NGL through 28 October), about 26 trading days beyond the 23 September data of the previous version. The 30-September cut of the same dashboard is Final_Research_Dashboard_2012_0930.html.",
                  last_txt="29 October 2026 (the last price date; LME and NGL end on 28 October)"),
+    "1218": dict(prices_dir="Prices_1218", cutoff="2026-12-18", long="18 December 2026", short="18 December", power=False,
+                 data_line="Prices run through 2026-12-18 for all seven buckets: the 21-Dec Bloomberg pull extends the 30-September data (every price up to 30 September is unchanged).",
+                 change_line="<b>Data:</b> the 21-Dec Bloomberg pull is appended to the 30-September data; the history up to 30 September is identical, so P1 and P2 results are identical to the 30-September version and only Full, P3 and 2026 differ. US Power is not on this page (the pull returned no new Power prices).",
+                 last_txt="18 December 2026 (the last price date)"),
 }
 
 # bucket key -> (label, [(asset-class module, product), ...]); the module is where the product's config and series live
@@ -53,6 +58,18 @@ def current_tag() -> str:
 
 def out_dir(tag: str) -> Path:
     return Path(f"outputs/final_dashboard_{tag}")
+
+
+def has_power(tag: str) -> bool:
+    return TAGS[tag].get("power", True)
+
+
+def page(tag: str, name: str = "Final_Research_Dashboard_2012") -> Path:
+    """Path of a built page. The 1218 set is the CQL paper set: a separate copy, so no earlier page is overwritten."""
+    if tag == "1218":
+        name = {"Final_Research_Dashboard_2012": "CQL_Research_Dashboard", "Commodity_Rankings": "CQL_Commodity_Rankings", "Section_4_Dashboard": "CQL_Section_4_Dashboard",
+                "Section_5_Dashboard": "CQL_Section_5_Dashboard"}.get(name, name)
+    return Path(f"Analysis/{name}_{tag}.html")
 
 
 def check_run(tag: str) -> dict:

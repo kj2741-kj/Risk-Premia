@@ -4,7 +4,7 @@ Prints PASS/FAIL per check and exits non-zero on any failure."""
 import os, sys, re, json, pickle, csv, warnings
 warnings.filterwarnings("ignore")
 sys.path[:0] = ["scripts/final_dashboard", "research", "research/configs", "scripts", "."]
-from fd_config import TAGS, tag_from_prices_dir, out_dir
+from fd_config import TAGS, tag_from_prices_dir, out_dir, has_power, page
 import numpy as np, pandas as pd
 TAG = tag_from_prices_dir()
 assert os.environ.get("FD_TAG", TAG) == TAG, "FD_TAG must match RP_PRICES_DIR"
@@ -23,7 +23,7 @@ def check(name, ok, detail=""):
 
 
 # 1. names and product lists in every page of this tag ----------------------------------------------------------------------------------------------------
-pages = {f: open(f"Analysis/{f}_{TAG}.html", encoding="utf8").read() for f in ("Final_Research_Dashboard_2012", "Commodity_Rankings", "Skewness_Research", "VTI_Research")}
+pages = {f: open(page(TAG, f), encoding="utf8").read() for f in ("Final_Research_Dashboard_2012", "Commodity_Rankings", "Skewness_Research", "VTI_Research")}
 for f, h in pages.items():
     old = [t for t in ("Power, Emissions", "Power / Emissions", "Power/Emissions", "Emissions and Nat Gas") if t in h] + (["PEN"] if re.search(r"\bPEN\b", h) else [])
     check(f"{f}: no old bucket name", not old, str(old))
@@ -134,6 +134,8 @@ check("cross-asset engine: NGL products", cae.DASHBOARD_PRODUCTS["ngl"] == ["Eth
 ngl_app = open("ngl_dashboard/app.py", encoding="utf8").read()
 check("ngl app: Naphtha wired", 'PRODUCT_ORDER = ["CAP", "BAP", "DAE", "KI", "MMB"]' in ngl_app and 'NGL_PORTFOLIO_EXCLUDED = ("Ethylene", "Propylene", "Isobutane")' in ngl_app and "NAPHTHA_CONFIG" in ngl_app and "import ngl_bucket" in ngl_app)
 # 8. the standalone Power tab of the 0930 and 1029 pages must stay in place (built by scripts/power + power_tab_v3.py, not by the pipeline above) -------------------------------------------
+if not has_power(TAG):
+    check(f"{TAG} page has no Power tab", "power" not in emb["tabs"] and "US Power" not in pages["Final_Research_Dashboard_2012"])
 if TAG in ("0930", "1029"):
     pw_ok = "power" in emb["tabs"] and emb["tabs"]["power"]["pkeys"] == ["power|PJM_Peak", "power|PJM_OffPeak", "power|ERCOT_Peak", "power|ERCOT_OffPeak", "power|MISO_Peak"]
     check(f"{TAG} page keeps the standalone Power tab (5 series), outside the seven-bucket book", pw_ok and "power" not in emb["meta"]["keys"] and "power" not in emb["combined"]["members"])

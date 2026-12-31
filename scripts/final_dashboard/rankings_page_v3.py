@@ -6,7 +6,7 @@ import sys, json, pickle
 from pathlib import Path
 
 sys.path.insert(0, "scripts/final_dashboard")
-from fd_config import TAGS, STYLES, current_tag, out_dir, check_run
+from fd_config import TAGS, STYLES, current_tag, out_dir, check_run, has_power, page
 TAG = current_tag()
 check_run(TAG)
 
@@ -21,6 +21,8 @@ PRODUCTS = [("metals", "metals", p) for p in ["Copper", "Aluminium", "Lead", "Zi
     + [("pen", "energy", "NatGas"), ("pen", "emissions", "TTF"), ("pen", "emissions", "UKGas"), ("pen", "emissions", "EUA")] + [("ngl", "ngl", p) for p in ["Ethane", "Propane", "Butane"]] + [("ngl", "naphtha", "Naphtha"), ("ngl", "mmb", "NatGasoline")] \
     + [("precious", "precious", p) for p in ["Gold", "Silver", "Platinum", "Palladium"]] + [("agri", "agri", p) for p in ["Corn", "Wheat", "Soybean", "LiveCattle"]] + [("softs", "softs", p) for p in ["Sugar", "Cocoa", "Coffee", "Cotton"]] \
     + [("power", "power", p) for p in ["PJM_Peak", "PJM_OffPeak", "ERCOT_Peak", "ERCOT_OffPeak", "MISO_Peak"]]
+if not has_power(TAG):
+    BUCKETS.pop("power"); PRODUCTS = [x for x in PRODUCTS if x[0] != "power"]
 CLASSES = list(BUCKETS.items())
 import os
 BASES = [(f"2012 start, data to {TAGS[TAG]['cutoff']}", str(out_dir(TAG)), "products_nets.pkl",
@@ -30,7 +32,7 @@ import csv
 LIQ = {r["product"]: r for r in csv.DictReader(open("Analysis/Liquidity_Cal2025_results.csv", encoding="utf8"))}
 LIQ.update({r["product"]: r for r in csv.DictReader(open("Analysis/Power_Liquidity_Cal2025_results.csv", encoding="utf8"))})     # the five US Power series   # Calendar-2025 snapshot, K = USD 1M: L_strip = K / x (days), x_strip = x (USD m of one-sigma risk traded per day)
 pack = lambda m: [None if pd.isna(m[k]) else round(float(m[k]), 3) for k in ("ir", "ret", "vol", "mdd")]
-PJ = json.load(open(f"Analysis/_power_build/power_tab_{TAG}.json"))      # US Power: its own tab, products and windows (Full from 2017, no P1)
+PJ = json.load(open(f"Analysis/_power_build/power_tab_{TAG}.json")) if has_power(TAG) else None      # US Power: its own tab, products and windows (Full from 2017, no P1)
 PDISP = {"SingaporeGasoil": "Gas Oil", "PJM_Peak": "PJM Peak", "PJM_OffPeak": "PJM OffPeak", "ERCOT_Peak": "ERCOT Peak", "ERCOT_OffPeak": "ERCOT OffPeak", "MISO_Peak": "MISO Peak"}
 from netted_build import Netted
 assert tuple(SLEEVES) == tuple(STYLES)
@@ -160,6 +162,12 @@ function dlPNG(id){const m=CH[id],svg=$(id).querySelector("svg"),cs=getComputedS
 ["cbars","bars","lbars","xbars"].forEach(id=>{const h=$(id),d=document.createElement("div");d.className="dl";d.innerHTML="<button onclick=\"dlPNG('"+id+"')\">Download PNG</button><button onclick=\"dlCSV('"+id+"')\">Download CSV</button>";h.parentNode.insertBefore(d,h);});
 
 </script></body></html>"""
-_out = f"Analysis/Commodity_Rankings_{TAG}.html"
+_out = str(page(TAG, "Commodity_Rankings"))
+if not has_power(TAG):
+    for _o, _n in ((", Softs, US Power). Basis", ", Softs). Basis"), ("; US Power reports from 2017 (its data start in 2015 and Value needs two years of F3), so its Full column starts in 2017 and its P1 cells are empty", ""),
+                   ("among the eight rows for that column (seven in P1, where US Power has no value)", "among the seven rows for that column"), (" (27 in P1, where the five US Power series have no value)", ""),
+                   ('"Softs","US Power"]', '"Softs"]')):
+        assert PAGE.count(_o) == 1, _o
+        PAGE = PAGE.replace(_o, _n)
 Path(_out).write_text(PAGE.replace("__DATA__", json.dumps(DATA)).replace("__NPROD__", str(len(PRODUCTS))).replace("__TAG__", TAG), encoding="utf8")
 print("written", _out)

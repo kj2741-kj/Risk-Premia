@@ -4,7 +4,7 @@ Needs outputs/final_dashboard_<tag>/engine_per_product_v504.pkl (written by chec
 import os, sys, re, json, pickle, warnings
 warnings.filterwarnings("ignore")
 sys.path[:0] = ["scripts/final_dashboard", "research", "research/configs", "scripts", "."]
-from fd_config import tag_from_prices_dir, out_dir
+from fd_config import tag_from_prices_dir, out_dir, has_power, page
 import numpy as np, pandas as pd
 TAG = tag_from_prices_dir()
 import cross_asset_engine as cae
@@ -12,7 +12,7 @@ from engine import combine_returns
 from run_regime_table import _metrics
 D = out_dir(TAG)
 res = json.load(open(D / "final_v3.json")); nets, meta = pickle.load(open(D / "products_nets.pkl", "rb"))
-html = open(f"Analysis/Commodity_Rankings_{TAG}.html", encoding="utf8").read()
+html = open(page(TAG, "Commodity_Rankings"), encoding="utf8").read()
 DATA = json.loads(re.search(r"const DATA=(\{.*?\});\n", html, re.S).group(1)); blk = DATA[list(DATA)[0]]
 WIN = {"full": ("2012-01-01", None), "p1": ("2012-01-01", "2016-12-31"), "p2": ("2017-01-01", "2021-12-31"), "p3": ("2022-01-01", None), "y26": ("2026-01-01", None)}
 SLEEVES = ["Momentum", "Carry", "CarryMom", "Value", "Skewness"]
@@ -29,16 +29,17 @@ close = lambda a, b, tol=0.0011: all((x is None and y is None) or (x is not None
 prods = blk["products"]
 prods_all = prods
 prods = [p for p in prods_all if p["asset"] != "US Power"]          # the seven research buckets; US Power is a standalone bucket on the page (own windows, from 2017) and is checked against its own tab below
-check(f"page lists the expected products ({len(prods)} of the seven research buckets and {len(prods_all) - len(prods)} US Power series)", len(prods) == 30 and len(prods_all) == 35, ", ".join(f"{LABEL_} {sum(p['asset'] == LABEL_ for p in prods)}" for LABEL_ in LABEL.values()))
-PJ = json.load(open(f"Analysis/_power_build/power_tab_{TAG}.json")); PDISP = {"PJM Peak": "PJM_Peak", "PJM OffPeak": "PJM_OffPeak", "ERCOT Peak": "ERCOT_Peak", "ERCOT OffPeak": "ERCOT_OffPeak", "MISO Peak": "MISO_Peak"}
+check(f"page lists the expected products ({len(prods)} of the seven research buckets and {len(prods_all) - len(prods)} US Power series)", len(prods) == 30 and len(prods_all) == (35 if has_power(TAG) else 30), ", ".join(f"{LABEL_} {sum(p['asset'] == LABEL_ for p in prods)}" for LABEL_ in LABEL.values()))
+PJ = json.load(open(f"Analysis/_power_build/power_tab_{TAG}.json")) if has_power(TAG) else None; PDISP = {"PJM Peak": "PJM_Peak", "PJM OffPeak": "PJM_OffPeak", "ERCOT Peak": "ERCOT_Peak", "ERCOT OffPeak": "ERCOT_OffPeak", "MISO Peak": "MISO_Peak"}
 bad = n = 0
 for p in prods_all:
     if p["asset"] != "US Power": continue
     for s_ in SLEEVES:
         for w in WIN:
             n += 1; bad += not close(p["vals"][s_][w], pack(PJ["products"][f"power|{PDISP[p['name']]}"][s_][w]), 0.0)
-cl = next(c for c in blk["classes"] if c["name"] == "US Power")
-for r_i, row in enumerate(PJ["tab"]["windows"]["full"]):
+cl = next((c for c in blk["classes"] if c["name"] == "US Power"), None)
+assert (cl is not None) == has_power(TAG)
+for r_i, row in enumerate(PJ["tab"]["windows"]["full"] if has_power(TAG) else []):
     for w in WIN:
         n += 1; bad += not close(cl["vals"][row["name"]][w], pack(PJ["tab"]["windows"][w][r_i]), 0.0)
 check(f"US Power rows on the page == the Power tab ({n} cells)", bad == 0, f"{bad} differing cells")

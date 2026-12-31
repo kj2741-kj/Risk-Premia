@@ -6,6 +6,14 @@ that led to it.
 
 ---
 
+## 2026-12-30: long/short basket page (user request): equity lines and key statistics, 1218 basis, from 2012, zero costs
+
+- **Positions.** Long RBOB Gasoline, Heating Oil, Gas Oil, Butane, Cocoa; short Henry Hub, UK Gas, Ethane, Wheat; equal weight of the nine (`combine_cross_asset`, one ninth each, dates all nine trade: 3,729 days). Chosen after reading the long-only and short-only tables, so in-sample (stated on the page).
+- **Files.** `scripts/final_dashboard/long_short_basket.py` + `long_short_basket_template.html` -> `Analysis/Long_Short_Basket_1218.html` (period buttons, log-scale equity lines, EW statistics by period, nine-position table, small multiples). Component statistics are on the common dates, so they differ slightly from the descriptive-statistics tables (e.g. RBOB return 6.6% vs 6.8%).
+- **Equal weight, Full 2012-2026.** Return 14.4% a year, volatility 16.7%, Return/Vol 0.86, max drawdown 31.7%, skewness -0.29, excess kurtosis 4.5; P1 0.36, P2 0.51, P3 1.66, 2026 YTD 1.67 (Return/Vol).
+
+---
+
 ## 2026-12-30: descriptive statistics of the commodities, passive long-only and short-only (1218 basis, from 2012; prof's request, also comment #53)
 
 - **Scripts.** `scripts/final_dashboard/descriptive_stats.py` (numbers) and `descriptive_stats_report.py` (Word). Series: the strategies' roll-adjusted F1 log-return series, position +1 or -1 every day, zero cost; Return, Volatility, Max drawdown and Return/Vol from `run_regime_table._metrics` (as in every dashboard table), skewness and excess kurtosis of the daily log returns, % up days. 29 products of the seven buckets without Naphtha; US Power not included (no prices after 2026-11-02).

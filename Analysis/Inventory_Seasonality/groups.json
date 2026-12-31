@@ -1,0 +1,69 @@
+{
+ "c_energy": [
+  "Energy",
+  [
+   "WTI",
+   "Brent",
+   "RBOB",
+   "HeatingOil",
+   "NatGas"
+  ]
+ ],
+ "c_metals": [
+  "Base Metals",
+  [
+   "Copper",
+   "Aluminium",
+   "Lead",
+   "Zinc"
+  ]
+ ],
+ "c_precious": [
+  "Precious Metals",
+  [
+   "Gold",
+   "Silver",
+   "Platinum",
+   "Palladium"
+  ]
+ ],
+ "c_agri": [
+  "Agriculture",
+  [
+   "Corn",
+   "Wheat",
+   "Soybean",
+   "Coffee",
+   "LiveCattle",
+   "Sugar"
+  ]
+ ],
+ "petroleum": [
+  "Petroleum",
+  [
+   "WTI",
+   "Brent",
+   "RBOB",
+   "HeatingOil",
+   "SingaporeGasoil"
+  ]
+ ],
+ "pen": [
+  "Gas and Emissions",
+  [
+   "NatGas",
+   "TTF",
+   "UKGas",
+   "EUA"
+  ]
+ ],
+ "ngl": [
+  "NGL",
+  [
+   "Ethane",
+   "Propane",
+   "Butane",
+   "NatGasoline"
+  ]
+ ]
+}

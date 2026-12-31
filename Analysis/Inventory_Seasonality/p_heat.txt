@@ -1,0 +1,42 @@
+US days per month min 28 to 2026-12-29
+winter HDD, US {2013: 4240, 2014: 4551, 2015: 4298, 2016: 3608, 2017: 3707, 2018: 4236, 2019: 4272, 2020: 4073, 2021: 3988, 2022: 4098, 2023: 4111, 2024: 3811, 2025: 4094, 2026: 3941}
+
+H1/H2 by product: seasonal share short pair; Sharpe of Carry+Carry-Mom raw, season free; seasonal gain bp/day winter, summer (t)
+Propane        29%   1.07 ->  0.70 | winter   2.8 (t  0.92) summer   4.2 (t  1.77)
+NatGas         42%   0.39 ->  0.33 | winter   1.7 (t  0.43) summer  -0.1 (t -0.02)
+TTF            26%   0.59 ->  0.32 | winter  14.8 (t  2.03) summer  -2.7 (t -0.60)
+UKGas          39%   0.20 ->  0.07 | winter   5.7 (t  0.68) summer   0.6 (t  0.09)
+HeatingOil      0%   0.65 ->  0.69 | winter   0.4 (t  0.19) summer  -1.2 (t -0.59)
+WTI             0%   0.51 ->  0.27 | winter   5.2 (t  1.53) summer   2.1 (t  0.76)
+Brent           0%   0.43 ->  0.51 | winter   0.9 (t  0.33) summer  -2.0 (t -0.99)
+RBOB           68%   0.48 ->  0.49 | winter  -2.2 (t -0.59) summer   1.1 (t  0.44)
+Ethane          7%   0.19 -> -0.06 | winter   4.7 (t  1.01) summer   2.7 (t  1.20)
+Butane         50%   0.93 ->  0.84 | winter   1.5 (t  0.33) summer   0.6 (t  0.22)
+NatGasoline     4%   0.58 ->  0.22 | winter   9.9 (t  2.75) summer   0.8 (t  0.35)
+
+H2 primary: heating winter/summer   5.0/  0.3 other   3.0/  0.8 | gap overall 0.5 (t 0.27) | DIFF-IN-DIFF 2.5 bp (t 0.58) n 3514 from 2012-11-01
+H2 US only: heating winter/summer   1.7/  1.2 other   3.1/  1.1 | gap overall -0.5 (t -0.36) | DIFF-IN-DIFF -1.5 bp (t -0.49) n 3556 from 2012-11-01
+H2 Propane+US gas: heating winter/summer   2.3/  2.6 other   3.1/  1.1 | gap overall 0.6 (t 0.32) | DIFF-IN-DIFF -2.3 bp (t -0.60) n 3556 from 2012-11-01
+H2 other=petroleum only: heating winter/summer   5.0/  0.4 other   1.8/  0.6 | gap overall 1.2 (t 0.56) | DIFF-IN-DIFF 3.4 bp (t 0.70) n 3579 from 2012-08-01
+five-signal Sharpe winter/summer: {'heating': (np.float64(1.15), np.float64(0.91)), 'other': (np.float64(1.54), np.float64(0.87)), 'NGL': (np.float64(1.23), np.float64(1.34)), 'Gas&Em': (np.float64(0.42), np.float64(0.63))}
+
+H3 colder winter month (+1 s.d. HDD), effect in s.d., t clustered by month
+stocks       heating -0.59 (t -8.58, n 326) other -0.18 (t -4.02, n 420) difference t -5.47
+short        heating  0.10 (t  1.52, n 365) other -0.00 (t -0.02, n 450) difference t  1.38
+long         heating  0.13 (t  2.45, n 357) other  0.06 (t  0.79, n 450) difference t  1.12
+price        heating  0.19 (t  2.98, n 365) other  0.12 (t  1.31, n 450) difference t  1.03
+signal       heating -0.03 (t -0.49, n 365) other -0.02 (t -0.25, n 450) difference t -0.09
+signal_next  heating  0.01 (t  0.21, n 362) other  0.03 (t  0.52, n 444) difference t -0.33
+   Propane {'stocks': np.float64(-0.44), 'short': np.float64(0.09), 'long': np.float64(0.11), 'price': np.float64(0.15), 'signal': np.float64(0.12), 'signal_next': np.float64(0.06)}
+   NatGas {'stocks': np.float64(-0.82), 'short': np.float64(0.02), 'long': np.float64(0.25), 'price': np.float64(0.31), 'signal': np.float64(-0.09), 'signal_next': np.float64(-0.01)}
+   TTF {'stocks': np.float64(-0.67), 'short': np.float64(0.12), 'long': np.float64(0.03), 'price': np.float64(0.17), 'signal': np.float64(0.05), 'signal_next': np.float64(0.09)}
+   UKGas {'stocks': np.float64(-0.67), 'short': np.float64(0.11), 'long': np.float64(0.06), 'price': np.float64(0.15), 'signal': np.float64(-0.04), 'signal_next': np.float64(0.09)}
+   HeatingOil {'stocks': np.float64(-0.29), 'short': np.float64(0.16), 'long': np.float64(0.17), 'price': np.float64(0.13), 'signal': np.float64(-0.16), 'signal_next': np.float64(-0.18)}
+
+H4 winters: seasonal gain v cold
+   Propane 14 winters; rank corr cold v gain 0.34 cold v Carry return 0.09
+   NatGas 14 winters; rank corr cold v gain 0.37 cold v Carry return 0.24
+   TTF 13 winters; rank corr cold v gain 0.42 cold v Carry return 0.27
+   UKGas 13 winters; rank corr cold v gain 0.68 cold v Carry return 0.24
+   HeatingOil 14 winters; rank corr cold v gain 0.24 cold v Carry return -0.37
+average 14 gain rho,p [np.float64(0.49), np.float64(0.08)] ret [np.float64(0.04), np.float64(0.89)]

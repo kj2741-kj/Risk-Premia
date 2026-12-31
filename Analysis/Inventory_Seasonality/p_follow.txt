@@ -1,0 +1,10 @@
+long pair season removed from curve=0 return=0: Agriculture -0.052 (t -1.39, n 1080) | US crops -0.018 (t -0.33, n 540) | Energy  0.085 (t  2.27, n 900) | Petroleum  0.148 (t  3.67, n 900) | NGL  0.151 (t  2.12, n 720) | Energy-Agri t 2.51
+long pair season removed from curve=1 return=0: Agriculture -0.024 (t -0.65, n 1080) | US crops  0.013 (t  0.24, n 540) | Energy  0.060 (t  1.54, n 900) | Petroleum  0.114 (t  2.74, n 900) | NGL  0.132 (t  1.86, n 718) | Energy-Agri t 1.54
+long pair season removed from curve=1 return=1: Agriculture -0.038 (t -0.96, n 936) | US crops -0.005 (t -0.09, n 468) | Energy  0.094 (t  2.46, n 780) | Petroleum  0.169 (t  4.30, n 780) | NGL  0.162 (t  2.39, n 624) | Energy-Agri t 2.37
+short pair season removed from curve=0 return=0: Agriculture -0.035 (t -1.03, n 1080) | US crops  0.040 (t  0.82, n 540) | Energy  0.043 (t  1.06, n 900) | Petroleum  0.108 (t  2.95, n 900) | NGL  0.082 (t  1.05, n 720) | Energy-Agri t 1.42
+short pair season removed from curve=1 return=0: Agriculture -0.004 (t -0.13, n 1080) | US crops  0.067 (t  1.57, n 540) | Energy  0.015 (t  0.37, n 900) | Petroleum  0.073 (t  1.83, n 900) | NGL  0.047 (t  0.66, n 718) | Energy-Agri t 0.36
+short pair season removed from curve=1 return=1: Agriculture -0.042 (t -1.16, n 936) | US crops  0.042 (t  0.82, n 468) | Energy  0.052 (t  1.23, n 780) | Petroleum  0.111 (t  2.78, n 780) | NGL  0.056 (t  0.77, n 624) | Energy-Agri t 1.68
+Agriculture {'Apr-Aug': '-0.112 (t -1.86, n 450)', 'Sep-Nov': '-0.042 (t -0.71, n 270)', 'Dec-Mar': ' 0.059 (t  0.95, n 360)'}
+US crops {'Apr-Aug': '-0.082 (t -1.04, n 225)', 'Sep-Nov': ' 0.017 (t  0.17, n 135)', 'Dec-Mar': ' 0.109 (t  1.30, n 180)'}
+Energy {'Apr-Aug': ' 0.111 (t  2.47, n 375)', 'Sep-Nov': '-0.025 (t -0.25, n 225)', 'Dec-Mar': ' 0.049 (t  0.45, n 300)'}
+Petroleum {'Apr-Aug': ' 0.144 (t  3.62, n 375)', 'Sep-Nov': ' 0.086 (t  0.66, n 225)', 'Dec-Mar': ' 0.200 (t  1.25, n 300)'}

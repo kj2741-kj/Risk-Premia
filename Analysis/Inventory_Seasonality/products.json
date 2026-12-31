@@ -1,0 +1,191 @@
+{
+ "Corn": {
+  "module": "agri",
+  "pair": [
+   "F1",
+   "F6"
+  ]
+ },
+ "Wheat": {
+  "module": "agri",
+  "pair": [
+   "F1",
+   "F6"
+  ]
+ },
+ "Soybean": {
+  "module": "agri",
+  "pair": [
+   "F1",
+   "F7"
+  ]
+ },
+ "LiveCattle": {
+  "module": "agri",
+  "pair": [
+   "F1",
+   "F7"
+  ]
+ },
+ "TTF": {
+  "module": "emissions",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "UKGas": {
+  "module": "emissions",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "EUA": {
+  "module": "emissions",
+  "pair": [
+   "F1",
+   "F5"
+  ]
+ },
+ "WTI": {
+  "module": "energy",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "Brent": {
+  "module": "energy",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "RBOB": {
+  "module": "energy",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "HeatingOil": {
+  "module": "energy",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "NatGas": {
+  "module": "energy",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "SingaporeGasoil": {
+  "module": "energy",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "Copper": {
+  "module": "metals",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "Aluminium": {
+  "module": "metals",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "Lead": {
+  "module": "metals",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "Zinc": {
+  "module": "metals",
+  "pair": [
+   "F1",
+   "F13"
+  ]
+ },
+ "NatGasoline": {
+  "module": "mmb",
+  "pair": [
+   "F2",
+   "F14"
+  ]
+ },
+ "Ethane": {
+  "module": "ngl",
+  "pair": [
+   "F2",
+   "F14"
+  ]
+ },
+ "Propane": {
+  "module": "ngl",
+  "pair": [
+   "F2",
+   "F14"
+  ]
+ },
+ "Butane": {
+  "module": "ngl",
+  "pair": [
+   "F2",
+   "F14"
+  ]
+ },
+ "Gold": {
+  "module": "precious",
+  "pair": [
+   "F1",
+   "F7"
+  ]
+ },
+ "Silver": {
+  "module": "precious",
+  "pair": [
+   "F1",
+   "F6"
+  ]
+ },
+ "Platinum": {
+  "module": "precious",
+  "pair": [
+   "F1",
+   "F5"
+  ]
+ },
+ "Palladium": {
+  "module": "precious",
+  "pair": [
+   "F1",
+   "F5"
+  ]
+ },
+ "Coffee": {
+  "module": "softs",
+  "pair": [
+   "F1",
+   "F6"
+  ]
+ },
+ "Sugar": {
+  "module": "softs",
+  "pair": [
+   "F1",
+   "F6"
+  ]
+ }
+}

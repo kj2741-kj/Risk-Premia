@@ -6,6 +6,13 @@ that led to it.
 
 ---
 
+## 2026-12-31: long and short equity lines for all 29 commodities (user request), 1218 basis, from 2012, zero costs
+
+- **Files.** `scripts/final_dashboard/long_short_all.py` + `long_short_all_template.html` -> `Analysis/Long_Short_All_1218.html`: one panel per product with the always-long and always-short equity line (log scale, own range), grouped in the seven buckets; period buttons; equal weight of all 29 long and short (3,696 days all 29 trade); statistics table of every product, long and short, by period.
+- **Checks.** Product statistics equal `descriptive_stats.py` (WTI, Gold, Cocoa to rounding). Equal weight of all 29, Full: long -1.1% a year (Return/Vol -0.07, drawdown 67.8%), short +1.1% (0.07, 68.8%).
+
+---
+
 ## 2026-12-30: long/short basket page (user request): equity lines and key statistics, 1218 basis, from 2012, zero costs
 
 - **Positions.** Long RBOB Gasoline, Heating Oil, Gas Oil, Butane, Cocoa; short Henry Hub, UK Gas, Ethane, Wheat; equal weight of the nine (`combine_cross_asset`, one ninth each, dates all nine trade: 3,729 days). Chosen after reading the long-only and short-only tables, so in-sample (stated on the page).

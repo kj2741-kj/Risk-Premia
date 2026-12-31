@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long and short equity lines for every commodity (1218)</title>
+<style>
+.viz-root{color-scheme:light;--surface:#ffffff;--card:#ffffff;--text:#191919;--text2:#666666;--grid:#e4e4e4;--axis:#b9b9b9;--long:#257de0;--short:#f47230;--ew:#191919;--wash:#f3f5f8;--hl:#eaf1fb}
+@media (prefers-color-scheme: dark){.viz-root{color-scheme:dark;--surface:#12161b;--card:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#2b2f34;--axis:#51565c;--long:#338ced;--short:#e76624;--ew:#efefef;--wash:#232830;--hl:#1f2c3d}}
+html,body{margin:0;background:var(--surface,#fff)}
+.viz-root{font-family:Calibri,Arial,sans-serif;color:var(--text);background:var(--surface);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--text2);font-size:13px;margin:0 0 12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+.filters span{font-size:13px;color:var(--text2);margin-right:4px}
+.filters button{font:inherit;font-size:13px;padding:4px 12px;border:1px solid var(--axis);background:var(--card);color:var(--text);border-radius:14px;cursor:pointer}
+.filters button:hover{background:var(--wash)}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--surface);border-color:var(--text)}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:14px 16px;margin:0 0 16px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:6px 0 4px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.chart{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--text2);font-size:11px;font-family:inherit}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:7px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none;z-index:5;min-width:170px}
+.tip .h{color:var(--text2);margin-bottom:4px}
+.tip .r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tip .r i{display:inline-block;width:12px;border-top:2px solid}
+.tip .r b{margin-left:auto;padding-left:12px;color:var(--text);font-variant-numeric:tabular-nums}
+.tip .r span{color:var(--text2)}
+.ts{overflow-x:auto}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{border-bottom:1px solid var(--grid);padding:4px 8px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:var(--wash);font-weight:600;color:var(--text)}
+td:first-child,th:first-child{text-align:left}
+tr.hl td{background:var(--hl)}
+.badge{font-size:11px;font-weight:600;margin-left:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:820px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.grid3{grid-template-columns:1fr}}
+.panel h3{font-size:13px;margin:0;font-weight:600}
+.panel .m{font-size:12px;color:var(--text2);margin:0 0 2px}
+.note{font-size:12.5px;color:var(--text2);margin:8px 0 0}
+.k{display:inline-block;width:14px;border-top:2px solid;vertical-align:middle;margin-right:4px}
+.filters.stick{position:sticky;top:0;background:var(--surface);padding:8px 0;margin:0 0 8px;z-index:6}
+.gname td{background:var(--wash);font-weight:700;text-align:left}
+th.g{text-align:center;border-left:1px solid var(--grid)}td.sep,th.sep{border-left:1px solid var(--grid)}
+</style></head>
+<body><div class="viz-root"><div class="wrap">
+<h1>Long and short equity lines for every commodity</h1>
+<p class="sub">A passive position held every day in the roll-adjusted front-month future, no signal, no transaction costs: always long (blue) and always short (orange), for the 29 commodities of the study. Prices to 18 December 2026, statistics from January 2012. Naphtha and US Power are not included.</p>
+<div class="filters stick" id="filters" role="group" aria-label="Period"><span>Period</span></div>
+
+<div class="card"><h2>Equal weight of all 29: value of 100 invested</h2>
+<p class="sub" id="c1sub" style="margin-bottom:2px"></p>
+<div class="legend"><span><i style="border-color:var(--long)"></i>Long</span><span><i style="border-color:var(--short)"></i>Short</span></div>
+<div class="chart" id="c1"></div>
+<div class="ts" style="margin-top:10px"><table id="tew"></table></div></div>
+
+<div id="groups"></div>
+
+<div class="card"><h2>Key statistics of every position</h2>
+<p class="sub" id="c3sub"></p>
+<div class="ts"><table id="tall"></table></div></div>
+
+<p class="note">Long and short are not exact mirror images: the daily log return of the short is minus that of the long, but the compounded value, the annual return, the volatility and the drawdown are measured on the compounded position (as in the research dashboards), so a short loses on rises in price and its drawdown is not the long's. Shorts earn no interest on the sale and longs no collateral return.
+Each product is on its own trading days (a day without a trade keeps the level); the equal weight uses the days all 29 trade. Log scale, rebased to 100 at the start of the period; return is the compounded annual return, volatility the standard deviation of daily returns times the square root of 252, drawdown the largest fall from a previous high, shown as a positive percentage.</p>
+</div></div>
+<script>
+const D=__DATA__;
+const css=n=>getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(n).trim();
+const LONG=()=>css("--long"),SHORT=()=>css("--short");
+const fmt=(x,d)=>{if(x==null||isNaN(x))return "n/a";const s=Number(x).toFixed(d);return Number(s)===0?(0).toFixed(d):s};
+const money=v=>v>=1000?Math.round(v).toLocaleString("en-US"):v.toFixed(v>=100?0:1);
+let WIN="full";
+const win=()=>D.windows.find(w=>w.key===WIN);
+function idxRange(){const w=win();let i0=0,i1=D.dates.length-1;if(w.start){i0=D.dates.findIndex(d=>d>=w.start);}
+  if(w.end){let j=-1;for(let i=0;i<D.dates.length;i++)if(D.dates[i]<=w.end)j=i;i1=j;}return [i0,i1];}
+function values(c,sign){const [i0,i1]=idxRange();const base=i0>0?c[i0-1]:0;const out=[],xs=[];
+  if(i0>0){out.push(100);xs.push(i0-1)}for(let i=i0;i<=i1;i++){out.push(100*Math.exp(sign*(c[i]-base)));xs.push(i)}return {v:out,x:xs}}
+function logTicks(lo,hi,max){const t=[];for(let p=Math.floor(Math.log10(lo))-1;p<=Math.ceil(Math.log10(hi))+1;p++)for(const m of [1,2,5]){const v=m*Math.pow(10,p);if(v>=lo&&v<=hi)t.push(v)}
+  if(t.length>max){const t2=t.filter((v,i)=>String(v)[0]==="1"||String(v)[0]==="5");return t2.length>=2?t2:t}return t}
+function xTicks(dates,small){const n=dates.length;const span=(new Date(dates[n-1])-new Date(dates[0]))/864e5;const out=[];
+  if(span<500){let last="";for(let i=0;i<n;i++){const m=dates[i].slice(0,7);if(m!==last){last=m;out.push([i,dates[i].slice(0,4)+"-"+dates[i].slice(5,7)])}}const step=Math.ceil(out.length/(small?3:8));return out.filter((_,k)=>k%step===0)}
+  let last="";const ys=[];for(let i=0;i<n;i++){const y=dates[i].slice(0,4);if(y!==last){last=y;ys.push([i,y])}}
+  const step=Math.ceil(ys.length/(small?4:8));return ys.filter((_,k)=>k%step===0&&(k>0||true))}
+function chart(host,o){ // o:{series:[{name,color,w,op,v,x}],dates,W,H,small,tipRows(i)->{head,rows[{key,color,label,val}]},endLabel}
+  host.innerHTML="";const W=o.W,H=o.H,ml=o.small?40:52,mr=o.endLabel?86:10,mt=8,mb=o.small?20:24,pw=W-ml-mr,ph=H-mt-mb;
+  let lo=Infinity,hi=-Infinity;o.series.forEach(s=>s.v.forEach(v=>{if(v<lo)lo=v;if(v>hi)hi=v}));lo=Math.min(lo,100);hi=Math.max(hi,100);
+  const llo=Math.log(lo*0.93),lhi=Math.log(hi*1.07);const Y=v=>mt+ph-(Math.log(v)-llo)/(lhi-llo)*ph;
+  const n=o.dates.length,X=i=>ml+(i-o.x0)/(o.x1-o.x0)*pw;
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("role","img");svg.setAttribute("aria-label",o.aria||"Equity lines");
+  const el=(t,a,p)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+  logTicks(Math.exp(llo),Math.exp(lhi),o.small?4:8).forEach(v=>{el("line",{x1:ml,x2:ml+pw,y1:Y(v),y2:Y(v),stroke:v===100?css("--axis"):css("--grid"),"stroke-width":v===100?1.2:1});
+    el("text",{x:ml-6,y:Y(v)+4,"text-anchor":"end"}).textContent=v>=1000?(v/1000)+"k":v});
+  xTicks(o.dates.slice(o.x0,o.x1+1),o.small).forEach(([k,l])=>{const i=o.x0+k;el("text",{x:X(i),y:H-4,"text-anchor":"middle"}).textContent=l});
+  el("line",{x1:ml,x2:ml+pw,y1:mt+ph,y2:mt+ph,stroke:css("--axis")});
+  o.series.forEach(s=>{const d=s.v.map((v,k)=>(k?"L":"M")+X(s.x[k]).toFixed(1)+" "+Y(v).toFixed(1)).join("");
+    el("path",{d,fill:"none",stroke:s.color,"stroke-width":s.w,"stroke-linejoin":"round","stroke-linecap":"round",opacity:s.op||1})});
+  if(o.endLabel){const s=o.series.find(q=>q.name==="EW");const yv=s.v[s.v.length-1];const t=el("text",{x:ml+pw+6,y:Y(yv)+4});t.style.fill=css("--text");t.style.fontWeight="600";t.textContent="Equal weight "+money(yv)}
+  const cross=el("line",{y1:mt,y2:mt+ph,stroke:css("--text2"),"stroke-width":1,"stroke-dasharray":"3 3",visibility:"hidden"});
+  const dots=o.series.filter(s=>o.dotAll||s.name==="EW"||o.series.length===1).map(s=>[s,el("circle",{r:3.5,fill:s.color,stroke:css("--card"),"stroke-width":2,visibility:"hidden"})]);
+  const hit=el("rect",{x:ml,y:mt,width:pw,height:ph,fill:"transparent",tabindex:0});
+  const tip=document.createElement("div");tip.className="tip";host.appendChild(svg);host.appendChild(tip);
+  const show=(cx)=>{const r=svg.getBoundingClientRect();const px=(cx-r.left)*W/r.width;let i=Math.round(o.x0+(px-ml)/pw*(o.x1-o.x0));i=Math.max(o.x0,Math.min(o.x1,i));
+    cross.setAttribute("x1",X(i));cross.setAttribute("x2",X(i));cross.setAttribute("visibility","visible");
+    dots.forEach(([s,c])=>{const k=s.x.indexOf(i);if(k>=0){c.setAttribute("cx",X(i));c.setAttribute("cy",Y(s.v[k]));c.setAttribute("visibility","visible")}});
+    const t=o.tipRows(i);tip.innerHTML="";const h=document.createElement("div");h.className="h";h.textContent=t.head;tip.appendChild(h);
+    t.rows.forEach(rw=>{const d=document.createElement("div");d.className="r";const k=document.createElement("i");k.style.borderColor=rw.color;if(rw.bold)k.style.borderTopWidth="3px";d.appendChild(k);
+      const l=document.createElement("span");l.textContent=rw.label;if(rw.bold)l.style.color=css("--text");d.appendChild(l);const b=document.createElement("b");b.textContent=rw.val;d.appendChild(b);tip.appendChild(d)});
+    tip.style.display="block";const hr=host.getBoundingClientRect();let left=(X(i)/W)*r.width+12;if(left+tip.offsetWidth>hr.width-4)left=(X(i)/W)*r.width-tip.offsetWidth-12;tip.style.left=Math.max(0,left)+"px";tip.style.top="8px"};
+  const hide=()=>{tip.style.display="none";cross.setAttribute("visibility","hidden");dots.forEach(([s,c])=>c.setAttribute("visibility","hidden"))};
+  hit.addEventListener("pointermove",e=>show(e.clientX));hit.addEventListener("pointerleave",hide);hit.addEventListener("pointerdown",e=>show(e.clientX));
+  hit.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){o._k=Math.max(o.x0,Math.min(o.x1,(o._k==null?o.x1:o._k)+(e.key==="ArrowLeft"?-1:1)*5));const r=svg.getBoundingClientRect();show(r.left+X(o._k)/W*r.width);e.preventDefault()}});
+  hit.addEventListener("blur",hide)}
+function pair(c){return [{name:"Long",color:LONG(),w:1.6,op:1,...values(c,1)},{name:"Short",color:SHORT(),w:1.6,op:1,...values(c,-1)}]}
+function twoChart(host,c,o){const ser=pair(c);const [i0,i1]=idxRange();const x0=Math.max(i0-1,0),x1=i1;
+  chart(host,{series:ser,dates:D.dates,x0,x1,W:o.W,H:o.H,small:o.small,dotAll:true,aria:o.aria,
+   tipRows:i=>{const g=n=>{const s=ser.find(q=>q.name===n);const j=s.x.indexOf(i);return s.v[j]};return {head:D.dates[i],rows:[{color:LONG(),label:"Long",val:money(g("Long")),bold:true},{color:SHORT(),label:"Short",val:money(g("Short")),bold:true}]}}})}
+const HDR=["Return % a year","Volatility %","Return / Vol","Max. drawdown %"];
+const cells=s=>[fmt(s.ret,1),fmt(s.vol,1),fmt(s.ir,2),fmt(Math.abs(s.mdd),1)];
+function render(){
+  const [i0,i1]=idxRange();const w=win();
+  document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===WIN));
+  document.getElementById("c1sub").textContent=`${D.dates[i0]} to ${D.dates[i1]}, log scale, rebased to 100 at the start of the period; ${D.ew_days.toLocaleString("en-US")} days on which all 29 trade`;
+  twoChart(document.getElementById("c1"),D.ew_cum,{W:1000,H:360,aria:"Equal weight of all 29 commodities, long and short"});
+  let h="<thead><tr><th rowspan=2>Equal weight of all 29</th><th class='g sep' colspan=4>Long</th><th class='g sep' colspan=4>Short</th></tr><tr>"+HDR.concat(HDR).map((x,k)=>`<th class="${k===0||k===4?"sep":""}">${x}</th>`).join("")+"</tr></thead><tbody>";
+  D.windows.forEach(x=>{const s=D.ew_stats[x.key];h+=`<tr class="${x.key===WIN?"hl":""}"><td>${x.label} ${x.years}</td>`+cells(s.long).map((v,k)=>`<td class="${k===0?"sep":""}">${v}</td>`).join("")+cells(s.short).map((v,k)=>`<td class="${k===0?"sep":""}">${v}</td>`).join("")+"</tr>"});
+  document.getElementById("tew").innerHTML=h+"</tbody>";
+  const G=document.getElementById("groups");G.innerHTML="";
+  D.groups.forEach(g=>{const card=document.createElement("div");card.className="card";const hh=document.createElement("h2");hh.textContent=g;card.appendChild(hh);
+    const sp=document.createElement("p");sp.className="sub";sp.textContent="Value of 100 invested, long (blue) and short (orange), own range per panel";card.appendChild(sp);
+    const grid=document.createElement("div");grid.className="grid3";
+    D.products.filter(p=>p.group===g).forEach(p=>{const pn=document.createElement("div");pn.className="panel";const s=D.stats[p.key][WIN];
+      const t=document.createElement("h3");t.textContent=p.name;pn.appendChild(t);
+      const m=document.createElement("p");m.className="m";m.textContent=`Long ${fmt(s.long.ret,1)}% a year, ${fmt(s.long.ir,2)} · Short ${fmt(s.short.ret,1)}% a year, ${fmt(s.short.ir,2)}`;pn.appendChild(m);
+      const c=document.createElement("div");c.className="chart";pn.appendChild(c);grid.appendChild(pn);
+      twoChart(c,D.cum[p.key],{W:330,H:170,small:true,aria:p.name+", long and short equity lines"})});
+    card.appendChild(grid);G.appendChild(card)});
+  document.getElementById("c3sub").textContent=`${w.label} ${w.years}. Return / Vol is the compounded annual return divided by the volatility.`;
+  h="<thead><tr><th rowspan=2>Commodity</th><th class='g sep' colspan=4>Long</th><th class='g sep' colspan=4>Short</th></tr><tr>"+HDR.concat(HDR).map((x,k)=>`<th class="${k===0||k===4?"sep":""}">${x}</th>`).join("")+"</tr></thead><tbody>";
+  D.groups.forEach(g=>{h+=`<tr class="gname"><td colspan=9>${g}</td></tr>`;D.products.filter(p=>p.group===g).forEach(p=>{const s=D.stats[p.key][WIN];
+    h+=`<tr><td>${p.name}</td>`+cells(s.long).map((v,k)=>`<td class="${k===0?"sep":""}">${v}</td>`).join("")+cells(s.short).map((v,k)=>`<td class="${k===0?"sep":""}">${v}</td>`).join("")+"</tr>"})});
+  document.getElementById("tall").innerHTML=h+"</tbody>";
+}
+const f=document.getElementById("filters");
+D.windows.forEach(w=>{const b=document.createElement("button");b.textContent=w.label+" "+w.years;b.dataset.k=w.key;b.addEventListener("click",()=>{WIN=w.key;render()});f.appendChild(b)});
+render();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+</script></body></html>

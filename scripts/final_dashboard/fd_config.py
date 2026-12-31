@@ -24,12 +24,20 @@ TAGS = {
                  last_txt="18 December 2026 (the last price date)"),
 }
 
+# LONG-PAIR-ONLY CARRY (prof's request 2026-12-30; user answers: 1218 basis, Naphtha dropped, long pair only): FD_CARRY=long makes Carry and Carry-Momentum use ONLY each product's long tenor pair
+# (the last of cfg.carry_pairs: F1-F13, NGL F2-F14, EUA F1-F5, Precious / Agriculture / Softs F1-Fx), drops Naphtha (its only pair, F2-F4, is a short one) from the NGL bucket, and writes to its own
+# folder and page names (outputs/final_dashboard_1218_longcarry, Analysis/*_1218_LongCarry.html, Analysis/_classical_build/*_1218_LongCarry.json). Only on the 1218 basis; unset = nothing changes.
+LONG_CARRY = os.environ.get("FD_CARRY", "") == "long"
+SFX = "_LongCarry" if LONG_CARRY else ""
+if LONG_CARRY and os.environ.get("FD_TAG", "0930") != "1218" and os.environ.get("RP_PRICES_DIR") != "Prices_1218":
+    raise SystemExit("FD_CARRY=long is defined for the 1218 basis only (FD_TAG=1218 / RP_PRICES_DIR=Prices_1218)")
+
 # bucket key -> (label, [(asset-class module, product), ...]); the module is where the product's config and series live
 BUCKETS = {
     "metals": ("Metals", [("metals", p) for p in ["Copper", "Aluminium", "Lead", "Zinc"]]),
     "petroleum": ("Petroleum", [("energy", p) for p in ["WTI", "Brent", "RBOB", "HeatingOil", "SingaporeGasoil"]]),
     "pen": ("Gas and Emissions", [("energy", "NatGas"), ("emissions", "TTF"), ("emissions", "UKGas"), ("emissions", "EUA")]),
-    "ngl": ("NGL", [("ngl", p) for p in ["Ethane", "Propane", "Butane"]] + [("naphtha", "Naphtha"), ("mmb", "NatGasoline")]),
+    "ngl": ("NGL", [("ngl", p) for p in ["Ethane", "Propane", "Butane"]] + ([] if LONG_CARRY else [("naphtha", "Naphtha")]) + [("mmb", "NatGasoline")]),
     "precious": ("Precious", [("precious", p) for p in ["Gold", "Silver", "Platinum", "Palladium"]]),
     "agri": ("Agriculture", [("agri", p) for p in ["Corn", "Wheat", "Soybean", "LiveCattle"]]),            # 2026-11-10: Agriculture split in two, Soybean Oil dropped
     "softs": ("Softs", [("softs", p) for p in ["Sugar", "Cocoa", "Coffee", "Cotton"]]),
@@ -57,7 +65,7 @@ def current_tag() -> str:
 
 
 def out_dir(tag: str) -> Path:
-    return Path(f"outputs/final_dashboard_{tag}")
+    return Path(f"outputs/final_dashboard_{tag}{'_longcarry' if LONG_CARRY else ''}")
 
 
 def has_power(tag: str) -> bool:
@@ -69,7 +77,11 @@ def page(tag: str, name: str = "Final_Research_Dashboard_2012") -> Path:
     if tag == "1218":
         name = {"Final_Research_Dashboard_2012": "CQL_Research_Dashboard", "Commodity_Rankings": "CQL_Commodity_Rankings", "Section_4_Dashboard": "CQL_Section_4_Dashboard",
                 "Section_5_Dashboard": "CQL_Section_5_Dashboard"}.get(name, name)
-    return Path(f"Analysis/{name}_{tag}.html")
+    return Path(f"Analysis/{name}_{tag}{SFX}.html")
+
+
+def classical_json(key: str, tag: str) -> Path:
+    return Path(f"Analysis/_classical_build/{key}_{tag}{SFX}.json")
 
 
 def check_run(tag: str) -> dict:

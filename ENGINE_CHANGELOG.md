@@ -6,6 +6,24 @@ that led to it.
 
 ---
 
+## 2026-12-30: descriptive statistics of the commodities, passive long-only and short-only (1218 basis, from 2012; prof's request, also comment #53)
+
+- **Scripts.** `scripts/final_dashboard/descriptive_stats.py` (numbers) and `descriptive_stats_report.py` (Word). Series: the strategies' roll-adjusted F1 log-return series, position +1 or -1 every day, zero cost; Return, Volatility, Max drawdown and Return/Vol from `run_regime_table._metrics` (as in every dashboard table), skewness and excess kurtosis of the daily log returns, % up days. 29 products of the seven buckets without Naphtha; US Power not included (no prices after 2026-11-02).
+- **Outputs.** `Analysis/Descriptive_Statistics_Long_Short_1218.docx` (two tables, standalone, to be merged into the report later), `Analysis/Descriptive_Stats_1218.xlsx`, `outputs/descriptive_stats_1218.json`.
+- **Checks.** Short log returns equal minus the long ones (skewness mirrors, excess kurtosis equal); long and short volatility differ by up to 7% because volatility is on simple returns; exchanges as in the report's data table (Brent and Gas Oil: ICE Futures Europe).
+
+---
+
+## 2026-12-30: long-pair-only Carry and Carry-Momentum page (`FD_CARRY=long`, 1218 basis, for the professor's comparison)
+
+- **Request (user, 2026-12-30; answers to three questions).** Prof wants to see Carry and Carry-Momentum on the long tenor pair only. Base = the CQL 1218 research page; Naphtha dropped (its only pair F2-F4 is a short one); the page shows long-pair results only (no side-by-side).
+- **Code.** `fd_config.py`: `LONG_CARRY` (env `FD_CARRY=long`, 1218 only), Naphtha out of the NGL bucket, outputs to `outputs/final_dashboard_1218_longcarry/`, pages `*_1218_LongCarry.html`, classical files `*_1218_LongCarry.json/.xlsx`. `compute_products_v3.py`: each product's pair list is cut to its long pair (the wider of the two). `classical_portfolio.py`, `build_final_dashboard_v3.py`: paths and wording (Carry formulas, Tenor pairs, no Naphtha). With the variable unset nothing changes: the two-pair run reproduces the published 1218 numbers (seven-bucket book 0.855 / 0.540 / 0.905 / 0.536; bucket EW PORT -0.037, 0.950, 0.494, 1.355, -0.186, -0.465, -0.350).
+- **Long pairs used.** Metals, Petroleum, Henry Hub, TTF, UK Gas F1-F13; NGL F2-F14; EUA F1-F5; Gold F1-F7, Silver F1-F6, Platinum and Palladium F1-F5; Corn, Wheat F1-F6; Soybean, Live Cattle F1-F7; Sugar, Cocoa, Coffee, Cotton F1-F6.
+- **Checks.** Momentum, Value and Skewness sleeves of all 29 products equal the two-pair run exactly; Carry differs everywhere. Page: `Analysis/CQL_Research_Dashboard_1218_LongCarry.html` (also the two Classical tabs).
+- **Numbers (Full from 2012, 5 bps netted, IR, two pairs -> long pair only; NGL also loses Naphtha).** EW PORT: Metals -0.037 -> -0.041, Petroleum 0.950 -> 0.950, Gas and Emissions 0.494 -> 0.543, NGL 1.355 -> 1.248, Precious -0.186 -> -0.095, Agriculture -0.465 -> -0.425, Softs -0.350 -> -0.249. Seven-bucket book: EW/EW 0.855 -> 0.900, EW/IV 0.540 -> 0.613, IV/EW 0.905 -> 0.922, IV/IV 0.536 -> 0.597. By Style Carry 0.593 -> 0.686, Carry-Momentum 0.551 -> 0.627.
+
+---
+
 ## 2026-12-25: all results rebuilt on prices to 2026-12-18 (tag `1218`, CQL pages); Streamlit apps on `Prices_1218`
 
 - **Decision (user, 2026-12-25).** The CQL paper uses prices to 2026-12-18. The 0930 pages stay as they are; the new pages are copies with the CQL name. US Power is left out of the CQL page because Bloomberg returned no Power prices after 2026-11-02; the Streamlit Power app is unchanged.

@@ -18,7 +18,7 @@ sys.path.insert(0, "research"); sys.path.insert(0, "research/configs"); sys.path
 from engine import combine_returns
 from cross_asset_engine import combine_cross_asset
 from run_regime_table import _metrics
-from fd_config import TAGS, BUCKETS, STYLES, current_tag, out_dir, check_run
+from fd_config import TAGS, BUCKETS, STYLES, current_tag, out_dir, check_run, LONG_CARRY, SFX, classical_json
 
 TAG = current_tag()
 assert TAG in ("0930", "1218"), "Classical Portfolio is on the 0930 and 1218 bases only"
@@ -35,7 +35,7 @@ LIQ_BUCKET = {"petroleum": ["Brent", "WTI", "SingaporeGasoil", "HeatingOil", "RB
               "precious": ["Gold", "Silver", "Platinum", "Palladium"], "agri": ["Corn", "Wheat", "Soybean", "LiveCattle"], "softs": ["Sugar", "Cocoa", "Coffee", "Cotton"]}
 NEWGEN = "--newgen" in sys.argv      # "Classical + New gen Energy" (user, 2026-11-15): adds the top two of Gas and Emissions and NGL, same rule
 if NEWGEN:
-    LIQ_BUCKET = {**LIQ_BUCKET, "pen": ["NatGas", "TTF", "UKGas", "EUA"], "ngl": ["Ethane", "Propane", "Butane", "Naphtha", "NatGasoline"]}
+    LIQ_BUCKET = {**LIQ_BUCKET, "pen": ["NatGas", "TTF", "UKGas", "EUA"], "ngl": ["Ethane", "Propane", "Butane"] + ([] if LONG_CARRY else ["Naphtha"]) + ["NatGasoline"]}
 for b in LIQ_BUCKET:
     assert set(LIQ_BUCKET[b]) == {p for _, p in BUCKETS[b][1]}, b          # the liquidity lists are exactly the published bucket members
 liq = pd.read_csv("Analysis/Liquidity_Cal2025_results.csv").set_index("product")
@@ -58,7 +58,7 @@ print("Classical members:", {b: CHOICE[b] for b in CHOICE})
 assert not (ALL and NEWGEN)
 assert NPROD == (21 if ALL else 14 if NEWGEN else 10)
 NAME = f"Classical {'all products' if ALL else '+ New gen Energy' if NEWGEN else 'top 2'} ({NPROD} products)"
-OUTFILE = f"Analysis/Classical_Portfolio{'_AllProducts' if ALL else '_NewGenEnergy' if NEWGEN else ''}_{TAG}.xlsx"
+OUTFILE = f"Analysis/Classical_Portfolio{'_AllProducts' if ALL else '_NewGenEnergy' if NEWGEN else ''}_{TAG}{SFX}.xlsx"
 
 
 # ---------- construction (copied from analyze_v3.py, parameterised by the bucket dict) ----------
@@ -250,5 +250,5 @@ if not ALL:
     assert n_eq == 4
     from pathlib import Path
     Path("Analysis/_classical_build").mkdir(exist_ok=True)
-    json.dump(jout, open(f"Analysis/_classical_build/{key}_{TAG}.json", "w"))
+    json.dump(jout, open(classical_json(key, TAG), "w"))
     print("dashboard json written", key, {r["name"]: r["ir"] for r in jout["windows"]["full"]})

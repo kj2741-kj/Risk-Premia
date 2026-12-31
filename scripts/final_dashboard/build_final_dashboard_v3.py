@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, "scripts/final_dashboard")
-from fd_config import TAGS, current_tag, out_dir, check_run, has_power, page
+from fd_config import TAGS, current_tag, out_dir, check_run, has_power, page, LONG_CARRY, classical_json
 
 TAG = current_tag()
 check_run(TAG)
@@ -61,9 +61,9 @@ if TAG in ("0930", "1029"):
 CLASSICAL = []
 if TAG in ("0930", "1218"):
     for _k in ("classical", "classical_ng"):
-        _cp = R / f"Analysis/_classical_build/{_k}_{TAG}.json"
+        _cp = R / classical_json(_k, TAG)
         if not _cp.exists():
-            sys.exit(f"{_cp} is missing: regenerate it with  FD_TAG={TAG} python scripts/final_dashboard/classical_portfolio.py" + (" --newgen" if _k == "classical_ng" else ""))
+            sys.exit(f"{_cp} is missing: regenerate it with  FD_TAG={TAG}{' FD_CARRY=long' if LONG_CARRY else ''} python scripts/final_dashboard/classical_portfolio.py" + (" --newgen" if _k == "classical_ng" else ""))
         _c = json.load(open(_cp))
         assert _c["key"] == _k and _k not in res["meta"]["keys"] and _k not in data["equity"]
         CLASSICAL.append(_c)
@@ -257,6 +257,31 @@ t = rep(t, "Section 1: Within-Asset-Class Correlation", "Section 1: Within-Bucke
 t = rep(t, "Select asset class</h3><label>Asset class: <select", "Select bucket</h3><label>Bucket: <select")
 t = rep(t, "Section 2: Cross-Asset-Class Correlation", "Section 2: Cross-Bucket Correlation")
 t = rep(t, "Trailing correlation between two asset classes' own portfolios, 2012 onward.", "Trailing correlation between two buckets' own portfolios, 2012 onward.")
+
+if LONG_CARRY:
+    # Long-pair-only version (FD_CARRY=long, prof's request 2026-12-30): wording for Carry, Carry-Momentum, the tenor pairs and the NGL bucket (no Naphtha). Every replacement must match exactly once.
+    b = rep(b, "<title>Risk Premia: Final Research Dashboard (2012 start, three periods, data to ", "<title>Risk Premia: Final Research Dashboard, Carry on the long tenor pair only (2012 start, three periods, data to ")
+    b = rep(b, "<h1>Risk Premia Analysis Dashboard</h1>", "<h1>Risk Premia Analysis Dashboard: Carry and Carry-Momentum on the long tenor pair only</h1>")
+    b = rep(b, "The z-scores of a product's tenor pairs are summed (two pairs for every product) and the sign of the sum is the signal. The position is flat only when the sum is exactly zero. If a z-score is missing, the previous signal is carried forward.",
+            "Only the product's long tenor pair is used (see Tenor pairs below), so the signal is the sign of that one z-score. The position is flat only when the z-score is exactly zero or before the first z-score exists (252 observations of the long pair). If a z-score is missing, the previous signal is carried forward.")
+    b = rep(b, "$$s_t=\\operatorname{sign}\\!\\Big(\\sum_k z^{(k)}_t\\Big)$$", "$$s_t=\\operatorname{sign}\\!\\big(z_t\\big)$$")
+    b = rep(b, "change of the carry slope over 20 observations, summed across the tenor pairs (raw changes, not standardised) and signed; if a pair is missing the last signal is kept.",
+            "change of the carry slope of the long tenor pair over 20 observations (raw change, not standardised), signed; if the value is missing the last signal is kept.")
+    b = rep(b, "$$s_t=\\operatorname{sign}\\!\\Big(\\sum_k\\big(c^{(k)}_t-c^{(k)}_{t-20}\\big)\\Big)$$", "$$s_t=\\operatorname{sign}\\!\\big(c_t-c_{t-20}\\big)$$")
+    b = rep(b, "$$c^{(k)}_t=\\frac{P^{\\mathrm{near},k}_t-P^{\\mathrm{far},k}_t}{P^{\\mathrm{near},k}_t},\\qquad z^{(k)}_t=\\frac{c^{(k)}_t-\\mu^{252}_t\\!\\big(c^{(k)}\\big)}{\\sigma^{252}_t\\!\\big(c^{(k)}\\big)}$$",
+            "$$c_t=\\frac{P^{\\mathrm{near}}_t-P^{\\mathrm{far}}_t}{P^{\\mathrm{near}}_t},\\qquad z_t=\\frac{c_t-\\mu^{252}_t(c)}{\\sigma^{252}_t(c)}$$")
+    _i, _j = b.index("<h3>Tenor pairs (Carry and Carry-Momentum)</h3>"), b.index("<h3>Rolling")
+    b = b[:_i] + ("<h3>Tenor pair (Carry and Carry-Momentum): the long pair only</h3><ul class=\"steps\">\n"
+                  "<li>Each product uses only its long tenor pair, the wider of the two pairs of the main dashboard; the short pair (F1-F3, F2-F4, F1-F2) is not used. Momentum, Value and Skewness are unchanged.</li>\n"
+                  "<li>Metals, Petroleum (including Gas Oil), Henry Hub, TTF and UK Gas: F1-F13. NGL (Ethane, Propane, Butane, Natural Gasoline): F2-F14. EUA: F1-F5 (EUA is quarterly, so F5 is 12 months out; the other contracts are monthly, so F13 is). "
+                  "A product has no Carry or Carry-Momentum position until its long pair has data (Carry also needs 252 observations of it), so those sleeves start later where the far tenor starts later (TTF, UK Gas).</li>\n"
+                  "<li>Precious: Gold F1-F7, Silver F1-F6, Platinum F1-F5, Palladium F1-F5. Agriculture: Corn F1-F6, Wheat F1-F6, Soybean F1-F7, Live Cattle F1-F7. Softs: Sugar, Cocoa, Coffee and Cotton F1-F6.</li>\n"
+                  "<li>Naphtha is not in this version: its only pair is the short pair F2-F4, so it has no long pair.</li></ul>\n") + b[_j:]
+    b = rep(b, "and 16 for RBOB, Heating Oil, NGL, Naphtha, Natural Gasoline and Live Cattle.", "and 16 for RBOB, Heating Oil, NGL, Natural Gasoline and Live Cattle.")
+    b = rep(b, "Butane, Naphtha (CIF NWE average-price swap) and Natural Gasoline (CME Mont Belvieu 5-decimal OPIS swap, Bloomberg MMB, added 10 November 2026; Carry F2-F4 and F2-F14 as the Mont Belvieu products).",
+            "Butane and Natural Gasoline (CME Mont Belvieu 5-decimal OPIS swap, Bloomberg MMB, added 10 November 2026; Carry F2-F14). Naphtha is left out of this version (it has no long carry pair).")
+    b = rep(b, "(the ICE contracts are in the 10 November 2026 download); Naphtha is one Bloomberg series that is not split by exchange.</li>", "(the ICE contracts are in the 10 November 2026 download).</li>")
+    assert "Naphtha" not in b.replace("Naphtha is left out of this version", "").replace("Naphtha is not in this version", ""), "Naphtha wording left in the long-pair page"
 
 if not has_power(TAG):
     for _x in ("US Power", "Power tab"):

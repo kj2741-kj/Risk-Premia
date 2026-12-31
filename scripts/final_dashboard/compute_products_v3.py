@@ -12,7 +12,7 @@ from pathlib import Path
 
 import json
 sys.path.insert(0, "scripts/final_dashboard")
-from fd_config import TAGS, tag_from_prices_dir, out_dir   # RP_PRICES_DIR must be Prices_0930 or Prices_1029_merged (scripts/rolling_continuous.py reads the data folder from it)
+from fd_config import TAGS, tag_from_prices_dir, out_dir, LONG_CARRY   # RP_PRICES_DIR must be Prices_0930 or Prices_1029_merged (scripts/rolling_continuous.py reads the data folder from it)
 TAG = tag_from_prices_dir()
 os.environ["RP_POWER_CUTOFF"] = TAGS[TAG]["cutoff"]     # the Power files run to 2026-11-02; the run ends on the tag's cutoff like every other series (research/configs/power.py reads this variable)
 sys.path.insert(0, "research"); sys.path.insert(0, "research/configs"); sys.path.insert(0, "scripts")
@@ -39,11 +39,23 @@ PRODUCTS = {"metals": ["Copper", "Aluminium", "Lead", "Zinc"], "energy": ["WTI",
             "ngl": ["Ethane", "Propane", "Butane"], "naphtha": ["Naphtha"], "mmb": ["NatGasoline"], "precious": list(LONG["precious"]), "agri": list(LONG["agri"]), "softs": list(LONG["softs"]),
             "power": ["PJM_Peak", "PJM_OffPeak", "ERCOT_Peak", "ERCOT_OffPeak", "MISO_Peak"]}      # US Power: the five series with Calendar-2025 L below 5 days (MISO OffPeak, 9.9 days, is out)
 
+if LONG_CARRY:      # FD_CARRY=long (fd_config.py): Naphtha has only a short pair (F2-F4), so it is not in this run
+    PRODUCTS.pop("naphtha")
 if not TAGS[TAG].get("power", True):      # tag 1218: the 21-Dec pull returned no US Power prices, so Power is left out of the run
     PRODUCTS.pop("power")
 
 
 def pairs_for(a, p):
+    pr = _pairs_two(a, p)
+    if not LONG_CARRY:
+        return pr
+    assert len(pr) == 2, (a, p, pr)
+    nf = lambda x: int(x[1][1:]) - int(x[0][1:])         # tenor distance of a pair: the long pair is the wider one
+    assert nf(pr[1]) > nf(pr[0]), (a, p, pr)
+    return [pr[1]]
+
+
+def _pairs_two(a, p):
     if a in ("metals", "energy"):
         return [("F1", "F3"), ("F1", "F13")]
     if a in ("emissions", "naphtha", "mmb", "power"):
